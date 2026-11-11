@@ -1,0 +1,45 @@
+# Q&A cheat sheet
+
+Draft answers to likely judge questions, each short enough to say in about 20 seconds. Numbers come from `results/hypotheses.md`. A live rehearsal has not been run yet; practise with these and then tighten them.
+
+**1. Why not more qubits?**
+The competition caps circuits at 10 qubits. Our largest runs use 8 for models and 10 for the gradient study. We also show what changes with size: gradients shrink about 4× for every 2 qubits added, so bigger circuits get harder to train.
+
+**2. Can a laptop simulate your model? Then what is quantum about it?**
+Yes, completely. At 10 qubits a laptop computes every circuit exactly. We went further and showed that a classical model with 81 sine-wave terms copies our trained circuit exactly. Nothing at this size is beyond classical reach; we studied which design choices matter before scale makes simulation impossible.
+
+**3. Isn't the ad hoc dataset rigged?**
+It is built to favour quantum models, and we say so on the slide. We use it as a control: it shows an advantage exists when the encoding matches the data. Our headline dataset is the medical one, where quantum loses.
+
+**4. Was the comparison really fair? Show me the tuning budget.**
+Every model got 10 random tuning trials per fold, on a validation split of the training data. The search ranges are in one file, `experiments/search_spaces.py`. All models used the same folds and features. We also checked that giving the classical SVM a full grid search on D2 still leaves it at 92% and 56%, against 100% for the quantum kernel.
+
+**5. What would change on real hardware?**
+Accuracy would drop a little and training would be slower. With 1,024 shots and a noise model of 1% gate error and 2% readout error, we lost at most 0.7 points, because the circuits are shallow. We did not train under noise, which would be harder.
+
+**6. Why not QBoost or annealing?**
+It was our first idea, and we ran it as a bonus. With 10 qubits there are only 1,024 possible teams, so brute force is exact and instant. QAOA found the best team 21 to 28% of the time per try, simulated annealing 80%. It also has no data encoding, which the Gold tier asks us to study.
+
+**7. Which result surprised you most?**
+Two. The ZZ encoding, which gives 100% on D2, drops medical-data accuracy from 91% to 67%. And on quantum states, a logistic regression on measurement results matched our quantum network at every budget.
+
+**8. Why does the VQC lose to the quantum kernel on the same data?**
+Both use the same encoding, but the kernel hands the decision to an SVM, whose training has one best solution. The VQC must train its own angles on a bumpy loss surface. About 3 points of its gap are just a misplaced decision threshold.
+
+**9. What exactly is the "Fourier" argument?**
+Each feature enters through one rotation, which can only contribute a constant, a sine or a cosine. Four features give 3⁴ = 81 combinations. The circuit's output is a weighted sum of those, and its trainable gates only set the weights. This follows Schuld, Sweke and Meyer (2021).
+
+**10. So when could a quantum classifier win?**
+When the data has structure that a quantum encoding captures and classical models cannot learn cheaply, as on D2. And at sizes where the classical copy blows up: 10 qubits with two re-uploads would need 9.8 million terms. Even then, classical approximations may compete.
+
+**11. Why did the quantum network not win on quantum data?**
+The phase of our spin chain shows up in simple local measurements. A classical model reads 8 bits from each copy of the state; our network reads one. An advantage should appear only for properties that simple measurements cannot reveal.
+
+**12. Two predictions failed. Doesn't that weaken the project?**
+We think it strengthens it. We wrote the predictions down first so that we could be wrong. Depth did not hurt up to 4 layers, and quantum data did not favour the quantum model. Both failures taught us something we could explain.
+
+**13. How did you use AI?**
+An AI coding assistant wrote most of the code and first drafts. A log of what it produced and what we changed is in the repository. [TEAM: say what you checked and changed yourselves.]
+
+**14. What would you do with two more weeks?**
+Train the VQC with a better loss to close the threshold gap, train under noise, and look for a real dataset where the ZZ encoding helps.
