@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Environments
+.venv/
+venv/
+.env
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Competition material we may not redistribute
+Q Horizon 2026 - Problem Statement and Judging Rubric.pdf
+
+# Large or temporary outputs (results/*.csv and figures/ ARE committed)
+results/tmp/
+*.log
+
+# Working files kept local: the AI prompts and the first idea note
+prompts/
+idea.txt
+.claude/
