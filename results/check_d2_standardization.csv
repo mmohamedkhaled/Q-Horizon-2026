@@ -1,0 +1,9 @@
+n_features,model,accuracy_raw,accuracy_standardized
+2,logistic_regression,0.51,0.51
+2,svm_rbf_grid_search,0.9166666666666667,0.9099999999999999
+2,mlp_2_hidden,0.53,0.5266666666666666
+2,mlp_64_hidden,0.53,0.6
+3,logistic_regression,0.4766666666666667,0.4766666666666667
+3,svm_rbf_grid_search,0.56,0.5466666666666666
+3,mlp_2_hidden,0.53,0.4833333333333334
+3,mlp_64_hidden,0.51,0.5366666666666667
