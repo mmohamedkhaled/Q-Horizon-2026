@@ -1,0 +1,85 @@
+{
+  "dataset": "scania",
+  "source": {
+    "url": "https://archive.ics.uci.edu/static/public/421/aps+failure+at+scania+trucks.zip",
+    "source": "https://archive.ics.uci.edu/dataset/421/aps+failure+at+scania+trucks",
+    "sha256": "5504d0402f54faaf97ac0ca085a621645763f5cfea2eb29c592b057d43d4db89",
+    "positive_label": "APS-related fault",
+    "negative_label": "other fault",
+    "use_case": "workshop fault diagnosis and repair routing",
+    "fp_cost": 10,
+    "fn_cost": 500,
+    "cost_units": "benchmark units, not currency",
+    "limitation": "fault-source diagnosis, not a time-to-failure forecast"
+  },
+  "split": "official_holdout",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "trials": 10,
+  "quick": false,
+  "selection_metric": "average_precision",
+  "calibration_fraction": 0.2,
+  "n_qubits": 4,
+  "matched_train_cap": 2400,
+  "policies": [
+    {
+      "name": "default",
+      "kind": "threshold",
+      "value": 0.0,
+      "fp_cost": 1.0,
+      "fn_cost": 1.0
+    },
+    {
+      "name": "capacity10",
+      "kind": "capacity",
+      "value": 0.1,
+      "fp_cost": 1.0,
+      "fn_cost": 1.0
+    },
+    {
+      "name": "capacity25",
+      "kind": "capacity",
+      "value": 0.25,
+      "fp_cost": 1.0,
+      "fn_cost": 1.0
+    },
+    {
+      "name": "recall95",
+      "kind": "recall",
+      "value": 0.95,
+      "fp_cost": 1.0,
+      "fn_cost": 1.0
+    },
+    {
+      "name": "workshop_cost",
+      "kind": "cost",
+      "value": 0.0,
+      "fp_cost": 10,
+      "fn_cost": 500
+    }
+  ],
+  "code_sha256": "02f18f593b4512d913ff06f640e0d209ea145e0dace4e4320d08ad3260317b51",
+  "data_sha256": "96ee6b9b84e08b02892c497e054daf62b26241fd02c124dac4b4a71aca9edbc8",
+  "n_samples": 76000,
+  "n_positive": 1375,
+  "n_raw_features": 170,
+  "python": "3.12.7",
+  "versions": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "pennylane": "0.45.1",
+    "threadpoolctl": "3.8.0"
+  },
+  "cpu_threads_per_process": 1,
+  "primary_policy": "workshop_cost",
+  "limitations": [
+    "simulators only",
+    "threshold targets refer to calibration, not guaranteed test performance",
+    "holdout seed repetitions are not independent test datasets",
+    "sensor perturbations are illustrative stress tests, not measured hardware noise"
+  ]
+}

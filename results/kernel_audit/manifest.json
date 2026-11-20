@@ -1,0 +1,12 @@
+{
+  "quick": false,
+  "data_seeds": [
+    0,
+    11,
+    23
+  ],
+  "split_seed": 0,
+  "duplicate_policy": "deduplicate exact input rows before splitting",
+  "density_reference": "explicit real/imaginary density features from classical state simulation",
+  "interpretation": "encoding comparison; no computational quantum advantage demonstrated"
+}

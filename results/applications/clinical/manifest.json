@@ -1,0 +1,73 @@
+{
+  "dataset": "clinical",
+  "source": {
+    "source": "https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic",
+    "positive_label": "malignant",
+    "negative_label": "benign",
+    "use_case": "retrospective pathology review prioritization",
+    "limitation": "single historical dataset; no external clinical validation"
+  },
+  "split": "stratified_5_fold",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "trials": 10,
+  "quick": false,
+  "selection_metric": "average_precision",
+  "calibration_fraction": 0.2,
+  "n_qubits": 4,
+  "matched_train_cap": 2400,
+  "policies": [
+    {
+      "name": "default",
+      "kind": "threshold",
+      "value": 0.0,
+      "fp_cost": 1.0,
+      "fn_cost": 1.0
+    },
+    {
+      "name": "capacity10",
+      "kind": "capacity",
+      "value": 0.1,
+      "fp_cost": 1.0,
+      "fn_cost": 1.0
+    },
+    {
+      "name": "capacity25",
+      "kind": "capacity",
+      "value": 0.25,
+      "fp_cost": 1.0,
+      "fn_cost": 1.0
+    },
+    {
+      "name": "recall95",
+      "kind": "recall",
+      "value": 0.95,
+      "fp_cost": 1.0,
+      "fn_cost": 1.0
+    }
+  ],
+  "code_sha256": "02f18f593b4512d913ff06f640e0d209ea145e0dace4e4320d08ad3260317b51",
+  "data_sha256": "04975fc3dde3928ea8db9708b80b0d2d47038bdf685b83b5e271e1edf90bebf6",
+  "n_samples": 569,
+  "n_positive": 212,
+  "n_raw_features": 30,
+  "python": "3.12.7",
+  "versions": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "pennylane": "0.45.1",
+    "threadpoolctl": "3.8.0"
+  },
+  "cpu_threads_per_process": 1,
+  "primary_policy": "recall95",
+  "limitations": [
+    "simulators only",
+    "threshold targets refer to calibration, not guaranteed test performance",
+    "holdout seed repetitions are not independent test datasets",
+    "sensor perturbations are illustrative stress tests, not measured hardware noise"
+  ]
+}

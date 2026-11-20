@@ -1,0 +1,62 @@
+{
+  "input_features": 8,
+  "label_budget": 1000,
+  "model": "rbf_svm",
+  "n_fit": 800,
+  "n_params": null,
+  "n_test": 2000,
+  "n_validation": 200,
+  "pca_explained_variance": 0.7178211422071453,
+  "predictions_sha256": "d1105124c5c2550bccfb6cb5372320f6bd2d1fb8960f4d4c3a84e782a49acfa7",
+  "preprocessing_seconds": 0.03794930000731256,
+  "qubits": 0,
+  "seed": 3,
+  "selected_fit_seconds": 0.005044699995778501,
+  "selected_settings": {
+    "C": 10.0,
+    "gamma": 0.01
+  },
+  "selected_trial": 2,
+  "test": {
+    "accuracy": 0.9725,
+    "balanced_accuracy": 0.9724999999999999,
+    "roc_auc": 0.995586
+  },
+  "test_inference_note": "simulator/CPU wall time, including prediction calls; not quantum hardware runtime",
+  "test_inference_seconds": 0.05061089999799151,
+  "training_accuracy": 0.98625,
+  "trials": [
+    {
+      "fit_seconds": 0.004847899996093474,
+      "loss_history": [],
+      "settings": {
+        "C": 1.0,
+        "gamma": "scale"
+      },
+      "trial": 0,
+      "validation_accuracy": 0.985
+    },
+    {
+      "fit_seconds": 0.0048462999984622,
+      "loss_history": [],
+      "settings": {
+        "C": 10.0,
+        "gamma": "scale"
+      },
+      "trial": 1,
+      "validation_accuracy": 0.985
+    },
+    {
+      "fit_seconds": 0.005044699995778501,
+      "loss_history": [],
+      "settings": {
+        "C": 10.0,
+        "gamma": 0.01
+      },
+      "trial": 2,
+      "validation_accuracy": 0.99
+    }
+  ],
+  "tuning_seconds": 0.02569969999603927,
+  "validation_accuracy": 0.99
+}

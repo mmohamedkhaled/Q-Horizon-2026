@@ -1,0 +1,7 @@
+{
+  "team_name": "Your registered team name",
+  "repository_url": "https://github.com/your-team/your-repository",
+  "members": [
+    {"name": "Member name", "contribution": "Actual contribution and verification performed"}
+  ]
+}

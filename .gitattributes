@@ -2,3 +2,14 @@
 *.ipynb text eol=lf
 *.png binary
 *.pdf binary
+
+# Frozen experiment outputs contain byte-level provenance/checksums. Preserve
+# their original newlines as well as compressed prediction arrays on checkout.
+results/applications/** -text
+results/fashion_pilot/** -text
+results/fashion_repeats/** -text
+results/kernel_audit/** -text
+results/kernel_correction/** -text
+results/quantum_verification/** -text
+*.npz binary
+*.gz binary

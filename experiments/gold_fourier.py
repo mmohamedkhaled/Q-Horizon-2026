@@ -1,7 +1,7 @@
 """Gold (H5): can a classical model copy our quantum model?
 
 Part A (accuracy): Fourier-feature logistic regression, i.e. a classical model
-with the VQC's exact function class, tuned with the same budget. Its scores
+on a Fourier span containing the VQC's functions, tuned with the same budget. Its scores
 are compared with the VQC rows in results/gold_encodings.csv, which use the
 same seeds and therefore the same folds.
 
