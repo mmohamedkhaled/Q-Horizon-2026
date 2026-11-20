@@ -64,9 +64,11 @@ def test_d2_features_are_not_rescaled():
     assert np.array_equal(make_preprocessor(None, None).fit_transform(X), X)
 
 
-def test_fourier_model_reproduces_angle_vqc_exactly():
+@pytest.mark.parametrize("loss", ["mse", "logistic"])
+def test_fourier_model_reproduces_angle_vqc_exactly(loss):
     """An angle-encoded VQC is a sum of 3^d sine/cosine terms, so a linear model
-    on those terms must reproduce it on unseen inputs."""
+    on those terms must reproduce it on unseen inputs. The loss changes training,
+    not the circuit's function class, so the copy targets the raw circuit output."""
     from sklearn.linear_model import Ridge
 
     from models_classical import fourier_features
@@ -74,11 +76,70 @@ def test_fourier_model_reproduces_angle_vqc_exactly():
     rng = np.random.default_rng(1)
     X = rng.uniform(0, np.pi, (160, 3))
     y = np.where(np.sin(X).sum(axis=1) > 1.9, 1, -1)
-    vqc = VQCClassifier(n_qubits=3, n_layers=2, epochs=2).fit(X[:120], y[:120])
+    vqc = VQCClassifier(n_qubits=3, n_layers=2, epochs=2, loss=loss).fit(X[:120], y[:120])
+    raw = np.asarray(vqc.circuit_(X, vqc.weights_), dtype=float)
     F = fourier_features(X, max_freq=1)
     assert F.shape[1] == 3 ** 3
-    copy = Ridge(alpha=1e-10, fit_intercept=False).fit(F[:120], vqc.decision_function(X[:120]))
-    assert np.allclose(copy.predict(F[120:]), vqc.decision_function(X[120:]), atol=1e-6)
+    copy = Ridge(alpha=1e-10, fit_intercept=False).fit(F[:120], raw[:120])
+    assert np.allclose(copy.predict(F[120:]), raw[120:], atol=1e-6)
+
+
+def _toy(n=40, seed=3):
+    rng = np.random.default_rng(seed)
+    X = rng.uniform(0, np.pi, (n, 2))
+    return X, np.where(X[:, 0] > X[:, 1], 1, -1)
+
+
+def test_vqc_defaults_reproduce_old_outputs():
+    """Reference values recorded from the VQC before loss/threshold options existed."""
+    X, y = _toy()
+    ref = {"angle": [0.969274209737, -0.566352654641, -0.862422792927, -0.767693085644],
+           "zz": [-0.301223576769, -0.165935568339, 0.247684501903, -0.539231834474]}
+    for enc, expected in ref.items():
+        v = VQCClassifier(n_qubits=2, n_layers=1, epochs=2, encoding=enc).fit(X[:30], y[:30])
+        assert v.n_params_ == 5 and v.threshold_ == 0.0
+        assert np.allclose(v.decision_function(X[30:34]), expected, atol=1e-10)
+
+
+def test_logistic_loss_trains():
+    X, y = _toy(80)
+    v = VQCClassifier(n_qubits=2, n_layers=2, epochs=8, lr=0.1, loss="logistic",
+                      class_weight="balanced").fit(X, y)
+    assert v.loss_history_[-1] < v.loss_history_[0]
+    assert v.n_params_ == 2 * 2 * 2 + 2  # weights + bias + output scale a
+    assert v.a_ != 3.0  # the scale was trained
+
+
+def test_train_threshold_uses_training_scores_only():
+    from sklearn.metrics import balanced_accuracy_score, roc_auc_score
+
+    X, y = _toy(80)
+    kw = dict(n_qubits=2, n_layers=1, epochs=3, seed=0)
+    zero = VQCClassifier(**kw).fit(X[:60], y[:60])
+    train = VQCClassifier(**kw, threshold="train").fit(X[:60], y[:60])
+    # Same model, shifted score: ROC-AUC is unchanged on unseen data.
+    diff = zero.decision_function(X[60:]) - train.decision_function(X[60:])
+    assert np.allclose(diff, train.threshold_)
+    assert roc_auc_score(y[60:], zero.decision_function(X[60:])) == roc_auc_score(
+        y[60:], train.decision_function(X[60:]))
+    # The cut is computed from the training scores alone, and is the best one there.
+    from models_quantum import _balanced_cut
+
+    assert train.threshold_ == _balanced_cut(zero.decision_function(X[:60]), y[:60])
+    assert balanced_accuracy_score(y[:60], train.predict(X[:60])) >= balanced_accuracy_score(
+        y[:60], zero.predict(X[:60]))
+    # Refitting on different test data cannot happen through decision_function.
+    t = train.threshold_
+    train.decision_function(X[60:] + 0.5)
+    assert train.threshold_ == t
+
+
+def test_balanced_cut_ties_prefer_zero():
+    from models_quantum import _balanced_cut
+
+    # Cuts -4 (all +1) and -1.5 both give tpr + tnr = 1; the one nearer 0 wins.
+    assert _balanced_cut(np.array([-3.0, -2.0, -1.0, 0.0]), np.array([1, -1, 1, -1])) == -1.5
+    assert _balanced_cut(np.array([-1.0, 0.2, 0.4, 2.0]), np.array([-1, -1, 1, 1])) == pytest.approx(0.3)
 
 
 def test_qubo_matches_direct_energy():

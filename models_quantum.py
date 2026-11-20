@@ -101,6 +101,22 @@ def _device(n_qubits: int, eval_mode: str, seed: int = 0):
     raise ValueError(f"unknown eval_mode {eval_mode!r}; options: exact, shots, noisy")
 
 
+def _balanced_cut(scores, y) -> float:
+    """Cut c maximizing balanced accuracy of ``scores >= c`` on (training) labels y.
+
+    Candidates are midpoints between consecutive distinct scores, plus one below
+    all of them. Ties go to the cut closest to 0, so a cut that does not help
+    leaves the model's own decision rule in place.
+    """
+    s = np.unique(scores)
+    cuts = np.concatenate([[s[0] - 1.0], (s[:-1] + s[1:]) / 2.0])
+    pred = scores[None, :] >= cuts[:, None]
+    tpr = (pred & (y > 0)).sum(axis=1) / max(np.sum(y > 0), 1)
+    tnr = (~pred & (y < 0)).sum(axis=1) / max(np.sum(y < 0), 1)
+    best = np.flatnonzero(tpr + tnr == np.max(tpr + tnr))
+    return float(cuts[best[np.argmin(np.abs(cuts[best]))]])
+
+
 class VQCClassifier(ClassifierMixin, BaseEstimator):
     """Variational quantum classifier with labels in {-1, +1}.
 
@@ -117,6 +133,14 @@ class VQCClassifier(ClassifierMixin, BaseEstimator):
         (statevector), "shots" (1,024 samples) or "noisy" (noise model + shots).
         Training is always exact.
     seed : controls initialization and mini-batch order.
+    loss : "mse" (squared error against {-1, +1}) or "logistic"
+        (mean log(1 + exp(-y * a * (out + b))), with a trainable output scale
+        ``a`` starting at 3 so the bounded output can give confident predictions).
+    class_weight : None or "balanced" (each sample's loss weighted by the inverse
+        frequency of its class in the training data).
+    threshold : "zero" (predict sign of the score) or "train" (the cut that
+        maximizes balanced accuracy on the TRAINING scores, stored in
+        ``threshold_`` and subtracted in ``decision_function``).
     """
 
     def __init__(
@@ -131,6 +155,9 @@ class VQCClassifier(ClassifierMixin, BaseEstimator):
         init_scale: float = 0.1,
         eval_mode: str = "exact",
         seed: int = 0,
+        loss: str = "mse",
+        class_weight: str | None = None,
+        threshold: str = "zero",
     ):
         self.n_qubits = n_qubits
         self.n_layers = n_layers
@@ -142,6 +169,9 @@ class VQCClassifier(ClassifierMixin, BaseEstimator):
         self.init_scale = init_scale
         self.eval_mode = eval_mode
         self.seed = seed
+        self.loss = loss
+        self.class_weight = class_weight
+        self.threshold = threshold
 
     # -- circuit ------------------------------------------------------------ #
     def _build_qnode(self, eval_mode: str = "exact"):
@@ -183,21 +213,39 @@ class VQCClassifier(ClassifierMixin, BaseEstimator):
             raise ValueError(f"got {X.shape[1]} features for {self.n_qubits} qubits")
         if not set(np.unique(y)) <= {-1.0, 1.0}:
             raise ValueError("labels must be in {-1, +1}")
+        if self.loss not in ("mse", "logistic"):
+            raise ValueError(f"unknown loss {self.loss!r}; options: mse, logistic")
+        if self.class_weight not in (None, "balanced"):
+            raise ValueError(f"unknown class_weight {self.class_weight!r}; options: None, balanced")
+        if self.threshold not in ("zero", "train"):
+            raise ValueError(f"unknown threshold {self.threshold!r}; options: zero, train")
 
         self.classes_ = np.array([-1, 1])
         self.circuit_ = self._build_qnode()
         rng = np.random.default_rng(self.seed)
+        logistic = self.loss == "logistic"
+
+        # Per-sample loss weights, n / (2 * n_class) as in scikit-learn's "balanced".
+        if self.class_weight == "balanced":
+            n_pos, n_neg = np.sum(y > 0), np.sum(y < 0)
+            sample_w = np.where(y > 0, len(y) / (2.0 * n_pos), len(y) / (2.0 * n_neg))
+        else:
+            sample_w = np.ones(len(y))
 
         weights = pnp.array(
             rng.normal(0.0, self.init_scale, size=(self.n_layers, self.n_qubits, 2)),
             requires_grad=True,
         )
         bias = pnp.array(0.0, requires_grad=True)
+        params = [weights, bias] + ([pnp.array(3.0, requires_grad=True)] if logistic else [])
         opt = qml.AdamOptimizer(stepsize=self.lr)
 
-        def cost(w, b, Xb, yb):
+        def cost(w, b, *a, Xb, yb, sb):
             out = self.circuit_(Xb, w) + b
-            return pnp.mean((out - yb) ** 2)
+            if logistic:
+                # log(1 + exp(-m)) written as logaddexp so large margins cannot overflow
+                return pnp.mean(sb * pnp.logaddexp(0.0, -yb * a[0] * out))
+            return pnp.mean(sb * (out - yb) ** 2)
 
         self.loss_history_ = []
         start = time.perf_counter()
@@ -209,23 +257,33 @@ class VQCClassifier(ClassifierMixin, BaseEstimator):
                 idx = order[i : i + self.batch_size]
                 Xb = pnp.array(X[idx], requires_grad=False)
                 yb = pnp.array(y[idx], requires_grad=False)
-                (weights, bias), loss = opt.step_and_cost(
-                    lambda w, b: cost(w, b, Xb, yb), weights, bias
+                sb = pnp.array(sample_w[idx], requires_grad=False)
+                params, loss = opt.step_and_cost(
+                    lambda *p: cost(*p, Xb=Xb, yb=yb, sb=sb), *params
                 )
+                params = list(params)
                 epoch_losses.append(float(loss))
             self.loss_history_.append(float(np.mean(epoch_losses)))
         self.train_time_ = time.perf_counter() - start
 
-        self.weights_ = np.array(weights)
-        self.bias_ = float(bias)
-        self.n_params_ = int(self.weights_.size + 1)
+        self.weights_ = np.array(params[0])
+        self.bias_ = float(params[1])
+        self.a_ = float(params[2]) if logistic else 1.0
+        self.n_params_ = int(self.weights_.size + 1 + logistic)
+
+        self.threshold_ = 0.0
+        if self.threshold == "train":
+            self.threshold_ = _balanced_cut(self._score(X, self.circuit_), y)
         return self
+
+    def _score(self, X, circuit):
+        out = circuit(pnp.array(X, requires_grad=False), self.weights_)
+        return self.a_ * (np.asarray(out, dtype=float).reshape(-1) + self.bias_)
 
     def decision_function(self, X):
         X = np.asarray(X, dtype=float)
         circuit = self.circuit_ if self.eval_mode == "exact" else self._build_qnode(self.eval_mode)
-        out = circuit(pnp.array(X, requires_grad=False), self.weights_)
-        return np.asarray(out, dtype=float).reshape(-1) + self.bias_
+        return self._score(X, circuit) - self.threshold_
 
     def predict(self, X):
         return np.where(self.decision_function(X) >= 0, 1, -1)
