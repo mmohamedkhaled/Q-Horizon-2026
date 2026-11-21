@@ -73,13 +73,15 @@ From `results/gold_fourier_copy.csv` and `results/gold_fourier_accuracy.csv` (5-
 
 The copy is exact wherever there are more training samples than terms. For D1 with three re-uploads there are 2,401 terms and only 455 training samples, so the fit is slightly underdetermined and R² drops to 0.996.
 
-**Accuracy.** Trained directly on the labels with the same tuning budget, the classical Fourier model beats the VQC it mirrors:
+**Accuracy.** Trained directly on the labels with the same tuning budget, the classical Fourier model matches or exceeds the VQC it mirrors on D1 and on D2 with re-uploading; on D2 with angle encoding both are near chance and the VQC is nominally ahead (paired difference −0.018 ± 0.070) (accuracy, mean ± std over 15 runs; both at input scale 1; VQC numbers include the Stage 1 loss and threshold options, first version in brackets):
 
 | Dataset | VQC | Fourier model |
 | --- | --- | --- |
-| D1, angle | 0.909 ± 0.049 | 0.960 ± 0.017 |
-| D1, re-upload | 0.910 ± 0.032 | 0.954 ± 0.015 |
-| D2, angle | 0.554 ± 0.051 | 0.549 ± 0.053 |
-| D2, re-upload | 0.620 ± 0.079 | 0.793 ± 0.058 |
+| D1, angle | 0.945 ± 0.019 (0.909) | 0.960 ± 0.017 |
+| D1, re-upload | 0.933 ± 0.028 (0.910) | 0.954 ± 0.015 |
+| D2, angle | 0.567 ± 0.039 (0.554) | 0.549 ± 0.053 |
+| D2, re-upload | 0.642 ± 0.088 (0.620) | 0.793 ± 0.058 |
+
+**With a tuned input scale.** A VQC that encodes scale·x computes a Fourier series in scale·x, so its twin is the Fourier model on scale·x. Letting each model tune its own scale (same space, folds and 10 trials; `experiments/gold_fourier_scaled.py`) gives, on D1: angle 0.961 ± 0.021 (Fourier) vs 0.945 ± 0.018 (VQC), ROC-AUC 0.993 vs 0.986; re-uploading 0.963 ± 0.013 vs 0.922 ± 0.059, ROC-AUC 0.993 vs 0.986. The conclusion is the same as at scale 1; the angle gaps are within one standard deviation in both comparisons.
 
 Both models use the same Fourier span, but the VQC reaches a constrained subset of its coefficient space. The classical model sets coefficients freely and uses a convex regularized optimization problem. The VQC trains rotation angles through a nonconvex problem. Different optimization, regularization and loss choices can all contribute to the observed accuracy gap; the experiments do not isolate each cause.

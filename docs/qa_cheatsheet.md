@@ -21,10 +21,10 @@ We cannot infer a specific machine's accuracy from these simulations. The origin
 It was our first idea, and we ran it as a bonus. With 10 qubits there are only 1,024 possible teams, so brute force is exact and instant. QAOA found the best team 21 to 28% of the time per try, simulated annealing 80%. It also has no data encoding, which the Gold tier asks us to study.
 
 **7. Which result surprised you most?**
-Two. The ZZ encoding, which gives 100% on D2, drops medical-data accuracy from 91% to 67%. And on quantum states, a logistic regression on measurement results matched our quantum network at every budget.
+Two. The ZZ encoding, which gives 100% on D2, drops medical-data accuracy from 94.5% to 65% at the default input scale (letting it tune the input scale brings it back to 91%). And on quantum states, a logistic regression on measurement results matched our quantum network at every budget.
 
 **8. Why does the VQC lose to the quantum kernel on the same data?**
-Both use the same encoding, but the kernel hands the decision to an SVM, whose training has one best solution. The VQC must train its own angles on a bumpy loss surface. About 3 points of its gap are just a misplaced decision threshold.
+Both use the same encoding, but the kernel hands the decision to an SVM, whose training has one best solution. The VQC must train its own angles on a bumpy loss surface. In our first version about 3 points of its gap were just a misplaced decision threshold; tuning the threshold, loss and class weights closed most of it (94.5% vs 95.9%).
 
 **9. What exactly is the "Fourier" argument?**
 Each feature enters through one rotation, which can only contribute a constant, a sine or a cosine. Four features give 3⁴ = 81 combinations. The circuit's output is a weighted sum of those, and its trainable gates only set the weights. This follows Schuld, Sweke and Meyer (2021).

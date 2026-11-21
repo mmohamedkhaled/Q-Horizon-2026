@@ -44,9 +44,115 @@ def test_kernel_methods_agree():
     rng = np.random.default_rng(0)
     A, B = rng.uniform(0, np.pi, (5, 3)), rng.uniform(0, np.pi, (4, 3))
     for enc in ("angle", "zz"):
-        fast = QuantumKernelSVC(n_qubits=3, encoding=enc).kernel(A, B)
-        circ = QuantumKernelSVC(n_qubits=3, encoding=enc, method="compute_uncompute").kernel(A, B)
-        assert np.allclose(fast, circ, atol=1e-8)
+        for scale in (1.0, 0.3):
+            fast = QuantumKernelSVC(n_qubits=3, encoding=enc, scale=scale).kernel(A, B)
+            circ = QuantumKernelSVC(n_qubits=3, encoding=enc, scale=scale,
+                                    method="compute_uncompute").kernel(A, B)
+            assert np.allclose(fast, circ, atol=1e-8)
+            # scale multiplies the features before encoding, nothing else
+            ref = QuantumKernelSVC(n_qubits=3, encoding=enc).kernel(scale * A, scale * B)
+            assert np.allclose(fast, ref, atol=1e-12)
+
+
+def test_kernel_scale_one_reproduces_old_kernels():
+    """Reference values recorded from QuantumKernelSVC before ``scale`` existed."""
+    from models_quantum import QuantumKernelSVC
+
+    rng = np.random.default_rng(0)
+    A, B = rng.uniform(0, np.pi, (3, 2)), rng.uniform(0, np.pi, (2, 2))
+    ref = {"angle": [0.561841920415, 0.24650534366, 0.075491970273, 0.008073159847,
+                     0.825891888678, 0.830052859749],
+           "zz": [0.116791808182, 0.424335784132, 0.419612691079, 0.058225483191,
+                  0.278274904936, 0.31874771625]}
+    for enc, expected in ref.items():
+        for kw in ({}, {"scale": 1.0}):
+            K = QuantumKernelSVC(n_qubits=2, encoding=enc, **kw).kernel(A, B)
+            assert np.allclose(K.ravel(), expected, atol=1e-11)
+
+
+@pytest.mark.parametrize("encoding", ["angle", "zz", "reupload"])
+def test_vqc_scale_equals_scaled_inputs(encoding):
+    """Training (incl. the train threshold) and scoring with scale s equals feeding
+    s * X to an unscaled VQC; 2 layers so re-uploading's second encoding counts."""
+    X, y = _toy()
+    kw = dict(n_qubits=2, n_layers=2, epochs=2, encoding=encoding, threshold="train")
+    a = VQCClassifier(**kw, scale=0.3).fit(X[:30], y[:30])
+    b = VQCClassifier(**kw).fit(0.3 * X[:30], y[:30])
+    assert a.threshold_ == b.threshold_
+    assert np.allclose(a.decision_function(X[30:]), b.decision_function(0.3 * X[30:]), atol=1e-12)
+    a.eval_mode = b.eval_mode = "shots"  # the rebuilt shots circuit is scaled too
+    assert np.allclose(a.decision_function(X[30:]), b.decision_function(0.3 * X[30:]))
+
+
+def test_kernel_shots_path_is_scaled():
+    from models_quantum import QuantumKernelSVC
+
+    X, y = _toy(20)
+    a = QuantumKernelSVC(n_qubits=2, encoding="zz", scale=0.3, eval_mode="shots").fit(X, y)
+    b = QuantumKernelSVC(n_qubits=2, encoding="zz", eval_mode="shots").fit(0.3 * X, y)
+    assert np.allclose(a.decision_function(X[:5]), b.decision_function(0.3 * X[:5]))
+
+
+@pytest.mark.parametrize("bad", [0.0, -1.0, np.inf, np.nan])
+def test_invalid_scale_rejected(bad):
+    from models_quantum import QuantumKernelSVC
+
+    X, y = _toy(8)
+    for model in (VQCClassifier(n_qubits=2, epochs=1, scale=bad), QuantumKernelSVC(n_qubits=2, scale=bad)):
+        with pytest.raises(ValueError, match="scale"):
+            model.fit(X, y)
+
+
+def test_scale_ablation_keeps_other_draws():
+    """The ablation fixes scale = 1 without changing any other sampled hyperparameter."""
+    from sklearn.model_selection import ParameterSampler
+
+    from experiments.ablation_scale import SCALE_ONE
+    from experiments.search_spaces import SPACES
+
+    for name in ("vqc_scale", "qkernel_scale"):
+        for seed in (0, 1, 2):
+            tuned = list(ParameterSampler(SPACES[name], 10, random_state=seed))
+            fixed = list(ParameterSampler({**SPACES[name], "scale": SCALE_ONE}, 10, random_state=seed))
+            assert all(f.pop("scale") == 1.0 for f in fixed)
+            assert [{k: v for k, v in t.items() if k != "scale"} for t in tuned] == fixed
+
+
+def test_scale_tuned_for_zz_on_d1_only():
+    """gold_encodings tunes the scale for the ZZ models on D1 only; silver_d1/d2 never do."""
+    import inspect
+
+    from evaluate import DEFAULT_N_TRIALS
+    from experiments import common, gold_encodings, silver_d1, silver_d2
+    from experiments.common import Settings
+    from experiments.gold_encodings import quantum_roster
+    from experiments.search_spaces import QUICK_SPACES, SPACES
+
+    for mod in (common, silver_d1, silver_d2):
+        assert "scale" not in inspect.getsource(mod), mod.__name__
+    src = inspect.getsource(gold_encodings.main)
+    assert 'quantum_roster(4, s, scale_encodings=("zz",)), X1' in src
+    assert "quantum_roster(2, s), X2" in src
+    for spaces in (SPACES, QUICK_SPACES):
+        s = Settings(False, (0,), 5, DEFAULT_N_TRIALS, 30, spaces)
+        assert not any("scale" in sp for _, sp in quantum_roster(2, s).values())
+        tuned = {n for n, (_, sp) in quantum_roster(4, s, scale_encodings=("zz",)).items() if "scale" in sp}
+        assert tuned == {"vqc_zz", "qkernel_zz"}
+        for name in ("vqc", "qkernel", "fourier_angle", "fourier_reupload"):
+            assert spaces[f"{name}_scale"] == {**spaces[name], "scale": spaces[f"{name}_scale"]["scale"]}
+            assert spaces[f"{name}_scale"]["scale"].support() == pytest.approx((0.02, 2.0))
+
+
+def test_scaled_fourier_equals_fourier_on_scaled_inputs():
+    from experiments.gold_fourier_scaled import ScaledFourier
+    from models_classical import FourierFeatureClassifier
+
+    rng = np.random.default_rng(0)
+    X, y = rng.uniform(0, np.pi, (40, 2)), np.where(rng.random(40) > 0.5, 1, -1)
+    a = ScaledFourier(max_freq=2, scale=0.3).fit(X, y)
+    b = FourierFeatureClassifier(max_freq=2).fit(0.3 * X, y)
+    np.testing.assert_allclose(a.decision_function(X), b.decision_function(0.3 * X))
+    assert a.get_params()["scale"] == 0.3
 
 
 def test_mlp_param_budget_close_to_vqc():
@@ -96,9 +202,10 @@ def test_vqc_defaults_reproduce_old_outputs():
     ref = {"angle": [0.969274209737, -0.566352654641, -0.862422792927, -0.767693085644],
            "zz": [-0.301223576769, -0.165935568339, 0.247684501903, -0.539231834474]}
     for enc, expected in ref.items():
-        v = VQCClassifier(n_qubits=2, n_layers=1, epochs=2, encoding=enc).fit(X[:30], y[:30])
-        assert v.n_params_ == 5 and v.threshold_ == 0.0
-        assert np.allclose(v.decision_function(X[30:34]), expected, atol=1e-10)
+        for kw in ({}, {"scale": 1.0}):
+            v = VQCClassifier(n_qubits=2, n_layers=1, epochs=2, encoding=enc, **kw).fit(X[:30], y[:30])
+            assert v.n_params_ == 5 and v.threshold_ == 0.0
+            assert np.allclose(v.decision_function(X[30:34]), expected, atol=1e-10)
 
 
 def test_logistic_loss_trains():

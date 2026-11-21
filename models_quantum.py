@@ -117,6 +117,11 @@ def _balanced_cut(scores, y) -> float:
     return float(cuts[best[np.argmin(np.abs(cuts[best]))]])
 
 
+def _check_scale(scale) -> None:
+    if not (np.isfinite(scale) and scale > 0):
+        raise ValueError(f"scale must be a positive finite number, got {scale!r}")
+
+
 class VQCClassifier(ClassifierMixin, BaseEstimator):
     """Variational quantum classifier with labels in {-1, +1}.
 
@@ -141,6 +146,7 @@ class VQCClassifier(ClassifierMixin, BaseEstimator):
     threshold : "zero" (predict sign of the score) or "train" (the cut that
         maximizes balanced accuracy on the TRAINING scores, stored in
         ``threshold_`` and subtracted in ``decision_function``).
+    scale : features are multiplied by this before every encoding (x -> scale * x).
     """
 
     def __init__(
@@ -158,6 +164,7 @@ class VQCClassifier(ClassifierMixin, BaseEstimator):
         loss: str = "mse",
         class_weight: str | None = None,
         threshold: str = "zero",
+        scale: float = 1.0,
     ):
         self.n_qubits = n_qubits
         self.n_layers = n_layers
@@ -172,6 +179,7 @@ class VQCClassifier(ClassifierMixin, BaseEstimator):
         self.loss = loss
         self.class_weight = class_weight
         self.threshold = threshold
+        self.scale = scale
 
     # -- circuit ------------------------------------------------------------ #
     def _build_qnode(self, eval_mode: str = "exact"):
@@ -181,6 +189,7 @@ class VQCClassifier(ClassifierMixin, BaseEstimator):
             raise ValueError(f"unknown encoding {self.encoding!r}")
         if self.entanglement not in ENTANGLEMENTS:
             raise ValueError(f"unknown entanglement {self.entanglement!r}")
+        _check_scale(self.scale)
         reupload = self.encoding == "reupload"
         encode = angle_encoding if reupload else ENCODINGS[self.encoding]
         wires = list(range(self.n_qubits))
@@ -193,7 +202,7 @@ class VQCClassifier(ClassifierMixin, BaseEstimator):
         def circuit(x, weights):
             for layer in range(self.n_layers):
                 if layer == 0 or reupload:
-                    encode(x, wires)
+                    encode(self.scale * x, wires)
                     if noisy:
                         _depolarize(wires)
                 ansatz_layer(weights[layer], wires, self.entanglement)
@@ -306,22 +315,29 @@ class QuantumKernelSVC(ClassifierMixin, BaseEstimator):
     ``eval_mode`` sets how the TEST kernel is estimated (training is always exact):
     "exact"; "shots" (each entry estimated from 1,024 compute-uncompute runs);
     "noisy" (compute-uncompute under the noise model, then 1,024 shots).
+
+    ``scale`` multiplies features before encoding (x -> scale * x) in every
+    method. For angle encoding it sets the kernel's bandwidth, as gamma does for
+    the RBF SVM. For ZZ it also changes the pair phases 2(pi - s x_i)(pi - s x_j).
     """
 
     def __init__(self, n_qubits: int = 4, encoding: str = "angle", C: float = 1.0,
-                 method: str = "statevector", eval_mode: str = "exact", seed: int = 0):
+                 method: str = "statevector", eval_mode: str = "exact", seed: int = 0,
+                 scale: float = 1.0):
         self.n_qubits = n_qubits
         self.encoding = encoding
         self.C = C
         self.method = method
         self.eval_mode = eval_mode
         self.seed = seed
+        self.scale = scale
 
     def _check(self):
         if self.n_qubits > MAX_QUBITS:
             raise ValueError(f"n_qubits={self.n_qubits} exceeds the {MAX_QUBITS}-qubit cap")
         if self.encoding not in ENCODINGS:
             raise ValueError(f"unknown encoding {self.encoding!r}")
+        _check_scale(self.scale)
 
     def _states(self, X):
         encode = ENCODINGS[self.encoding]
@@ -330,7 +346,7 @@ class QuantumKernelSVC(ClassifierMixin, BaseEstimator):
 
         @qml.qnode(dev)
         def state(x):
-            encode(x, wires)
+            encode(self.scale * x, wires)
             return qml.state()
 
         return np.asarray(state(np.asarray(X, dtype=float))).reshape(len(X), -1)
@@ -342,10 +358,10 @@ class QuantumKernelSVC(ClassifierMixin, BaseEstimator):
 
         @qml.qnode(dev)
         def circuit(x1, x2):
-            encode(x1, wires)
+            encode(self.scale * x1, wires)
             if noisy:
                 _depolarize(wires)
-            qml.adjoint(encode)(x2, wires)
+            qml.adjoint(encode)(self.scale * x2, wires)
             if noisy:
                 _depolarize(wires)
                 for w in wires:

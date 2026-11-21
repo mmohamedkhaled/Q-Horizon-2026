@@ -28,3 +28,11 @@ SPACES["fourier_angle"] = {"C": loguniform(1e-3, 1e3)}
 SPACES["fourier_reupload"] = {"C": loguniform(1e-3, 1e3), "max_freq": [1, 2, 3]}
 QUICK_SPACES["fourier_angle"] = SPACES["fourier_angle"]
 QUICK_SPACES["fourier_reupload"] = {"C": loguniform(1e-3, 1e3), "max_freq": [1, 2]}
+
+# Spaces that also tune the input scale x -> scale * x (docs/design_choices.md, "Input
+# scale"). gold_encodings uses them for the ZZ models on D1 only; ablation_scale and
+# gold_fourier_scaled use them for every encoding. D2 always keeps scale = 1.
+SCALE = loguniform(0.02, 2.0)
+for _spaces in (SPACES, QUICK_SPACES):
+    for _name in ("vqc", "qkernel", "fourier_angle", "fourier_reupload"):
+        _spaces[f"{_name}_scale"] = {**_spaces[_name], "scale": SCALE}
