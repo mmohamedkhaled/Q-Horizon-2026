@@ -270,8 +270,9 @@ def fig_fourier(title: str, subtitle: str) -> None:
         return
     both = pd.concat([acc, enc], ignore_index=True)
     stats = mean_std(both, ["dataset", "model"])
-    fig, axes = plt.subplots(1, 2, figsize=(9.0, 4.2))
-    fig.subplots_adjust(top=0.76, bottom=0.3, wspace=0.62)
+    # The bar panel holds 4 pairs of labelled bars, so it gets the wider share.
+    fig, axes = plt.subplots(1, 2, figsize=(9.0, 4.2), gridspec_kw={"width_ratios": (1.45, 1)})
+    fig.subplots_adjust(top=0.76, bottom=0.3, wspace=0.55)
 
     ax = axes[0]
     groups = [("D1", "angle", "D1\nangle"), ("D1", "reupload", "D1\nre-upload"),
@@ -458,11 +459,11 @@ TITLES = {
     "learning": ("More data does not close the gap in either direction",
                  "Test accuracy against training-set size, default settings for every model"),
     "encodings": ("The encoding decides the result, and the best one depends on the data",
-                  "Same quantum models, three ways of loading the data"),
+                  "Same quantum models, three ways of loading the data. D1 ZZ bars use a tuned input scale"),
     "depth": ("Deeper circuits help a little; more qubits shrink the gradients fast",
               "Left: accuracy against depth. Right: gradient size against qubit count"),
-    "fourier": ("A classical model with the same sine-wave terms copies the VQC, and beats it",
-                "Angle and re-uploading encodings only; the argument does not apply to ZZ encoding"),
+    "fourier": ("A classical model with the same sine-wave terms copies the VQC, and matches or exceeds it on D1",
+                "Angle and re-uploading encodings at input scale 1; on D2 with angle encoding both are near chance. Not ZZ"),
     "noise": ("At this circuit depth, shots and noise cost less than one point of accuracy",
               "Each model trained once on the ideal simulator, then scored three ways"),
     "d3": ("On quantum states, classical measurements needed no more copies than the QCNN",

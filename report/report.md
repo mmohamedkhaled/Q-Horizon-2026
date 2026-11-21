@@ -54,16 +54,16 @@ We found and fixed two problems in our own pipeline, both of which would have bi
 
 | | Prediction | Result | Verdict |
 | --- | --- | --- | --- |
-| H1 | On D1, classical models match or beat quantum ones | Classical 95.5 to 96.1%; quantum kernel 95.9 ± 1.6%; VQC 90.9 ± 4.9% | Supported |
+| H1 | On D1, classical models match or beat quantum ones | Classical 95.5 to 96.1%; quantum kernel 95.9 ± 1.6%; VQC 94.5 ± 1.9% (90.9 ± 4.9% before the Stage 1 fixes) | Supported |
 | H2 | On D2, the quantum kernel beats the RBF kernel | 100% vs 83.3 ± 7.6% (2 features); 100% vs 51.8 ± 8.3% (3 features) | Supported |
-| H3 | ZZ encoding matters on D2, barely on D1 | D2: 100% vs 55% with angle. D1: ZZ lowers the VQC from 90.9% to 66.7% | Half right |
+| H3 | ZZ encoding matters on D2, barely on D1 | D2: 100% vs 55% to 57% with angle. D1, input scale 1: ZZ lowers the VQC from 94.5% to 65.2%; with a tuned input scale ZZ reaches 91.1% | Half right |
 | H4 | Accuracy rises with depth, then falls | 67.8%, 89.0%, 89.6%, 91.1% at depths 1 to 4; no fall | Not supported |
-| H5 | A classical model with the circuit's sine-wave terms matches the VQC | Copies it with R² = 1.000; trained alone it scores 96.0% vs 90.9% | Supported |
+| H5 | A classical model with the circuit's sine-wave terms matches the VQC | Copies it with R² = 1.000; trained alone it matches or exceeds it: 96.0% vs 94.5% at input scale 1, 96.1% vs 94.5% when both tune their scale | Supported |
 | H6 | On D3, the QCNN needs fewer copies | Classical is equal or better at every budget (100% vs 97.5% at 64 copies) | Not supported |
 
 ![The encoding decides the result](../figures/fig3_encodings.png)
 
-**Encoding was the most important design choice (H3).** The ZZ encoding takes quantum models from chance to 100% on D2 and from 91% down to 67% on D1. Re-uploading changed little on either dataset. Other findings, in brief:
+**Encoding was the most important design choice (H3).** The ZZ encoding takes quantum models from chance to 100% on D2 and, at the default input scale, from 94.5% down to 65% on D1 (ROC-AUC 0.989 to 0.677). Tuning an input scale for ZZ only recovers most of this (VQC 91.1 ± 3.9%, ROC-AUC 0.966; kernel 94.2 ± 1.2%, ROC-AUC 0.984), better than the same candidate settings at scale 1 in all 15 paired runs; the same tuning did not help angle or re-uploading encodings. Re-uploading changed little on either dataset. Other findings, in brief:
 
 - **Depth and entanglement.** With no CNOT gates the VQC stays at 89% on D1 at any depth, because its readout then sees a single feature. With a ring of CNOTs and one layer it drops to 68%: the ring moves the most informative feature away from the measured qubit.
 - **Training data.** More data did not close the gap in either direction. On D1 the VQC stays near 89% from 50 to 400 samples; on D2 the quantum models reach 92 to 96% with only 20 samples while classical models stay near chance.
@@ -72,7 +72,7 @@ We found and fixed two problems in our own pipeline, both of which would have bi
 
 ## 6. Where quantum helps, where it fails, and why
 
-**Why the VQC loses on medical data.** With angle encoding, a circuit's output is exactly a weighted sum of sine and cosine terms of the inputs [2]: 81 terms for 4 qubits. We built a classical linear model on those same 81 terms. It reproduces our trained VQC on unseen patients exactly (R² = 1.000), and when trained directly on the labels it beats the VQC, 96.0% against 90.9%. The freely weighted classical Fourier model contains the circuit functions, while the VQC reaches a constrained coefficient subset through its rotation angles. Its optimization is nonconvex, whereas the classical regularized fit is convex. Loss, regularization and optimization differences can all contribute to the accuracy gap; this experiment does not isolate each cause. Part of the remaining gap is a calibration effect: the VQC ranks patients almost as well as the classical models (ROC-AUC 0.984 against 0.992), and choosing its decision threshold on training data recovers about 3 points.
+**Why the VQC loses on medical data.** With angle encoding, a circuit's output is exactly a weighted sum of sine and cosine terms of the inputs [2]: 81 terms for 4 qubits. We built a classical linear model on those same 81 terms. It reproduces our trained VQC on unseen patients exactly (R² = 1.000), and when trained directly on the labels it matches or exceeds the VQC: 96.0% against 94.5% when both use the default input range, and 96.1% against 94.5% when each tunes its own input scale (ROC-AUC 0.993 against 0.989 and 0.986). The freely weighted classical Fourier model contains the circuit functions, while the VQC reaches a constrained coefficient subset through its rotation angles. Its optimization is nonconvex, whereas the classical regularized fit is convex. Loss, regularization and optimization differences can all contribute to the accuracy gap; this experiment does not isolate each cause. In our first version the gap was larger (90.9%), mostly a calibration effect: the VQC ranked patients almost as well as the classical models (ROC-AUC 0.984 against 0.992), and adding a training-data decision threshold, logistic loss and class weighting to its search space closed most of it.
 
 **Why quantum wins on D2.** The ZZ encoding has the same structure as the circuit that generated D2's labels, so samples of the same class end up as similar quantum states. Classical kernels have no such built-in knowledge: the RBF SVM gets 83% on 2 features and falls to chance on 3. The advantage comes from the encoding matching the data, a point also made in [3]. It is not a general property of quantum models, as the same encoding's failure on D1 shows.
 

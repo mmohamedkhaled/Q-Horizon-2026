@@ -2,7 +2,7 @@
 
 Our entry for the **Q Horizon 2026 Quantum Computing Competition**. We train small quantum classifiers (10 qubits or fewer, on simulators) and compare them with classical models on diagnostic measurements, industrial records and quantum states. The aim is to find out where the quantum approach helps, where it fails, and why.
 
-**Short answer:** in these small simulations, useful feature geometry matters. On medical data, classical models win (96% vs 91% for the trained quantum circuit), and a classical model can copy that circuit. On circuit-generated data, the ZZ models beat the original RBF/MLP baselines; an explicit classical density-feature reference now tests the same geometry. On spin-chain states, classical measurements did just as well as our quantum network. These results do not demonstrate computational quantum advantage.
+**Short answer:** in these small simulations, useful feature geometry matters. On medical data, classical models match or beat the quantum ones (96% vs 94.5% for the trained quantum circuit), and a classical model can copy that circuit. On circuit-generated data, the ZZ models beat the original RBF/MLP baselines; an explicit classical density-feature reference now tests the same geometry. On spin-chain states, classical measurements did just as well as our quantum network. These results do not demonstrate computational quantum advantage.
 
 ![Accuracy of every core model on two datasets](figures/fig1_headline_grid.png)
 
@@ -20,18 +20,18 @@ We wrote six predictions down before running anything. Full numbers are in [resu
 
 | | Prediction | Verdict |
 | --- | --- | --- |
-| H1 | Classical models match or beat quantum ones on medical data | Supported: 96% vs 91% (VQC); the quantum kernel ties at 96% |
+| H1 | Classical models match or beat quantum ones on medical data | Supported: 96% vs 94.5% (VQC; 91% before the Stage 1 fixes); the quantum kernel ties at 96% |
 | H2 | The quantum kernel beats a classical kernel on quantum-structured data | Supported: 100% vs 83% (2 features), 100% vs 52% (3 features) |
-| H3 | Entangling encoding matters on D2 and barely on D1 | Half right: on D1 it mattered too, and it hurt (91% down to 67%) |
+| H3 | Entangling encoding matters on D2 and barely on D1 | Half right: on D1 it mattered too. At input scale 1 it hurt (VQC 94.5% with angle, 65% with ZZ); tuning the input scale for ZZ recovers 91% |
 | H4 | Accuracy rises with depth, then falls | Not supported: it rose slowly and never fell at depths 1 to 4 |
-| H5 | A classical model built from the circuit's sine-wave terms matches the VQC | Supported: it copies the VQC exactly (R² = 1.000) and beats it (96% vs 91%) |
+| H5 | A classical model built from the circuit's sine-wave terms matches the VQC | Supported: it copies the VQC exactly (R² = 1.000) and matches or exceeds it (96.0% vs 94.5% at input scale 1; 96.1% vs 94.5% when both tune their own scale) |
 | H6 | On quantum states, the quantum model needs fewer copies | Not supported: classical models needed no more copies at any budget |
 
 ## Why: the main explanation
 
-With angle encoding, the output of our circuit is exactly a weighted sum of 81 sine-and-cosine terms of the inputs. A plain linear model on those 81 terms reproduces the trained circuit on unseen patients, and trained on its own it does better, because it is far easier to optimize. So on this data the circuit has no hidden extra power. The derivation and results are in [docs/fourier.md](docs/fourier.md).
+With angle encoding, the output of our circuit is exactly a weighted sum of 81 sine-and-cosine terms of the inputs. A plain linear model on those 81 terms reproduces the trained circuit on unseen patients, and trained on its own it matches or exceeds it, because it is far easier to optimize. So on this data the circuit has no hidden extra power. The derivation and results are in [docs/fourier.md](docs/fourier.md).
 
-Quantum models won only with the ZZ encoding on D2, where the encoding matches how the data was made. The same encoding on medical data dropped accuracy to 67%.
+Quantum models won only with the ZZ encoding on D2, where the encoding matches how the data was made. The same encoding on medical data dropped VQC accuracy to 65% at the default input scale; letting the ZZ models tune an input scale brings it back to 91% (kernel 94%), still below angle encoding. That fix is specific to ZZ on this dataset: it did not help angle or re-uploading encodings ([docs/design_choices.md](docs/design_choices.md), "Input scale").
 
 ## Application extension: decisions, costs, and classical equivalents
 
@@ -100,7 +100,10 @@ Every experiment writes `results/<name>.csv` with one row per model, seed and fo
 | `experiments.gold_depth` | Depth and entanglement pattern (H4) | 15 min |
 | `experiments.gold_gradients` | Gradient size vs qubits and depth (H4) | 4 min |
 | `experiments.gold_noise` | Shots and a noise model | 10 min |
+| `experiments.ablation_scale` | Input scale tuned vs fixed at 1 on the same candidates, every encoding (H3) | 85 min |
 | `experiments.gold_fourier` | Classical copy of the VQC (H5) | 5 min |
+| `experiments.gold_fourier_scaled` | Fourier model tuning its own input scale (H5, second comparison) | under 1 min |
+| `experiments.audit_application_code` | Saved application results still valid after model-code changes | 6 min |
 | `experiments.stretch_d3` | Quantum states: QCNN vs classical measurements (H6) | 6 min |
 | `experiments.bonus_qboost` | QBoost with QAOA vs brute force and AdaBoost | 3 min |
 | `experiments.check_d2_standardization` | Fairness check for classical models on D2 | under 1 min |

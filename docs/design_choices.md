@@ -26,6 +26,7 @@ Every quantum design choice, what we picked, and why. Section 3 of the report dr
 
 **Choice:** the expectation ⟨Z₀⟩ ∈ [−1, 1] plus a trainable bias b; predict sign(⟨Z₀⟩ + b); mean squared error against labels in {−1, +1}.
 **Why:** a single-qubit measurement is the cheapest readout on hardware, and the bias lets the decision threshold move away from 0, which matters on D1 where 37% of samples are malignant. MSE is smooth and bounded, which keeps gradients well behaved.
+**Tuned options (Stage 1):** the VQC's search space also chooses `loss` ("mse", or "logistic": log(1 + exp(−y·a·f)) with a trainable output scale a, since ⟨Z₀⟩ + b alone is bounded), `class_weight` (None or "balanced", scikit-learn's n / (2·n_class) per sample) and `threshold` ("zero", or "train": the cut that maximizes balanced accuracy on the training scores, never on validation or test data). They share the same 10 trials as every other model. The defaults (MSE, no weights, threshold 0) reproduce the original model exactly, which the application benchmarks rely on (`experiments/audit_application_code.py`). Why: the first VQC ranked patients almost as well as the classical models (ROC-AUC 0.984) but lost accuracy to a misplaced cut-off under squared error with unbalanced classes; these options raised it from 0.909 to 0.945 on D1.
 
 ## Optimizer
 
@@ -36,6 +37,13 @@ Every quantum design choice, what we picked, and why. Section 3 of the report dr
 
 **Choice:** k(x, x′) = |⟨ψ(x)|ψ(x′)⟩|² with an SVM on the precomputed kernel. The `compute_uncompute` method (encode x, then undo the encoding of x′, then read the probability of all zeros) is the hardware recipe. It needs n qubits, against 2n + 1 for a swap test.
 **Simulation shortcut:** by default we compute the same number exactly from the N simulated states (`statevector`). A unit test confirms that both methods give identical kernels. Because of this, the 300-sample training cap in the original plan is not needed: the cost is N state simulations, not N² circuits. **This is a deliberate change from `PROJECT_PLAN.md`.**
+
+## Input scale
+
+**Choice:** both quantum models multiply features by `scale` before encoding (x → scale·x, in every encoding and every execution path; default 1). Only the ZZ models on D1 (`vqc_zz`, `qkernel_zz` in `gold_encodings`) tune it, `scale ~ loguniform(0.02, 2.0)`, inside the same 10 trials (spaces `vqc_scale`, `qkernel_scale`). Angle and re-uploading encodings, every D2 model and every other experiment keep scale = 1, except the two that study the scale itself (`ablation_scale`, `gold_fourier_scaled`).
+**Why:** D1's features are mapped to [0, π], and that range is our choice, not the data's. The RBF SVM tunes its width through gamma; the quantum models had no comparable knob. With ZZ encoding the pair phases 2(π − s·xᵢ)(π − s·xⱼ) are large at s = 1, and a smaller scale makes the feature map much smoother: on D1 the ZZ models went from about 0.65 to 0.91 (VQC) and 0.76 to 0.94 (kernel). D2's features are themselves the quantum-native angles that generated the labels, so rescaling them would break the structure being tested (see `data.make_preprocessor`).
+**Why not angle or re-uploading:** we first tuned the scale for every encoding. A same-candidate ablation (`experiments/ablation_scale.py`) showed no gain for them: angle VQC 0.945 vs 0.945, angle kernel 0.959 vs 0.958, re-uploading VQC 0.922 vs 0.941. The larger search space only added variance: a few folds chose a small scale with threshold "zero", which keeps the ranking (ROC-AUC ≥ 0.97) but misplaces the cut-off. Both runs are kept in `results/scale_all_encodings.csv` and `results/ablation_scale.csv`.
+**Caveat:** adding a key to a search space changes every random draw of the other hyperparameters. The ablation fixes `scale` at 1 with the same keys, so both arms see the same 10 candidates and only the scale differs. The gain is specific to ZZ on D1 within this protocol; it is not evidence that quantum models generally benefit, nor that the result generalizes to other data.
 
 ## Tuning budget
 
