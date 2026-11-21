@@ -50,8 +50,28 @@ def save_figure(fig, name):
     plt.close(fig)
 
 
-def load_results(base):
+def code_matches(recorded):
+    """The results' code is the current code, or an audit proved them equivalent.
+
+    The audit (experiments/audit_application_code.py) counts only while the
+    current code and the audit script are exactly the audited versions.
+    """
     from experiments.applications import code_hash
+    from experiments.audit_application_code import OUTPUT, audit_hash
+    current = code_hash()
+    if recorded == current:
+        return True
+    if not OUTPUT.exists():
+        return False
+    proof = json.loads(OUTPUT.read_text())
+    checks = proof.get("checks", [])
+    return (proof["identical_outputs"] is True and proof["recorded_code_sha256"] == recorded
+            and proof["current_code_sha256"] == current and proof["audit_sha256"] == audit_hash()
+            # 40 = the default audit (5 draws x 2 seeds x 2 models x 2 input sets); fewer is too thin.
+            and len(checks) == proof.get("n_checks") >= 40 and all(c["identical"] for c in checks))
+
+
+def load_results(base):
     datasets = {}
     for name in TITLES:
         directory = base / name
@@ -60,8 +80,9 @@ def load_results(base):
             raise ValueError("Submission figures require full runs, not quick smoke tests")
         if manifest["trials"] != 10 or len(manifest["seeds"]) != 3:
             raise ValueError("Submission protocol requires 10 trials and three seeds per application")
-        if manifest["code_sha256"] != code_hash():
-            raise ValueError(f"Application code changed after {name} results were produced; rerun the experiment")
+        if not code_matches(manifest["code_sha256"]):
+            raise ValueError(f"Application code changed after {name} results were produced; rerun the experiment, "
+                             "or prove equivalence with python -m experiments.audit_application_code")
         metrics = pd.read_csv(directory / "metrics.csv")
         expected = set(LABELS)
         if set(metrics.model) != expected:

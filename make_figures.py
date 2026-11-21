@@ -270,8 +270,9 @@ def fig_fourier(title: str, subtitle: str) -> None:
         return
     both = pd.concat([acc, enc], ignore_index=True)
     stats = mean_std(both, ["dataset", "model"])
-    fig, axes = plt.subplots(1, 2, figsize=(9.0, 4.2))
-    fig.subplots_adjust(top=0.76, bottom=0.3, wspace=0.62)
+    # The bar panel holds 4 pairs of labelled bars, so it gets the wider share.
+    fig, axes = plt.subplots(1, 2, figsize=(9.0, 4.2), gridspec_kw={"width_ratios": (1.45, 1)})
+    fig.subplots_adjust(top=0.76, bottom=0.3, wspace=0.55)
 
     ax = axes[0]
     groups = [("D1", "angle", "D1\nangle"), ("D1", "reupload", "D1\nre-upload"),

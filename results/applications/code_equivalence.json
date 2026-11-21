@@ -1,0 +1,414 @@
+{
+  "recorded_code_sha256": "02f18f593b4512d913ff06f640e0d209ea145e0dace4e4320d08ad3260317b51",
+  "recorded_ref": "85f3592",
+  "current_code_sha256": "5585b3e3ed8d0ac2bc288b96df02217019921789035f58ca5a5c380e1b9cbf1e",
+  "changed_files": [
+    "models_quantum.py"
+  ],
+  "identical_outputs": true,
+  "n_checks": 40,
+  "scope": "VQCClassifier and QuantumKernelSVC as built by experiments.applications.model_roster (default loss, threshold, class weight, encoding and scale; tuned lr, n_layers, epochs, C); held-out scores, decisions and fitted parameters compared bit for bit",
+  "audit_sha256": "1ce8be1933352c83ef479408933396f925c4118e7bf4b9267d5f88a5e13e8a9d",
+  "checks": [
+    {
+      "inputs": "clinical",
+      "model": "vqc_angle",
+      "seed": 0,
+      "params": {
+        "epochs": 20,
+        "lr": 0.0445392242204905,
+        "n_layers": 1
+      },
+      "identical": true
+    },
+    {
+      "inputs": "clinical",
+      "model": "vqc_angle",
+      "seed": 0,
+      "params": {
+        "epochs": 30,
+        "lr": 0.049883446878335284,
+        "n_layers": 3
+      },
+      "identical": true
+    },
+    {
+      "inputs": "clinical",
+      "model": "vqc_angle",
+      "seed": 0,
+      "params": {
+        "epochs": 20,
+        "lr": 0.014984363280426887,
+        "n_layers": 1
+      },
+      "identical": true
+    },
+    {
+      "inputs": "clinical",
+      "model": "vqc_angle",
+      "seed": 0,
+      "params": {
+        "epochs": 20,
+        "lr": 0.013670416460291702,
+        "n_layers": 2
+      },
+      "identical": true
+    },
+    {
+      "inputs": "clinical",
+      "model": "vqc_angle",
+      "seed": 0,
+      "params": {
+        "epochs": 40,
+        "lr": 0.1000260297171191,
+        "n_layers": 3
+      },
+      "identical": true
+    },
+    {
+      "inputs": "clinical",
+      "model": "vqc_angle",
+      "seed": 1,
+      "params": {
+        "epochs": 30,
+        "lr": 0.19793376874744667,
+        "n_layers": 1
+      },
+      "identical": true
+    },
+    {
+      "inputs": "clinical",
+      "model": "vqc_angle",
+      "seed": 1,
+      "params": {
+        "epochs": 30,
+        "lr": 0.01525193420194303,
+        "n_layers": 1
+      },
+      "identical": true
+    },
+    {
+      "inputs": "clinical",
+      "model": "vqc_angle",
+      "seed": 1,
+      "params": {
+        "epochs": 20,
+        "lr": 0.02159315592709848,
+        "n_layers": 2
+      },
+      "identical": true
+    },
+    {
+      "inputs": "clinical",
+      "model": "vqc_angle",
+      "seed": 1,
+      "params": {
+        "epochs": 20,
+        "lr": 0.021608036294858107,
+        "n_layers": 3
+      },
+      "identical": true
+    },
+    {
+      "inputs": "clinical",
+      "model": "vqc_angle",
+      "seed": 1,
+      "params": {
+        "epochs": 20,
+        "lr": 0.02347171182412609,
+        "n_layers": 3
+      },
+      "identical": true
+    },
+    {
+      "inputs": "clinical",
+      "model": "qkernel_angle",
+      "seed": 0,
+      "params": {
+        "C": 5.547119471592121
+      },
+      "identical": true
+    },
+    {
+      "inputs": "clinical",
+      "model": "qkernel_angle",
+      "seed": 0,
+      "params": {
+        "C": 37.665768415992964
+      },
+      "identical": true
+    },
+    {
+      "inputs": "clinical",
+      "model": "qkernel_angle",
+      "seed": 0,
+      "params": {
+        "C": 10.323260351976563
+      },
+      "identical": true
+    },
+    {
+      "inputs": "clinical",
+      "model": "qkernel_angle",
+      "seed": 0,
+      "params": {
+        "C": 5.301709347576826
+      },
+      "identical": true
+    },
+    {
+      "inputs": "clinical",
+      "model": "qkernel_angle",
+      "seed": 0,
+      "params": {
+        "C": 1.3130280280658586
+      },
+      "identical": true
+    },
+    {
+      "inputs": "clinical",
+      "model": "qkernel_angle",
+      "seed": 1,
+      "params": {
+        "C": 1.216494146415184
+      },
+      "identical": true
+    },
+    {
+      "inputs": "clinical",
+      "model": "qkernel_angle",
+      "seed": 1,
+      "params": {
+        "C": 39.959722831350625
+      },
+      "identical": true
+    },
+    {
+      "inputs": "clinical",
+      "model": "qkernel_angle",
+      "seed": 1,
+      "params": {
+        "C": 0.010013176560941263
+      },
+      "identical": true
+    },
+    {
+      "inputs": "clinical",
+      "model": "qkernel_angle",
+      "seed": 1,
+      "params": {
+        "C": 0.3248350345086679
+      },
+      "identical": true
+    },
+    {
+      "inputs": "clinical",
+      "model": "qkernel_angle",
+      "seed": 1,
+      "params": {
+        "C": 0.054172571827679705
+      },
+      "identical": true
+    },
+    {
+      "inputs": "random_angles",
+      "model": "vqc_angle",
+      "seed": 0,
+      "params": {
+        "epochs": 20,
+        "lr": 0.0445392242204905,
+        "n_layers": 1
+      },
+      "identical": true
+    },
+    {
+      "inputs": "random_angles",
+      "model": "vqc_angle",
+      "seed": 0,
+      "params": {
+        "epochs": 30,
+        "lr": 0.049883446878335284,
+        "n_layers": 3
+      },
+      "identical": true
+    },
+    {
+      "inputs": "random_angles",
+      "model": "vqc_angle",
+      "seed": 0,
+      "params": {
+        "epochs": 20,
+        "lr": 0.014984363280426887,
+        "n_layers": 1
+      },
+      "identical": true
+    },
+    {
+      "inputs": "random_angles",
+      "model": "vqc_angle",
+      "seed": 0,
+      "params": {
+        "epochs": 20,
+        "lr": 0.013670416460291702,
+        "n_layers": 2
+      },
+      "identical": true
+    },
+    {
+      "inputs": "random_angles",
+      "model": "vqc_angle",
+      "seed": 0,
+      "params": {
+        "epochs": 40,
+        "lr": 0.1000260297171191,
+        "n_layers": 3
+      },
+      "identical": true
+    },
+    {
+      "inputs": "random_angles",
+      "model": "vqc_angle",
+      "seed": 1,
+      "params": {
+        "epochs": 30,
+        "lr": 0.19793376874744667,
+        "n_layers": 1
+      },
+      "identical": true
+    },
+    {
+      "inputs": "random_angles",
+      "model": "vqc_angle",
+      "seed": 1,
+      "params": {
+        "epochs": 30,
+        "lr": 0.01525193420194303,
+        "n_layers": 1
+      },
+      "identical": true
+    },
+    {
+      "inputs": "random_angles",
+      "model": "vqc_angle",
+      "seed": 1,
+      "params": {
+        "epochs": 20,
+        "lr": 0.02159315592709848,
+        "n_layers": 2
+      },
+      "identical": true
+    },
+    {
+      "inputs": "random_angles",
+      "model": "vqc_angle",
+      "seed": 1,
+      "params": {
+        "epochs": 20,
+        "lr": 0.021608036294858107,
+        "n_layers": 3
+      },
+      "identical": true
+    },
+    {
+      "inputs": "random_angles",
+      "model": "vqc_angle",
+      "seed": 1,
+      "params": {
+        "epochs": 20,
+        "lr": 0.02347171182412609,
+        "n_layers": 3
+      },
+      "identical": true
+    },
+    {
+      "inputs": "random_angles",
+      "model": "qkernel_angle",
+      "seed": 0,
+      "params": {
+        "C": 5.547119471592121
+      },
+      "identical": true
+    },
+    {
+      "inputs": "random_angles",
+      "model": "qkernel_angle",
+      "seed": 0,
+      "params": {
+        "C": 37.665768415992964
+      },
+      "identical": true
+    },
+    {
+      "inputs": "random_angles",
+      "model": "qkernel_angle",
+      "seed": 0,
+      "params": {
+        "C": 10.323260351976563
+      },
+      "identical": true
+    },
+    {
+      "inputs": "random_angles",
+      "model": "qkernel_angle",
+      "seed": 0,
+      "params": {
+        "C": 5.301709347576826
+      },
+      "identical": true
+    },
+    {
+      "inputs": "random_angles",
+      "model": "qkernel_angle",
+      "seed": 0,
+      "params": {
+        "C": 1.3130280280658586
+      },
+      "identical": true
+    },
+    {
+      "inputs": "random_angles",
+      "model": "qkernel_angle",
+      "seed": 1,
+      "params": {
+        "C": 1.216494146415184
+      },
+      "identical": true
+    },
+    {
+      "inputs": "random_angles",
+      "model": "qkernel_angle",
+      "seed": 1,
+      "params": {
+        "C": 39.959722831350625
+      },
+      "identical": true
+    },
+    {
+      "inputs": "random_angles",
+      "model": "qkernel_angle",
+      "seed": 1,
+      "params": {
+        "C": 0.010013176560941263
+      },
+      "identical": true
+    },
+    {
+      "inputs": "random_angles",
+      "model": "qkernel_angle",
+      "seed": 1,
+      "params": {
+        "C": 0.3248350345086679
+      },
+      "identical": true
+    },
+    {
+      "inputs": "random_angles",
+      "model": "qkernel_angle",
+      "seed": 1,
+      "params": {
+        "C": 0.054172571827679705
+      },
+      "identical": true
+    }
+  ]
+}

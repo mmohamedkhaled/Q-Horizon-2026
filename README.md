@@ -100,7 +100,10 @@ Every experiment writes `results/<name>.csv` with one row per model, seed and fo
 | `experiments.gold_depth` | Depth and entanglement pattern (H4) | 15 min |
 | `experiments.gold_gradients` | Gradient size vs qubits and depth (H4) | 4 min |
 | `experiments.gold_noise` | Shots and a noise model | 10 min |
+| `experiments.ablation_scale` | Input scale tuned vs fixed at 1 on the same candidates, every encoding (H3) | 85 min |
 | `experiments.gold_fourier` | Classical copy of the VQC (H5) | 5 min |
+| `experiments.gold_fourier_scaled` | Fourier model tuning its own input scale (H5, second comparison) | under 1 min |
+| `experiments.audit_application_code` | Saved application results still valid after model-code changes | 6 min |
 | `experiments.stretch_d3` | Quantum states: QCNN vs classical measurements (H6) | 6 min |
 | `experiments.bonus_qboost` | QBoost with QAOA vs brute force and AdaBoost | 3 min |
 | `experiments.check_d2_standardization` | Fairness check for classical models on D2 | under 1 min |

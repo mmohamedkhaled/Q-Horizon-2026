@@ -148,6 +148,22 @@ and tables; it refuses stale or incomplete corrections. `run_remaining.py`
 now includes this step automatically. An already-running copy of that script
 may require the correction command and report command afterward.
 
+Each manifest fingerprints the code that produced it, and the report builder
+refuses results whose code has changed. Later quantum-model work
+(`feature/quantum-model-improvements`) changed `models_quantum.py` but kept the
+defaults these benchmarks use. `python -m experiments.audit_application_code`
+recovers the recorded sources from git, checks that they hash exactly to the
+manifests' fingerprint and that only `models_quantum.py` changed, then fits the
+recorded and current `VQCClassifier` and `QuantumKernelSVC` on the same inputs
+with the benchmarks' own search spaces (40 checks) and requires bit-identical
+scores, decisions and fitted parameters. It writes
+`results/applications/code_equivalence.json`. The report builder accepts that
+record only while the current code and the audit script still hash to the
+audited values; any further change requires a new audit or a rerun. The
+angle-kernel correction's own fingerprint does not cover `models_quantum.py`;
+its `AnalyticAngleQuantumKernelSVC` inherits the new `scale` parameter only at
+its default of 1, which leaves its outputs unchanged.
+
 This fix establishes representation equivalence; it does not guarantee that
 weak-signal rankings are robust to data perturbations or generalize well.
 
