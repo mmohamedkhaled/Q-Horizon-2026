@@ -1,5 +1,12 @@
 # Hypothesis verdicts
 
+This is the original study's result record. The 2026-11-14 application extension
+preserves these CSVs and adds independent outputs under `results/applications`,
+`results/kernel_audit` and `results/quantum_verification`. D2 wins here are over the
+listed original baselines; explicit classical density features now test the same
+geometry. No computational quantum advantage follows from this table or from an
+exponential explicit Fourier basis. See [the updated protocol](../docs/applications.md).
+
 We wrote these six predictions in `PROJECT_PLAN.md` before running any experiment. Three were supported, one was half right, and two were wrong.
 
 All numbers are mean ± std of test accuracy over stratified 5-fold cross-validation × 3 seeds (15 runs), unless stated. Every model in a comparison had the same tuning budget.

@@ -1,8 +1,8 @@
 # The Data Spectrum: when does a quantum classifier earn its keep?
 
-Our entry for the **Q Horizon 2026 Quantum Computing Competition**. We train small quantum classifiers (10 qubits or fewer, on simulators) and compare them fairly with classical models on three datasets that range from ordinary medical records to quantum states. The aim is to find out where the quantum approach helps, where it fails, and why.
+Our entry for the **Q Horizon 2026 Quantum Computing Competition**. We train small quantum classifiers (10 qubits or fewer, on simulators) and compare them with classical models on diagnostic measurements, industrial records and quantum states. The aim is to find out where the quantum approach helps, where it fails, and why.
 
-**Short answer:** it depends on the data, not on the hardware. On medical data, classical models win (96% vs 91% for the trained quantum circuit), and we show a classical model can copy that circuit exactly. On data whose pattern was written by a quantum circuit, quantum models reach 100% where classical ones sit between chance and 83%. On quantum states of a spin chain, classical measurements did just as well as our quantum network.
+**Short answer:** in these small simulations, useful feature geometry matters. On medical data, classical models win (96% vs 91% for the trained quantum circuit), and a classical model can copy that circuit. On circuit-generated data, the ZZ models beat the original RBF/MLP baselines; an explicit classical density-feature reference now tests the same geometry. On spin-chain states, classical measurements did just as well as our quantum network. These results do not demonstrate computational quantum advantage.
 
 ![Accuracy of every core model on two datasets](figures/fig1_headline_grid.png)
 
@@ -33,6 +33,42 @@ With angle encoding, the output of our circuit is exactly a weighted sum of 81 s
 
 Quantum models won only with the ZZ encoding on D2, where the encoding matches how the data was made. The same encoding on medical data dropped accuracy to 67%.
 
+## Application extension: decisions, costs, and classical equivalents
+
+The new extension adds three concrete workflows: pathology review, manufacturing
+inspection on real SECOM production data, and Scania truck fault diagnosis. It
+includes calibration-only threshold selection, inspection budgets, asymmetric
+costs, average-precision tuning, chronological/official holdouts, stronger
+all-feature baselines, paired case uncertainty, and estimated hardware workload.
+
+```powershell
+python -m experiments.applications --dataset all --download-only
+python -m experiments.applications --dataset clinical --quick --offline
+python -m experiments.applications --dataset all --offline
+python -m experiments.kernel_audit
+python -m experiments.quantum_verification
+python make_application_report.py
+```
+
+Full output is stored under `results/applications/`; quick runs stay in
+`results/tmp/`. Completed full experiments can be resumed with `--resume` when
+their code, data and configuration match. The report builder creates
+`report/submission.pdf` (four pages) and `slides/presentation.pdf` (seven slides).
+For this checkout, `python -u run_remaining.py` resumes unfinished application
+models and then builds both PDFs; the kernel audit and quantum verification
+experiments already have completed outputs.
+Team metadata is supplied through `submission_metadata.json`; see its example.
+The full protocol, limitations and source links are in [docs/applications.md](docs/applications.md).
+
+For a working local CSV tool, run `python application_cli.py train --dataset secom
+--model boost_full --offline`, then use its `predict` command with the generated
+input template. [application_demo.ipynb](application_demo.ipynb) also replays a
+held-out inspection queue and reveals its outcomes after selection.
+
+The implicit Fourier kernel avoids exponentially expanding its feature basis.
+At its first frequency it exactly equals the angle quantum kernel. D2 is also
+regenerated across independent data seeds and deduplicated before splitting.
+
 ## Setup
 
 Requires Python 3.12. On Windows PowerShell:
@@ -48,7 +84,7 @@ On macOS or Linux: `python3.12 -m venv .venv`, then `source .venv/bin/activate`,
 ## Run
 
 ```powershell
-python -m pytest -q                      # 10 smoke tests, about 2 seconds
+python -m pytest -q                      # smoke, leakage, decisions and kernel-equivalence tests
 python -m experiments.bronze_d1 --quick  # any experiment takes --quick for a fast smoke test
 python make_figures.py                   # redraw every figure from results/*.csv
 ```
@@ -74,7 +110,7 @@ Every experiment writes `results/<name>.csv` with one row per model, seed and fo
 
 ## Fair-comparison rules
 
-- Every reported number comes from one script, `evaluate.py`.
+- Classifier comparisons use `evaluate.py`; copying, gradient and solver diagnostics have their own named experiment scripts.
 - Same data for every model: identical stratified 5-fold splits × 3 seeds, and identical features.
 - Preprocessing is fitted inside each training fold only.
 - Same tuning budget: 10 random trials per fold for every model, chosen on a validation split of the training fold.
@@ -100,7 +136,18 @@ tests/               smoke tests
 PROJECT_PLAN.md      the plan written before the experiments
 ```
 
+## Current progress
+
+See [PROGRESS.md](PROGRESS.md) for the completed experiments, all-method
+Fashion-MNIST results across ten runs, limitations, and the recommended next
+step. The existing submission PDF has not yet incorporated the Fashion results.
+
 ## Limits of this study
+
+The new [Fashion-MNIST QCNN experiment](docs/fashion.md) tests learning from limited
+labeled images with eight PCA features, eight angle-encoded qubits, and matched
+classical controls. Download and training are explicit, resumable user commands;
+its results are separate from the existing application report.
 
 - Everything runs on simulators with 10 qubits or fewer, where a laptop can compute every circuit exactly.
 - Three small datasets cannot settle a general question; D2 is built to favour quantum models.
@@ -117,4 +164,5 @@ To be added.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE), except the attributed QCNN adaptation in `fashion_models.py`,
+which uses [Apache-2.0](docs/third_party/QCNN_LICENSE.txt).

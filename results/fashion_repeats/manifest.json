@@ -1,0 +1,67 @@
+{
+  "config": {
+    "models": [
+      "qcnn",
+      "cnn_matched",
+      "mlp_matched",
+      "logistic",
+      "rbf_svm",
+      "angle_kernel",
+      "pixel_rbf_svm"
+    ],
+    "pilot": true,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "sizes": [
+      50,
+      200,
+      1000
+    ],
+    "steps": 200
+  },
+  "data_sha256": {
+    "t10k-images-idx3-ubyte.gz": "346e55b948d973a97e58d2351dde16a484bd415d4595297633bb08f03db6a073",
+    "t10k-labels-idx1-ubyte.gz": "67da17c76eaffca5446c3361aaab5c3cd6d1c2608764d35dfb1850b086bf8dd5",
+    "train-images-idx3-ubyte.gz": "3aede38d61863908ad78613f6a32ed271626dd12800ba2636569512369268a84",
+    "train-labels-idx1-ubyte.gz": "a04f17134ac03560a47e3764e11b92fc97de4d1bfaf8ba1a3aa29af54cc90845"
+  },
+  "packages": {
+    "autograd": "1.8.0",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "pennylane": "0.45.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.8.0"
+  },
+  "protocol": {
+    "architecture": "Hur et al. circuit 9b; 3 shared SU(4) filters; 45 parameters; measure wire 4",
+    "comparison": "PCA-angle inputs identical except explicitly separate full-pixel RBF SVM",
+    "hypothesis": "QCNN test accuracy exceeds strong matched-input baselines at small label budgets",
+    "label_budget": "80% fitting + 20% validation; PCA/scaling fit only on fitting images",
+    "labels": "0=T-shirt/top; 1=trouser",
+    "measurement": "ideal exact simulator; no hardware, shot/noise or speedup claim",
+    "optimizer": "persistent Adam; cross entropy; 200 updates by default; batch size 25 with replacement",
+    "preprocessing": "pixels/255; flatten row-major; PCA8; component-wise train-only minmax to [0,pi], clipped",
+    "primary_metric": "test accuracy; select by validation accuracy, ties use first candidate",
+    "reference": "https://arxiv.org/abs/2108.00661",
+    "task": "Fashion-MNIST 0 (T-shirt/top) versus 1 (trouser)",
+    "test_policy": "official test split used only after candidate selection; no test-selected class pair"
+  },
+  "python": "3.12.7 | packaged by Anaconda, Inc. | (main, Oct  4 2024, 13:17:27) [MSC v.1929 64 bit (AMD64)]",
+  "source_sha256": {
+    "experiments/fashion.py": "c99c07ddbe032d265fec7cf75cb5e2026db9a1250bc53d7ee42689d77183143e",
+    "fashion_data.py": "9efaa1bd87231fe1a7715403eff29d79079882b1abab126a9a5eb5c9bb8917a0",
+    "fashion_models.py": "57845961d804e617035b9086a3d854c48d575fe89246d66e97a6c088c6ce7214"
+  }
+}

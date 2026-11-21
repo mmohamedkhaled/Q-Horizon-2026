@@ -27,3 +27,7 @@ results/tmp/
 prompts/
 idea.txt
 .claude/
+
+# Public source archives are downloaded and SHA-256 checked by application_data.py.
+.data/
+artifacts/

@@ -70,8 +70,9 @@ class MatchedMLP(ClassifierMixin, BaseEstimator):
 def fourier_features(X, max_freq: int) -> np.ndarray:
     """All products over features of {1, cos(k x_i), sin(k x_i) : k = 1..max_freq}.
 
-    This is exactly the set of functions a circuit can output when each feature
-    is encoded by Pauli rotations ``max_freq`` times (Schuld, Sweke & Meyer, 2021).
+    This basis contains the outputs of circuits encoding each feature through
+    Pauli rotations ``max_freq`` times. Circuit architectures constrain which
+    coefficients they can realize (Schuld, Sweke & Meyer, 2021).
     Returns (n_samples, (2*max_freq + 1) ** n_features) columns.
     """
     X = np.asarray(X, dtype=float)
@@ -88,8 +89,7 @@ def fourier_features(X, max_freq: int) -> np.ndarray:
 
 
 class FourierFeatureClassifier(ClassifierMixin, BaseEstimator):
-    """Logistic regression on the circuit's Fourier features: a classical model
-    with exactly the function class of an angle-encoded (or re-uploaded) VQC."""
+    """Logistic regression on a Fourier space containing the VQC's functions."""
 
     def __init__(self, max_freq: int = 1, C: float = 1.0, seed: int = 0):
         self.max_freq = max_freq
@@ -108,6 +108,53 @@ class FourierFeatureClassifier(ClassifierMixin, BaseEstimator):
 
     def decision_function(self, X):
         return self.lr_.decision_function(fourier_features(X, self.max_freq))
+
+    def predict(self, X):
+        return np.where(self.decision_function(X) >= 0, 1, -1)
+
+
+def fourier_kernel(A, B, max_freq: int = 1, normalize: bool = True) -> np.ndarray:
+    """Exact inner product of tensor Fourier features in O(N*M*d*L) time.
+
+    K(x,z) = product_i [1 + sum_{k=1}^L cos(k*(x_i-z_i))]. Normalization
+    divides each factor by L+1, giving unit diagonal. At L=1 this equals the
+    angle-encoded quantum fidelity kernel, including its normalization.
+    Only N*M temporary matrices are allocated, never exponential features.
+    """
+    if isinstance(max_freq, bool) or not isinstance(max_freq, (int, np.integer)) or max_freq < 1:
+        raise ValueError("max_freq must be a positive integer")
+    A, B = np.asarray(A, dtype=float), np.asarray(B, dtype=float)
+    if A.ndim != 2 or B.ndim != 2 or A.shape[1] != B.shape[1] or not A.shape[1]:
+        raise ValueError("inputs must be matrices with the same nonzero feature count")
+    if not np.isfinite(A).all() or not np.isfinite(B).all():
+        raise ValueError("kernel inputs must be finite")
+    result = np.ones((len(A), len(B)))
+    for i in range(A.shape[1]):
+        delta = A[:, i, None] - B[None, :, i]
+        factor = np.ones_like(delta)
+        for k in range(1, max_freq + 1):
+            factor += np.cos(k * delta)
+        if normalize:
+            factor /= max_freq + 1
+        result *= factor
+    return result
+
+
+class FourierKernelSVC(ClassifierMixin, BaseEstimator):
+    """Classical SVM over the entire Fourier basis without materializing it."""
+
+    def __init__(self, max_freq: int = 1, C: float = 1.0, seed: int = 0):
+        self.max_freq, self.C, self.seed = max_freq, C, seed
+
+    def fit(self, X, y):
+        self.X_train_ = np.asarray(X, dtype=float).copy()
+        self.svc_ = SVC(kernel="precomputed", C=self.C, random_state=self.seed)
+        self.svc_.fit(fourier_kernel(self.X_train_, self.X_train_, self.max_freq), y)
+        self.classes_ = self.svc_.classes_
+        return self
+
+    def decision_function(self, X):
+        return self.svc_.decision_function(fourier_kernel(X, self.X_train_, self.max_freq))
 
     def predict(self, X):
         return np.where(self.decision_function(X) >= 0, 1, -1)

@@ -1,0 +1,23 @@
+{
+  "task": "simulated phase acceptance under coherent control drift",
+  "source": "data.load_d3; exact diagonalization, open Ising chain",
+  "qubits": 8,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "folds": 5,
+  "quick": false,
+  "budgets": [
+    4,
+    16,
+    64,
+    256
+  ],
+  "positive": "h<1 accepted phase",
+  "negative": "h>1 rejected phase",
+  "training": "exact QCNN expectations; resampled classical measurements",
+  "limitation": "equal test copies only; no total-training-copy or computational advantage claim",
+  "source_sha256": "601d055b7931765f04e95c7d2742a7db71209aa292dbbbcde22306d0e23b053f"
+}

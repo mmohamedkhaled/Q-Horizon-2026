@@ -1,0 +1,81 @@
+{
+  "original_manifest": {
+    "dataset": "secom",
+    "source": {
+      "url": "https://archive.ics.uci.edu/static/public/179/secom.zip",
+      "source": "https://archive.ics.uci.edu/dataset/179/secom",
+      "sha256": "eea568baf3c2229096d7d294cf0b096b5502bd96d92c0b80a65b84714059be8e",
+      "positive_label": "failed line test",
+      "negative_label": "passed line test",
+      "use_case": "production quality inspection prioritization",
+      "feature_count_note": "590 measured columns; UCI metadata lists 591",
+      "limitation": "anonymized sensors; no causal or lead-time claim"
+    },
+    "split": "chronological_75_25",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "trials": 10,
+    "quick": false,
+    "selection_metric": "average_precision",
+    "calibration_fraction": 0.2,
+    "n_qubits": 4,
+    "matched_train_cap": 2400,
+    "policies": [
+      {
+        "name": "default",
+        "kind": "threshold",
+        "value": 0.0,
+        "fp_cost": 1.0,
+        "fn_cost": 1.0
+      },
+      {
+        "name": "capacity10",
+        "kind": "capacity",
+        "value": 0.1,
+        "fp_cost": 1.0,
+        "fn_cost": 1.0
+      },
+      {
+        "name": "capacity25",
+        "kind": "capacity",
+        "value": 0.25,
+        "fp_cost": 1.0,
+        "fn_cost": 1.0
+      },
+      {
+        "name": "recall95",
+        "kind": "recall",
+        "value": 0.95,
+        "fp_cost": 1.0,
+        "fn_cost": 1.0
+      }
+    ],
+    "code_sha256": "02f18f593b4512d913ff06f640e0d209ea145e0dace4e4320d08ad3260317b51",
+    "data_sha256": "ae5454219bd689baec235f11b4211a61d9d5488ef4a5b7dbde0e6bb46c2ce901",
+    "n_samples": 1567,
+    "n_positive": 104,
+    "n_raw_features": 590,
+    "python": "3.12.7",
+    "versions": {
+      "numpy": "2.5.4",
+      "pandas": "3.1.1",
+      "scikit-learn": "1.9.1",
+      "pennylane": "0.45.1",
+      "threadpoolctl": "3.8.0"
+    },
+    "cpu_threads_per_process": 1,
+    "primary_policy": "capacity10",
+    "limitations": [
+      "simulators only",
+      "threshold targets refer to calibration, not guaranteed test performance",
+      "holdout seed repetitions are not independent test datasets",
+      "sensor perturbations are illustrative stress tests, not measured hardware noise"
+    ]
+  },
+  "correction_sha256": "3f22a2ca9b3c4e9cda8d22db2818faa3646f0984b40c46e3614211c5a9c3c6ae",
+  "backend": "analytic product cos(delta/2)^2; ideal angle fidelity = normalized Fourier L1",
+  "scope": "two angle models only; no change to original VQC or other model results"
+}

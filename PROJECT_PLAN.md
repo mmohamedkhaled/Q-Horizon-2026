@@ -1,5 +1,12 @@
 # Q Horizon 2026: The Data Spectrum Project Plan
 
+**Extension note (2026-11-14):** The original plan and hypotheses below are preserved.
+Practical decision benchmarks, implicit classical kernels, a deduplicated D2 audit,
+and simulated laboratory verification are documented separately in
+[docs/applications.md](docs/applications.md). They are additions after the original
+study, not new claims of preregistration. The original discussion of exponential
+Fourier feature counts is superseded by the exact implicit-kernel construction.
+
 Written 2026-11-11, before any experiment was run. This is the plan as we made it; where the build departed from it, see "What changed during the build" at the end. For results, see the [README](README.md) and [results/hypotheses.md](results/hypotheses.md).
 
 ## Decision: keep the classifier, change the story

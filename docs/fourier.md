@@ -2,7 +2,7 @@
 
 ## Plain-English summary
 
-Our quantum classifier looks exotic, but with angle encoding its output is just a weighted sum of a fixed list of sine-and-cosine patterns of the inputs: 81 of them for 4 qubits. We built a classical model that uses exactly those 81 patterns. When we fit it to the trained quantum model's outputs, it reproduced them perfectly on data neither had seen (R² = 1.000). So on this kind of encoding the circuit has no hidden extra power: anything it can learn, a small linear model can learn too. Re-uploading the data several times enlarges the list of patterns quickly, and that growth is the only place where a quantum model could eventually outrun a classical copy. At 10 qubits or fewer, the list is still small enough for a laptop.
+With angle encoding the circuit's output lies in a fixed span of sine-and-cosine patterns: 81 for 4 qubits. A classical fit on those patterns reproduced the trained circuit on held-out data (R² = 1.000). The circuit constrains the coefficients, while the classical linear model sets them freely. Re-uploading enlarges the explicit basis, but an implicit kernel accesses that basis without expanding it. Basis size alone therefore gives no computational quantum advantage.
 
 ## Derivation for our circuits
 
@@ -33,7 +33,28 @@ The circuit has far fewer trainable parameters (17 for 4 qubits, 2 layers) than 
 | 8 | 6,561 | 390,625 (≈1.4 GB) | 5.8 million (≈21 GB) |
 | 10 | 59,049 (≈215 MB) | 9.8 million (≈36 GB) | 282 million |
 
-For a single encoding per feature, the classical copy stays cheap at every size the competition allows. Writing out every feature becomes impractical around 8 to 10 qubits with re-uploading. Sampling-based classical methods may still approximate such models, so even then a quantum advantage is not guaranteed.
+The table describes **explicit expansion only**, not a lower bound on classical computation. The implicit kernel below avoids this expansion exactly, including the large re-uploading cases.
+
+## Exact implicit kernel (application extension, 2026-11-14)
+
+Let phi_L be the tensor-product real Fourier basis built by `fourier_features`.
+By distributing its inner product and using cos(a)cos(b)+sin(a)sin(b)=cos(a-b),
+
+```latex
+phi_L(x)^T phi_L(z) = product_i [1 + sum_{k=1}^L cos(k*(x_i-z_i))].
+```
+
+The diagonal is `(L+1)^d`. Dividing by it gives the normalized kernel used by
+`fourier_kernel` and `FourierKernelSVC`. Each pair costs O(dL) operations,
+independently of `(2L+1)^d`; the dense sample kernel still needs O(N^2) memory.
+At L=1, `(1+cos(delta))/2 = cos(delta/2)^2`, so this kernel **exactly equals**
+the product-state angle-encoded quantum fidelity kernel.
+
+`python -m experiments.kernel_audit` measures equivalence through 10 qubits and
+independently regenerates/deduplicates D2. `classical_density.py` also exposes
+D2's ZZ fidelity as a linear inner product of explicit density-matrix features
+at 2/3 qubits. These are classical simulation references, not a claim that large
+arbitrary quantum circuits are efficient to simulate. See [applications.md](applications.md).
 
 ## Results
 
@@ -61,4 +82,4 @@ The copy is exact wherever there are more training samples than terms. For D1 wi
 | D2, angle | 0.554 ± 0.051 | 0.549 ± 0.053 |
 | D2, re-upload | 0.620 ± 0.079 | 0.793 ± 0.058 |
 
-Both models draw from the same family of functions. The classical one can set every coefficient freely and its training problem has a single best solution. The VQC must reach its coefficients through 17 to 25 rotation angles, on a bumpy loss surface, so it finds a worse member of the same family.
+Both models use the same Fourier span, but the VQC reaches a constrained subset of its coefficient space. The classical model sets coefficients freely and uses a convex regularized optimization problem. The VQC trains rotation angles through a nonconvex problem. Different optimization, regularization and loss choices can all contribute to the observed accuracy gap; the experiments do not isolate each cause.
