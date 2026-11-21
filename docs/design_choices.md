@@ -26,6 +26,7 @@ Every quantum design choice, what we picked, and why. Section 3 of the report dr
 
 **Choice:** the expectation ⟨Z₀⟩ ∈ [−1, 1] plus a trainable bias b; predict sign(⟨Z₀⟩ + b); mean squared error against labels in {−1, +1}.
 **Why:** a single-qubit measurement is the cheapest readout on hardware, and the bias lets the decision threshold move away from 0, which matters on D1 where 37% of samples are malignant. MSE is smooth and bounded, which keeps gradients well behaved.
+**Tuned options (Stage 1):** the VQC's search space also chooses `loss` ("mse", or "logistic": log(1 + exp(−y·a·f)) with a trainable output scale a, since ⟨Z₀⟩ + b alone is bounded), `class_weight` (None or "balanced", scikit-learn's n / (2·n_class) per sample) and `threshold` ("zero", or "train": the cut that maximizes balanced accuracy on the training scores, never on validation or test data). They share the same 10 trials as every other model. The defaults (MSE, no weights, threshold 0) reproduce the original model exactly, which the application benchmarks rely on (`experiments/audit_application_code.py`). Why: the first VQC ranked patients almost as well as the classical models (ROC-AUC 0.984) but lost accuracy to a misplaced cut-off under squared error with unbalanced classes; these options raised it from 0.909 to 0.945 on D1.
 
 ## Optimizer
 

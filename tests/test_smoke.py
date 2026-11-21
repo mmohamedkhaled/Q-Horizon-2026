@@ -208,6 +208,25 @@ def test_vqc_defaults_reproduce_old_outputs():
             assert np.allclose(v.decision_function(X[30:34]), expected, atol=1e-10)
 
 
+@pytest.mark.parametrize("bad", [{"loss": "hinge"}, {"class_weight": "auto"}, {"threshold": "test"}])
+def test_invalid_vqc_options_rejected(bad):
+    X, y = _toy(20)
+    with pytest.raises(ValueError, match=next(iter(bad))):
+        VQCClassifier(n_qubits=2, n_layers=1, epochs=1, **bad).fit(X, y)
+
+
+def test_balanced_class_weight_equals_resampling():
+    """With 10 positives and 30 negatives, 'balanced' weights are 2 and 2/3. On a full
+    batch, that weighted MSE equals the unweighted MSE with every positive repeated 3 times."""
+    X, _ = _toy(40)
+    y = np.where(np.arange(40) < 10, 1, -1)
+    kw = dict(n_qubits=2, n_layers=1, epochs=3, batch_size=100, seed=0)
+    weighted = VQCClassifier(**kw, class_weight="balanced").fit(X, y)
+    Xr, yr = np.vstack([X] + [X[:10]] * 2), np.concatenate([y] + [y[:10]] * 2)
+    repeated = VQCClassifier(**kw).fit(Xr, yr)
+    np.testing.assert_allclose(weighted.decision_function(X), repeated.decision_function(X), atol=1e-9)
+
+
 def test_logistic_loss_trains():
     X, y = _toy(80)
     v = VQCClassifier(n_qubits=2, n_layers=2, epochs=8, lr=0.1, loss="logistic",

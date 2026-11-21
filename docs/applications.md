@@ -164,6 +164,18 @@ angle-kernel correction's own fingerprint does not cover `models_quantum.py`;
 its `AnalyticAngleQuantumKernelSVC` inherits the new `scale` parameter only at
 its default of 1, which leaves its outputs unchanged.
 
+Why the audit's inputs suffice for all three applications: with the defaults the
+benchmarks use, every changed line reduces to an IEEE-754 identity that holds for
+any finite input (multiplying by 1.0 for the scale, the sample weights and the
+output scale; subtracting a threshold of 0.0), in the forward pass and in the
+gradients; the new argument checks only reject non-default values. The
+benchmarks also score in exact mode only. So equivalence does not depend on
+which dataset supplies the inputs; the 40 empirical checks (real clinical rows
+and random angles including the range edges) confirm the identities in practice.
+Limits: SECOM and Scania rows were not themselves run through the audit (their
+archives were not downloaded), and the audit covers the two model classes the
+benchmarks build, not the QCNN, whose code did not change.
+
 This fix establishes representation equivalence; it does not guarantee that
 weak-signal rankings are robust to data perturbations or generalize well.
 
