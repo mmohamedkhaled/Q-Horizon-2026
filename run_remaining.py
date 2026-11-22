@@ -26,7 +26,8 @@ def main():
     for command in commands:
         print("Running:", subprocess.list2cmdline(command), flush=True)
         subprocess.run(command, cwd=root, env=environment, check=True)
-    print("Complete: report/submission.pdf and slides/presentation.pdf", flush=True)
+    print("Complete: report/application_appendix.pdf and slides/application_slides.pdf. "
+          "Run build_submission.py to rebuild the competition report and slides.", flush=True)
 
 
 if __name__ == "__main__":

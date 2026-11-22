@@ -1,6 +1,6 @@
 # Project progress and recommended next step
 
-Updated: 20 November 2026.
+Updated: 22 November 2026.
 
 ## What we are investigating
 
@@ -128,38 +128,33 @@ A coherent report question is therefore:
 Our present evidence supports careful, qualified answers to that question.
 It does not establish that quantum learning has no advantage on other tasks.
 
-## Recommended next step
+## Status on 22 November 2026
 
-**Review the saved training histories, then finish a focused report using the
-evidence already collected. Do not begin another search for a favorable dataset
-or automatically add more seeds.**
+The experiment scope is **frozen**. The report and slides have been rebuilt around the
+unified question above:
 
-1. Inspect all saved CNN/QCNN candidate losses and training/validation
-   accuracies, especially weak CNN runs and the QCNN's lower average accuracy
-   at 1,000 versus 200 labels. Determine what can be explained from existing
-   records. A low test score alone does not diagnose an implementation bug or
-   failed optimization.
-2. Check implementation and optimization fairness. If a concrete unresolved
-   concern remains, agree on one limited diagnostic before running it, such as
-   training both architectures for more updates on fixed existing splits.
-   Apply changes symmetrically where relevant, preserve every original result,
-   and store diagnostic outputs separately. No additional training is currently
-   necessary merely to produce the report.
-3. Freeze the experiment scope and update the four-page report and five-minute
-   presentation around the unified question above. Present all matched-input
-   baselines, the observed QCNN/CNN difference, variability and uncertainty.
-   Parameter counts alone do not explain performance, and the fixed 200-update
-   protocol does not establish each architecture's best achievable accuracy.
-4. Add the team's actual names, contributions and repository URL using
-   `submission_metadata.example.json` as a template. Attribution is still
+- `report/submission.pdf` (4 pages) and `slides/presentation.pdf` (7 timed slides plus 1
+  backup) now cover the whole study: the D1/D2/D3 spectrum, the application decisions and
+  the Fashion-MNIST ten-run results. Their sources are `report/submission.html` and
+  `slides/slides.html`. `python build_submission.py` rebuilds them and fails if any quoted
+  number differs from the saved results.
+- The earlier application-only PDFs are kept as `report/application_appendix.pdf` and
+  `slides/application_slides.pdf`.
+- The Fashion results are reported with all matched-input baselines, the paired
+  intervals across seeds, and the note that the study is exploratory.
+
+What remains is listed in [TASKS.md](TASKS.md). In short:
+
+1. **Team-only tasks.** Names, roles, contributions and the repository URL go in
+   `submission_metadata.json` (copy the example). Also needed: the AI-review sentence, the
+   organizer questions, and making the repository public. Attribution is still
    incomplete; do not invent contributions.
-5. Rebuild and visually review the submission PDFs, verify the competition
-   formatting requirements, and rehearse the explanation of the narrow result.
-
-`report/submission.pdf` and `slides/presentation.pdf` currently describe the
-application experiments. **They have not yet been updated to include the
-Fashion-MNIST ten-run results.** Keep the distinction clear when reviewing or
-sharing those files.
+2. **Human review.** Read the PDFs, rehearse the talk to 5:00, and run a Q&A rehearsal.
+3. **Optional, read-only.** Inspect the saved CNN/QCNN training histories, especially the
+   weak CNN runs and the QCNN's lower mean at 1,000 than at 200 labels. A low test score
+   alone does not diagnose a bug. Do not start another search for a favourable dataset
+   or add seeds. Any new diagnostic must be agreed first, applied symmetrically, and
+   stored separately from the original results.
 
 ## Files to read
 
@@ -168,6 +163,7 @@ sharing those files.
 - [Every paired CNN/QCNN result](results/fashion_repeats/paired_runs.csv)
 - [Variation and paired intervals across runs](results/fashion_repeats/repeated_comparison.csv)
 - [Fashion experiment design and commands](docs/fashion.md)
+- [Competition report source](report/submission.html) and [slides source](slides/slides.html)
 - [Application results](report/application_results.md)
 - [Application design](docs/applications.md)
 - [AI usage record](docs/ai_usage_log.md)

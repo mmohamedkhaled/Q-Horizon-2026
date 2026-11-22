@@ -237,12 +237,17 @@ Bundles are local Python pickle files: load only ones you produced and trust.
 - `results/kernel_audit/`: classical-equivalence and independent D2 data-seed audit.
 - `results/quantum_verification/`: simulated laboratory verification results.
 - `report/application_results.md`: generated results and uncertainty tables.
-- `report/submission.pdf`: generated four-page report.
-- `slides/presentation.pdf`: generated seven-slide, five-minute talk.
+- `report/application_appendix.pdf`: generated four-page application appendix.
+- `slides/application_slides.pdf` and `slides/application_speaker_notes.md`: generated
+  application-only slides.
+
+These cover the application extension only. The competition deliverables,
+`report/submission.pdf` and `slides/presentation.pdf`, cover the whole study and are
+built by `python build_submission.py` (see the README).
 
 Copy `submission_metadata.example.json` to `submission_metadata.json` and fill in
 the registered team name, actual member contributions and repository URL before
-rebuilding the PDFs. Missing attribution is displayed explicitly; no names or
+rebuilding the PDFs (both builders read it). Missing attribution is displayed explicitly; no names or
 contributions are invented. Human verification and rehearsal are still necessary.
 
 ## Primary sources

@@ -1,7 +1,8 @@
 {
   "team_name": "Your registered team name",
   "repository_url": "https://github.com/your-team/your-repository",
+  "ai_review": "One or two sentences, in your own words, on what you checked, changed or rejected in the AI assistants' output.",
   "members": [
-    {"name": "Member name", "contribution": "Actual contribution and verification performed"}
+    {"name": "Member name", "role": "Short role, e.g. quantum models", "contribution": "Actual contribution and verification performed"}
   ]
 }

@@ -1,6 +1,6 @@
 # Q&A cheat sheet
 
-Draft answers to likely judge questions, each short enough to say in about 20 seconds. Numbers come from `results/hypotheses.md`. A live rehearsal has not been run yet; practise with these and then tighten them.
+Draft answers to likely judge questions, each short enough to say in about 20 seconds. Numbers come from `results/hypotheses.md`, `report/application_results.md` and `results/fashion_repeats/`. A live rehearsal has not been run yet; practise with these and then tighten them.
 
 **1. Why not more qubits?**
 The competition caps circuits at 10 qubits. Our largest runs use 8 for models and 10 for the gradient study. We also show what changes with size: gradients shrink about 4× for every 2 qubits added, so bigger circuits get harder to train.
@@ -39,7 +39,22 @@ The phase of our spin chain shows up in simple local measurements. A classical m
 We think it strengthens it. We wrote the predictions down first so that we could be wrong. Depth did not hurt up to 4 layers, and quantum data did not favour the quantum model. Both failures taught us something we could explain.
 
 **13. How did you use AI?**
-An AI coding assistant wrote most of the code and first drafts. A log of what it produced and what we changed is in the repository. [TEAM: say what you checked and changed yourselves.]
+We used two coding assistants and logged every stage in `docs/ai_usage_log.md`. Claude Code designed the core study with us, wrote most of the original code and drafts, and consolidated the final report and slides. Codex built the application benchmarks and the Fashion-MNIST study. Every number in the report is checked automatically against the saved results. [TEAM: say what you checked, changed or rejected yourselves, and be ready to explain any file the judges point at.]
 
 **14. What would you do with two more weeks?**
 Validate on a genuinely new population or later production period, study noisy training and hardware execution, and test whether any improvement survives stronger classical representations and realistic measurement costs. The implemented extension already covers operational policies, industrial datasets, classical equivalents and simulated control drift.
+
+**15. Your QCNN beat the CNN on Fashion-MNIST. Isn't that a quantum advantage?**
+No. It beat a same-size CNN on average (90.2% vs 87.0% at 50 images, 94.1% vs 92.1% at 200, 93.4% vs 90.7% at 1,000) and won 6 or 7 of 10 paired runs. But the paired 95% intervals across runs include zero at every budget. A same-size MLP, logistic regression and an RBF SVM on the same 8 inputs beat both. We also expanded that study after seeing a 3-run pilot, so it is exploratory.
+
+**16. The VQC caught the most failures in manufacturing. Why not lead with that?**
+Because it is not a real difference. At 10% inspection, the VQC caught 11.1% of failures. The matched MLP caught 13.9% and all-feature boosting 9.7%. Random inspection would catch about 10%. Every paired interval against the VQC includes zero. On SECOM no model is reliably better than chance, so leading with it would be cherry-picking.
+
+**17. Why add real decisions at all if quantum lost?**
+Accuracy alone hides what matters in practice: a recall target, a fixed inspection capacity, or a cost where missing a truck fault is 50 times worse than an extra check. These policies were fixed in advance and tuned on separate calibration data. Under them, the VQC beat the PCA-input logistic regression and SVM on truck cost. But a same-size MLP cost 40% less, and boosting on all features 73% less.
+
+**18. How do we know the numbers in your report are right?**
+`build_submission.py` recomputes every number quoted in the report and slides from the saved CSVs, and refuses to build the PDFs if any differs. A test runs the same check. Every model run is saved, including the ones quantum lost, and first-version results before our fixes are kept in `results/before_fixes/`.
+
+**19. Is your quantum kernel any different from a classical kernel?**
+With angle encoding, its value is a product of cos² terms. That is exactly the first-frequency Fourier kernel, which a laptop computes in a few operations per pair. In the applications the two give identical decisions. The ZZ kernel on D2 is also matched by classical density features at 2 or 3 qubits.

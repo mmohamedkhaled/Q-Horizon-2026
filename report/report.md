@@ -1,9 +1,12 @@
 # The Data Spectrum: when does a quantum classifier earn its keep?
 
-**Original study report, with scientific corrections.** The expanded application
-protocol is in [docs/applications.md](../docs/applications.md). The new generated
-competition artifacts are `report/submission.pdf` and `slides/presentation.pdf`;
-their application tables are reproduced in `report/application_results.md`.
+**Extended write-up of the core study (D1, D2, D3).** This is the longer version, with
+more detail than fits in four pages. The competition report is `report/submission.pdf`,
+built from `report/submission.html` by `python build_submission.py`. It covers this study
+plus the application decisions ([docs/applications.md](../docs/applications.md)) and the
+Fashion-MNIST QCNN study ([docs/fashion.md](../docs/fashion.md)). The detailed
+application-only appendix is `report/application_appendix.pdf`, with tables in
+`report/application_results.md`.
 
 **Q Horizon 2026** · [TEAM: team name] · [TEAM: member names] · Code: [TEAM: repository link]
 
@@ -80,11 +83,11 @@ We found and fixed two problems in our own pipeline, both of which would have bi
 
 **What would establish a useful advantage?** Explicit expansion uses (2L+1)^d Fourier terms, but the updated classical baseline computes their exact normalized kernel as a product of sums of cosines in O(dL) work per pair. Exponential basis size is therefore not a classical computational barrier here. At L=1 this kernel equals the angle quantum kernel. At 2/3 qubits, ZZ fidelity also has a small explicit classical density-feature representation. A larger-scale advantage would require evidence against strong classical equivalents, including data access, training and hardware resource costs. The present study does not establish it. The gradient results still demonstrate a training challenge [5], while small-data generalization bounds [4] do not by themselves establish computational advantage.
 
-**Limits.** We used simulators with 10 qubits or fewer, three small datasets, an illustrative noise model applied only at test time, and one family of circuits. Our VQC could likely gain a few points from a better loss function. These results describe small circuits and do not settle what larger quantum computers will do.
+**Limits.** We used simulators with 10 qubits or fewer, three small datasets, an illustrative noise model applied only at test time, and one family of circuits. Our VQC was tuned under the shared 10-trial budget; a larger budget might move it by a point or two. These results describe small circuits and do not settle what larger quantum computers will do.
 
 ## 7. AI tools, contributions and references
 
-**AI tool usage.** We used Claude Code (Anthropic) as a coding assistant throughout. It helped turn our first idea (QBoost [7], kept as a bonus experiment in `docs/qboost.md`) into this study design, wrote the code, experiments, figures and first drafts of this report and the slides, and found and fixed the two pipeline problems described in Section 4. A log of each stage, what the assistant produced and what we changed is in the repository at `docs/ai_usage_log.md`. [TEAM: add one or two sentences on what you checked, changed or rejected yourselves.] All results come from running the code in the repository.
+**AI tool usage.** We used two AI coding assistants. Claude Code (Anthropic) helped turn our first idea (QBoost [7], kept as a bonus experiment in `docs/qboost.md`) into this study design. It wrote the code, experiments, figures and first drafts of this report and the slides, and it found and fixed the two pipeline problems described in Section 4. It later made the VQC loss, threshold and input-scale improvements, with a separate review pass, and consolidated the competition report and slides. Codex (OpenAI) implemented the application benchmarks, the classical-equivalence audits and the Fashion-MNIST study. A log of each stage, what the assistant produced and what we changed is in the repository at `docs/ai_usage_log.md`. [TEAM: add one or two sentences on what you checked, changed or rejected yourselves.] All results come from running the code in the repository.
 
 **Team contributions.** [TEAM: name, role and contribution for each member.]
 

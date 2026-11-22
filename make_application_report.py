@@ -1,8 +1,13 @@
-"""Build application figures, paired comparisons, a four-page PDF and seven slides.
+"""Build application figures, paired comparisons, an application appendix PDF and slides.
 
 Reads completed experiments only. Never trains, tunes, or chooses a threshold.
     python make_application_report.py
 Optional team metadata: submission_metadata.json (see example file).
+
+Outputs: report/application_appendix.pdf, slides/application_slides.pdf,
+slides/application_speaker_notes.md and report/application_results.md. These cover
+the application extension only. The competition submission (report/submission.pdf,
+slides/presentation.pdf) is built by build_submission.py and covers the whole study.
 """
 
 from __future__ import annotations
@@ -351,7 +356,7 @@ def key_findings(datasets):
 
 def build_pdf(datasets, metadata, paired):
     findings = key_findings(datasets)
-    pdf_path = ROOT / "report/submission.pdf"
+    pdf_path = ROOT / "report/application_appendix.pdf"
     preview = ROOT / "results/tmp/submission_preview"
     preview.mkdir(parents=True, exist_ok=True)
     with PdfPages(pdf_path, metadata={"Title": "When does a quantum classifier earn its keep?",
@@ -451,7 +456,7 @@ def build_slides(datasets, metadata):
          [*key_findings(datasets), "No computational quantum advantage is demonstrated at these sizes.",
           "The contribution is a reproducible way to decide when a quantum model is useful."]),
     ]
-    with PdfPages(ROOT / "slides/presentation.pdf") as pdf:
+    with PdfPages(ROOT / "slides/application_slides.pdf") as pdf:
         for i, (title, duration, image, bullets) in enumerate(slides, 1):
             fig = plt.figure(figsize=(16, 9))
             fig.text(.055, .92, "Q HORIZON 2026   /   THE DATA SPECTRUM", fontsize=13, color=TEAL, weight="bold")
@@ -469,8 +474,8 @@ def build_slides(datasets, metadata):
             fig.text(.945, .045, f"{i} / 7    |    {duration}", fontsize=11, ha="right", color=MUTED)
             pdf.savefig(fig)
             plt.close(fig)
-    print("Wrote slides/presentation.pdf (7 slides, 5-minute timing)")
-    notes = ["# Five-minute presentation: speaker notes", "", "Generated from the same completed experiments as presentation.pdf. Rehearse to the timings below; allow three minutes for questions.", ""]
+    print("Wrote slides/application_slides.pdf (7 slides, application extension only)")
+    notes = ["# Application extension slides: speaker notes", "", "Generated from the same completed experiments as application_slides.pdf. These cover the application extension only; the competition talk is slides/presentation.pdf with slides/speaker_notes.md.", ""]
     for i, (title, duration, image, bullets) in enumerate(slides, 1):
         notes.extend([f"## {i}. {title} ({duration})", ""])
         if i == 4:
@@ -482,7 +487,7 @@ def build_slides(datasets, metadata):
         if i == 6:
             notes.append("The copy budget is equal at testing only. Training uses exact QCNN expectations and resampled classical measurements. The states are simulated, and an eight-spin system has a crossover rather than a sharp thermodynamic transition.")
         notes.append("")
-    (ROOT / "slides/speaker_notes.md").write_text("\n".join(notes), encoding="utf-8")
+    (ROOT / "slides/application_speaker_notes.md").write_text("\n".join(notes), encoding="utf-8")
 
 
 def main():

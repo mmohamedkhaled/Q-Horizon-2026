@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Data Spectrum: slides</title>
+<!--
+  Source of slides/presentation.pdf (5-minute talk: 7 timed slides + 1 backup).
+  Build: python build_submission.py. Speaker notes: slides/speaker_notes.md.
+  Every quoted number is checked against results/ at build time.
+-->
+<style>
+  @page { size: 13.333in 7.5in; margin: 0; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: #17202a; background: #fff; }
+  .slide { position: relative; width: 13.333in; min-height: 7.49in; padding: 0.42in 0.6in 0.62in; break-after: page; overflow: hidden; }
+  .slide:last-child { break-after: auto; }
+  .kicker { font-size: 12pt; font-weight: 700; letter-spacing: 0.08em; color: #1f6fb2; text-transform: uppercase; margin-bottom: 0.06in; }
+  h1 { font-size: 30pt; line-height: 1.12; margin: 0 0 0.16in; color: #0b2a3c; }
+  h1.big { font-size: 40pt; margin-top: 0.5in; }
+  .sub { font-size: 18pt; color: #45525e; margin: 0 0 0.3in; line-height: 1.3; }
+  p, li { font-size: 18.5pt; line-height: 1.34; }
+  li { margin-bottom: 0.16in !important; }
+  p { margin: 0 0 0.12in; }
+  ul { margin: 0; padding-left: 0.3in; } li { margin-bottom: 0.1in; }
+  b.q { color: #1f6fb2; } b.c { color: #3d4a55; }
+  .foot { position: absolute; left: 0.6in; right: 0.6in; bottom: 0.25in; display: flex; justify-content: space-between;
+          font-size: 10.5pt; color: #6b7782; border-top: 1px solid #dde3e8; padding-top: 0.07in; }
+  .row { display: flex; gap: 0.35in; align-items: flex-start; }
+  .col { flex: 1; }
+  img { display: block; max-width: 100%; }
+  .spectrum { display: flex; gap: 0.12in; margin: 0.25in 0 0.25in; }
+  .spectrum div { flex: 1; border-radius: 0.1in; padding: 0.16in 0.16in 0.14in; font-size: 14pt; line-height: 1.25; min-height: 1.55in; }
+  .spectrum b { display: block; font-size: 16pt; margin-bottom: 0.05in; }
+  .s1 { background: #e9eef2; } .s2 { background: #dbe6ef; } .s3 { background: #c8daea; } .s4 { background: #a9c7e3; } .s5 { background: #86b0d9; }
+  .arrow { font-size: 13pt; color: #45525e; display: flex; justify-content: space-between; margin-top: -0.12in; }
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 0.2in; margin-top: 0.15in; }
+  .tile { background: #f2f6f9; border-left: 0.08in solid #1f6fb2; padding: 0.16in 0.22in; border-radius: 0.04in; }
+  .tile b { display: block; font-size: 18pt; color: #0b2a3c; margin-bottom: 0.04in; }
+  .tile span { font-size: 15pt; line-height: 1.3; color: #2c3640; }
+  .steps { display: flex; gap: 0.2in; margin-top: 0.2in; }
+  .step { flex: 1; background: #f2f6f9; border-radius: 0.08in; padding: 0.14in 0.2in; font-size: 15pt; line-height: 1.3; }
+  .step b { display: block; font-size: 17pt; color: #1f6fb2; }
+  .callout { background: #0b2a3c; color: #fff; border-radius: 0.08in; padding: 0.18in 0.26in; font-size: 18pt; line-height: 1.3; margin-bottom: 0.16in; }
+  .callout b { color: #9fd0ff; }
+  .callout.light { background: #eef5fb; color: #17202a; } .callout.light b { color: #1f6fb2; }
+  table { border-collapse: collapse; width: 100%; font-size: 16pt; }
+  th, td { padding: 0.06in 0.12in; border-bottom: 1px solid #d5dbe0; text-align: left; }
+  th { background: #0b2a3c; color: #fff; font-weight: 600; }
+  td.n, th.n { text-align: right; }
+  tr.q td { background: #eef5fb; font-weight: 600; color: #1f6fb2; }
+  .small { font-size: 12.5pt; color: #45525e; line-height: 1.3; }
+  .big-number { font-size: 44pt; font-weight: 700; color: #1f6fb2; line-height: 1; }
+  .todo { background: #fff1b8; outline: 1px dashed #c79a00; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide">
+  <div class="kicker">Q Horizon 2026 &middot; {{TEAM_NAME}}</div>
+  <h1 class="big">When does a quantum classifier earn its keep?</h1>
+  <p class="sub">We kept the quantum models fixed and moved the data from ordinary records to quantum states.<br>For every quantum win, we looked for a classical model that does the same job.</p>
+  <div class="spectrum">
+    <div class="s1"><b>Medical records</b>Breast cancer, 569 patients (D1)</div>
+    <div class="s2"><b>Real decisions</b>Pathology, manufacturing, truck faults</div>
+    <div class="s3"><b>Images, few labels</b>Fashion-MNIST, 50 to 1,000 images</div>
+    <div class="s4"><b>Circuit-made data</b>Labels set by a quantum circuit (D2)</div>
+    <div class="s5"><b>Quantum states</b>8-spin Ising chain phases (D3)</div>
+  </div>
+  <div class="arrow"><span>&larr; ordinary data</span><span>quantum data &rarr;</span></div>
+  <p style="margin-top:0.2in">Six predictions written down <b>before</b> any experiment. All circuits &le; 10 qubits, simulated.</p>
+  <div class="foot"><span>{{MEMBER_NAMES}}</span><span>1 / 7 &middot; 35 s</span></div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="kicker">The quantum model</div>
+  <h1>Encode, process, read: a circuit with 17 trainable numbers</h1>
+  <img src="figures/fig8_circuit.png" alt="VQC circuit: RY encoding, two trainable layers with CNOT ring, measure qubit 0" style="width:88%; margin: 0 auto;">
+  <div class="steps">
+    <div class="step"><b>1. Encode</b>Each feature turns one qubit by an angle. 30 medical features are compressed to 4.</div>
+    <div class="step"><b>2. Process</b>Trainable rotations, then CNOTs that link the qubits. Training tunes the angles.</div>
+    <div class="step"><b>3. Read</b>Measure one qubit. Its average, above or below a threshold, gives the class.</div>
+  </div>
+  <p class="small" style="margin-top:0.16in">Also tested: a <b>quantum kernel</b> (compare two samples by the overlap of their quantum states; a classical SVM decides), a <b>QCNN</b> for quantum states and images, and three encodings: angle, ZZ (entangling) and re-uploading.</p>
+  <div class="foot"><span>Why this design: shallow, hardware-native gates, one-qubit readout keeps training gradients usable</span><span>2 / 7 &middot; 45 s</span></div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="kicker">Fair comparison</div>
+  <h1>Same data, same budget, and a classical twin</h1>
+  <div class="tiles">
+    <div class="tile"><b>Same data</b><span>Identical splits (5 folds &times; 3 seeds), identical features. Scaling and PCA fitted on training data only.</span></div>
+    <div class="tile"><b>Same tuning budget</b><span>10 random trials per model, chosen on validation data, never on test data.</span></div>
+    <div class="tile"><b>Same size, and strong rivals</b><span>A neural network with as many parameters as the circuit, plus logistic regression, SVM, boosting.</span></div>
+    <div class="tile"><b>A classical twin</b><span>A classical model that computes the same function as the quantum one. If it matches, the circuit has no hidden power.</span></div>
+  </div>
+  <p style="margin-top:0.25in">We found and fixed two bugs in our own pipeline that favoured one side, and kept every run, including the ones quantum lost.</p>
+  <div class="foot"><span>Shared protocol: evaluate.py &middot; search ranges: experiments/search_spaces.py</span><span>3 / 7 &middot; 30 s</span></div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <div class="kicker">Results</div>
+  <h1>Classical wins on medical data, quantum on circuit-made data</h1>
+  <div class="row">
+    <div class="col" style="flex:1.7"><img src="figures/fig1_headline_grid.png" alt="Accuracy grid of five models on D1 and D2"></div>
+    <div class="col">
+      <div class="callout light">Medical data: classical models <b>96%</b>, quantum kernel ties, trained circuit slightly behind.</div>
+      <div class="callout light">Circuit-made data: quantum kernel <b>100%</b> vs RBF SVM <b>83.3%</b>; on 3 features classical falls to chance.</div>
+      <div class="callout light">Quantum states (D3): plain measurements did <b>as well</b> as the quantum network.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Mean of 15 runs &middot; 3 of 6 predictions held, 1 half held, 2 failed (backup slide)</span><span>4 / 7 &middot; 50 s</span></div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="kicker">Why</div>
+  <h1>Each quantum win had a classical explanation</h1>
+  <div class="row">
+    <div class="col">
+      <div class="callout"><b>The circuit is a sum of 81 sine waves.</b> A classical model on those same terms copies the trained circuit exactly (R&sup2; = 1.000) and, trained alone, scores <b>96.0%</b> vs VQC <b>94.5%</b>.</div>
+      <div class="callout light"><b>D2 is won by matched geometry, not quantum power.</b> Its labels were made by the ZZ circuit. Classical density features of the same states also reach 100% (RBF SVM 88.8%, after deduplication).</div>
+    </div>
+    <div class="col">
+      <div class="callout light"><b>The encoding decides, in both directions.</b> The encoding that wins D2 hurts medical data. ZZ on medical data: <b>65.2%</b>, against 94.5% with angle encoding.</div>
+      <div class="callout light"><b>Quantum states need not favour quantum models.</b> The phase shows up in simple local measurements. Near the transition: classical 90.9% vs 58.5% for the QCNN.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Fourier argument: Schuld, Sweke &amp; Meyer (2021)</span><span>5 / 7 &middot; 50 s</span></div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <div class="kicker">Does it hold in practice?</div>
+  <h1>Real decisions and few-label images: the baseline decides</h1>
+  <div class="row">
+    <div class="col">
+      <p><b>Truck fault diagnosis</b> (cost per 1,000 trucks, lower is better):<br>VQC 2,645, matched MLP 1,590, all-feature boosting 704.</p>
+      <p><b>Manufacturing</b> (inspect 10%): no model reliably beats random inspection.</p>
+      <p><b>Pathology</b> (95% recall target): every model 93% to 96%.</p>
+    </div>
+    <div class="col" style="flex:1.15">
+      <table>
+        <tr><th>Fashion-MNIST, 10 runs</th><th class="n">50</th><th class="n">200</th><th class="n">1,000</th></tr>
+        <tr class="q"><td>Quantum QCNN</td><td class="n">90.2%</td><td class="n">94.1%</td><td class="n">93.4%</td></tr>
+        <tr><td>Matched CNN</td><td class="n">87.0%</td><td class="n">92.1%</td><td class="n">90.7%</td></tr>
+        <tr><td>Matched MLP</td><td class="n">94.8%</td><td class="n">95.9%</td><td class="n">96.0%</td></tr>
+        <tr><td>RBF SVM</td><td class="n">95.2%</td><td class="n">96.8%</td><td class="n">97.5%</td></tr>
+      </table>
+      <p class="small" style="margin-top:0.1in">QCNN beats the same-size CNN on average (intervals include zero) but loses to every other classical model. Labelled images: 50, 200, 1,000.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Held-out data; calibration and test kept separate; paired uncertainty in the report</span><span>6 / 7 &middot; 40 s</span></div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <div class="kicker">What we learned</div>
+  <h1>Quantum helped only where the encoding matched the data</h1>
+  <ul>
+    <li><b>The encoding is the key design choice.</b> The right one matches how the data was made.</li>
+    <li><b>Test every quantum win against a classical twin.</b> At this size one always existed, and it matched or beat the circuit.</li>
+    <li><b>The baseline decides the headline.</b> Our QCNN beats a same-size CNN and loses to everything else.</li>
+    <li><b>Honest answer:</b> no quantum advantage at &le; 10 qubits on these data. What we built is a reproducible test for when a quantum model earns its keep.</li>
+  </ul>
+  <p class="small" style="margin-top:0.2in">Code, data sources, every run and the AI-use log: {{REPOSITORY_URL}}</p>
+  <div class="foot"><span>Thank you &middot; questions</span><span>7 / 7 &middot; 25 s</span></div>
+</section>
+
+<!-- 8: backup -->
+<section class="slide">
+  <div class="kicker">Backup</div>
+  <h1>Six predictions, written before the experiments</h1>
+  <table>
+    <tr><th></th><th>Prediction</th><th>Result</th><th>Verdict</th></tr>
+    <tr><td>H1</td><td>Classical &ge; quantum on medical data</td><td>Classical 95.5% to 96.1%, kernel 95.9%, VQC 94.5%</td><td>Held</td></tr>
+    <tr><td>H2</td><td>Quantum kernel beats RBF on D2</td><td>100% vs 83.3% (2 features), 100% vs 51.8% (3)</td><td>Held</td></tr>
+    <tr><td>H3</td><td>ZZ encoding matters on D2, not D1</td><td>Mattered on both: D1 drops to 65.2% at scale 1</td><td>Half</td></tr>
+    <tr><td>H4</td><td>Accuracy rises, then falls with depth</td><td>Rose to 91.1% at depth 4, never fell</td><td>Failed</td></tr>
+    <tr><td>H5</td><td>A classical Fourier model matches the VQC</td><td>Copies it (R&sup2; = 1.000); 96.0% vs 94.5%</td><td>Held</td></tr>
+    <tr><td>H6</td><td>QCNN needs fewer copies on D3</td><td>Classical equal or better at every budget</td><td>Failed</td></tr>
+  </table>
+  <p class="small" style="margin-top:0.16in">Limits: simulators only, &le; 10 qubits, small datasets, noise applied at test time only; D2 and D3 are generated; Fashion-MNIST is exploratory.</p>
+  <div class="foot"><span>Full numbers: results/hypotheses.md</span><span>Backup</span></div>
+</section>
+
+</body>
+</html>

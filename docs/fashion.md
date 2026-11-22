@@ -3,7 +3,9 @@
 Question: **Does an eight-qubit QCNN achieve better held-out classification
 accuracy than strong classical controls when labeled examples are scarce?**
 This is an experiment, not a promised quantum advantage or computational speedup.
-The extension is isolated from the existing application experiments and reports.
+The extension is isolated from the existing application experiments and their outputs.
+Its ten-run results are summarised in the competition report (`report/submission.pdf`,
+Section 6) and on slide 6, with all matched-input baselines and the paired intervals.
 
 ## Data and encoding
 
