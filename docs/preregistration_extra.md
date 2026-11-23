@@ -128,3 +128,22 @@ compiling for real hardware add?
 - P4d. Compiling leaves the D1 angle kernel at 0 two-qubit gates and the D2 2-qubit ZZ
   circuits at no more than their logical count. The 4-qubit CNOT ring of the D1 VQC needs
   routing on heavy-hex, which has no 4-cycles, so its count rises by at least 3 (one SWAP).
+
+## Amendment 1 (23 November 2026, before any full run)
+
+The `--quick` smoke test of A1, run on 120 rows of D1 and 100 of D2 and producing no
+reported numbers, showed that two of the selection rules above pick degenerate kernels.
+The minimum g and the minimum s_C were both reached by an almost-constant RBF matrix
+(γ = 10⁻³). Regularisation suppresses nearly all of its directions, so it looks "close"
+and "simple" but cannot fit the labels. Huang et al.'s bound has a training-error term
+that those rules ignored. We changed the rules before the full run:
+
+- A classical kernel is an **eligible opponent** only if its kernel-ridge fit at the same
+  λ has training mean squared error no larger than the quantum kernel's plus 0.05. The
+  training MSE is λ²‖(K+λI)⁻¹y‖²/N. The headline g_min and best s_C are taken over
+  eligible kernels only.
+- We also report one **fixed** opponent with no selection: the RBF kernel with sklearn's
+  `gamma="scale"`, which is 1/(n_features · Var(X)).
+- The training MSE of every kernel is saved, so readers can apply other rules.
+
+Methods, data and predictions are otherwise unchanged.
