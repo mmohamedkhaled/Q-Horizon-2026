@@ -1,0 +1,28 @@
+{
+  "preregistration": "docs/preregistration_extra.md (A1, A2)",
+  "quick": false,
+  "lambdas": [
+    0.001,
+    0.01,
+    0.1
+  ],
+  "headline_lambda": 0.01,
+  "gammas": [
+    0.001,
+    0.0021544346900318843,
+    0.004641588833612782,
+    0.01000000000000001,
+    0.021544346900318867,
+    0.04641588833612787,
+    0.1000000000000002,
+    0.2154434690031889,
+    0.46415888336127914,
+    1.000000000000003,
+    2.154434690031891,
+    4.641588833612796,
+    10.00000000000004
+  ],
+  "shot_level": 0.03125,
+  "d1_preprocessing": "standardise -> PCA -> [0, pi], fitted on all rows (no training)",
+  "d2": "ad_hoc_data seed 0, features unchanged"
+}
