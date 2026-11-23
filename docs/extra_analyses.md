@@ -19,7 +19,10 @@ including the ones that failed. The original study's results are unchanged.
 | P3b. On D2 the ZZ kernel is significantly better than every classical baseline | **Not supported, narrowly**: against RBF at 2 features, Holm p = 0.051 |
 | P3c. Fourier model vs VQC is not significant | **Supported** |
 | P3d. On D1 the VQC is significantly worse than at least one classical model | **Not supported** |
-| P4a–P4d | See A4 below |
+| P4a. D2 ZZ kernel ≥ 95% up to p2 = 0.01, and falls at 0.03 | **Half right**: 100% at every level, including 0.03 |
+| P4b. D1 angle kernel within 1 point of exact at every level | **Supported** (largest drop 0.7 points) |
+| P4c. D1 angle VQC within 2 points of exact up to p2 = 0.01 | **Supported** (−0.9 points; −2.6 at 0.03) |
+| P4d. Compiling: no extra two-qubit gates for the D1 kernel or D2; at least 3 more for the D1 VQC ring | **Supported** (D1 VQC: 8 → 22) |
 
 ## A1. Geometric difference: could the quantum kernel win at all?
 
@@ -149,4 +152,52 @@ optimistic. Holm correction was applied over all 48 comparisons; **16 are signif
 
 ## A4. Gate-level noise
 
-*Running; results will be added here.*
+Source: `results/gate_noise/gate_noise.csv` and `compiled_sizes.csv`, from
+`python -m experiments.gate_noise`, which takes about 9 minutes. Seed 0 and 5 folds; the
+models and folds are those of `gold_noise`. The exact-mode accuracies match the frozen
+`gold_noise` values for seed 0 to four decimals, so the same models were evaluated.
+
+Noise is applied after every gate:
+- after each CNOT, depolarizing p2 on each of its qubits (an approximation of
+  two-qubit depolarizing);
+- after each one-qubit gate, p2/10;
+- 1% readout flips;
+- then 1,024 shots.
+
+Today's better superconducting devices have two-qubit error rates of roughly 0.001 to 0.01.
+
+| Model | Exact | p2 = 0 | 0.001 | 0.003 | 0.01 | 0.03 |
+| --- | --- | --- | --- | --- | --- | --- |
+| D1 angle kernel | 96.1 | 95.8 | 95.8 | 95.4 | 95.6 | 96.3 |
+| D1 angle VQC | 88.8 | 88.8 | 88.8 | 88.6 | 87.9 | 86.1 |
+| D2 ZZ kernel | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 |
+| D2 ZZ VQC | 100.0 | 99.7 | 99.7 | 99.7 | 99.7 | 99.7 |
+
+Accuracy in %. Models use default hyperparameters, as in `gold_noise`, so the D1 VQC is
+below its tuned 94.5%. The p2 = 0 column has readout error and shots only.
+
+| Circuit | Logical CNOTs | CX after compiling for heavy-hex |
+| --- | --- | --- |
+| D1 angle kernel (4 qubits) | 0 | 0 |
+| D1 angle VQC, 2 layers, CNOT ring (4 qubits) | 8 | 22 |
+| D2 ZZ kernel, compute–uncompute (2 qubits) | 8 | 6 |
+| D2 ZZ VQC, 2 layers (2 qubits) | 6 | 6 |
+
+**What this shows**
+- **At these sizes, per-gate noise barely matters.**
+  - The D2 result survives every noise level we tried, including p2 = 0.03, which is
+    worse than current hardware. We predicted a drop at 0.03 and there was none (P4a
+    half right). The D2 classes are far apart in the ZZ kernel, so a uniform shrinking
+    of kernel values does not change the SVM's decisions.
+  - The D1 angle kernel has no two-qubit gates at all, so only the weak one-qubit and
+    readout noise reach it.
+- **Compiling is the hidden cost.** A heavy-hex chip has no 4-qubit loops, so the VQC's
+  CNOT ring needs SWAPs: 8 logical CNOTs become 22. Gate error grows roughly with the
+  gate count, so the compiled circuit at p2 = 0.01 behaves roughly like the logical one
+  at 0.03, which cost 2.6 points.
+- **Limits.**
+  - These are 2- and 4-qubit circuits, simulated with a simple noise model and no
+    crosstalk, drift or coherent errors.
+  - Training was exact; noisy training was not studied.
+  - Combined with A2, the binding constraint at 10 qubits is shot noise from
+    concentration, not gate error.

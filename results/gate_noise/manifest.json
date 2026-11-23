@@ -1,0 +1,19 @@
+{
+  "preregistration": "docs/preregistration_extra.md (A4)",
+  "quick": false,
+  "p2_values": [
+    0.0,
+    0.001,
+    0.003,
+    0.01,
+    0.03
+  ],
+  "p1": "p2 / 10",
+  "readout": 0.01,
+  "shots": 1024,
+  "seeds": [
+    0
+  ],
+  "folds": 5,
+  "two_qubit_noise": "single-qubit depolarizing p2 on each qubit after every CNOT"
+}
