@@ -1,6 +1,13 @@
+> **Final team update (28 November):** Attribution has been filled for
+> **sudo win --prize**: Mohamed Anan, Bavly Peter, Mohamed Khaled and Ziad Eliwa.
+> Technical roles follow commit evidence; Ziad is assigned presentation/Q&A.
+> See `submission/TEAM.md`. The named PDFs and final ZIP build successfully.
+> GitHub rejected the requested public-visibility change because the connected
+> account has push permission but no admin permission; the owner must finish it.
+
 # Project progress and recommended next step
 
-Updated: 22 November 2026.
+Updated: 28 November 2026.
 
 ## What we are investigating
 
@@ -178,3 +185,25 @@ Paper motivating the Fashion experiment:
 [Hur, Kim and Park (2022)](https://arxiv.org/abs/2108.00661).
 The implementation is a documented adaptation, not an exact numerical
 replication; see [the differences](docs/fashion.md#differences-from-the-paper).
+
+
+## Final review on 28 November
+
+The latest upstream VQC improvements and consolidated deliverables have been
+reviewed. The report now distinguishes the example VQC's 17 parameters from
+the 17-26 parameters in tuned four-input headline fits. It separates the fixed
+Fourier copy diagnostic from tuned classification results and describes the
+Fourier span as containing, rather than equaling, the circuit's function set.
+Full-data truck references disclose their 25-fold larger fitting population.
+Later model-development decisions are explicitly exploratory.
+
+All seven Fashion methods are in the report. A read-only training-history
+review found both weak-fitting CNN runs and a run with a favorable tiny
+validation set but poor test performance. No runs were discarded or retrained.
+See [the review](docs/fashion_training_review.md).
+
+The current finish command is `python prepare_submission.py --final` after
+supplying registered team details and truthful human-review text in the local
+metadata file. Read [submission/README.md](submission/README.md). The deadline
+is 28 November, 23:59 Cairo, according to the original brief; the upload link
+and any later instructions must come from organizer communications.

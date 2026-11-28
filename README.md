@@ -1,12 +1,17 @@
+> **Final preparation (28 November):** Read [submission/README.md](submission/README.md).
+> Team attribution is filled for **sudo win --prize**. Run `python prepare_submission.py --final` to rebuild the validated package.
+> This validates the saved results, tests and PDF limits and creates the hand-in ZIP;
+> it does not train models or submit externally.
+
 # The Data Spectrum: when does a quantum classifier earn its keep?
 
 Our entry for the **Q Horizon 2026 Quantum Computing Competition**. We train small quantum classifiers (10 qubits or fewer, on simulators) and compare them with classical models on medical records, industrial decisions, images, circuit-generated data and quantum states. The aim is to find out where the quantum approach helps, where it fails, and why.
 
-**Deliverables:** the 4-page report [report/submission.pdf](report/submission.pdf) and the talk [slides/presentation.pdf](slides/presentation.pdf) with [speaker notes](slides/speaker_notes.md). Both are built from HTML sources by `python build_submission.py`, which checks every quoted number against the saved results.
+**Deliverables:** the 4-page report [report/submission.pdf](report/submission.pdf) and the talk [slides/presentation.pdf](slides/presentation.pdf) with [speaker notes](slides/speaker_notes.md). Both are built from HTML sources by `python build_submission.py`, which checks selected headline numbers against the saved results.
 
-**Short answer:** in these small simulations, the encoding has to match the data, and a classical model can always do the same job:
+**Short answer:** in these small experiments, representation and baseline choices change the headline; stronger classical models match or beat the quantum approaches on the practical tasks:
 
-- **Medical data (D1).** Classical models match or beat the quantum ones (96% vs 94.5% for the trained circuit). A classical model built from the circuit's 81 sine-wave terms copies the circuit exactly.
+- **Medical data (D1).** Classical models match or beat the quantum ones (96% vs 94.5% for the trained circuit). A classical model in an 81-term trigonometric span copies a fixed two-layer VQC to reported precision.
 - **Circuit-generated data (D2).** The ZZ models beat the RBF and MLP baselines (100% vs 83.3%), but classical density features of the same states also reach 100%.
 - **Spin-chain states (D3).** Classical measurements did just as well as our quantum network.
 - **Practical decisions and Fashion-MNIST.** No quantum model beat the best classical model. The QCNN beat a same-size CNN on average, but the uncertainty intervals include zero, and every other classical model beat both.
@@ -27,7 +32,7 @@ These results do not demonstrate computational quantum advantage.
 
 ## What we predicted and what happened
 
-We wrote six predictions down before running anything. Full numbers are in [results/hypotheses.md](results/hypotheses.md).
+Six initial hypotheses guided the core study. Later loss, threshold and scale changes followed observed results and are exploratory. Full numbers are in [results/hypotheses.md](results/hypotheses.md).
 
 | | Prediction | Verdict |
 | --- | --- | --- |
@@ -40,9 +45,9 @@ We wrote six predictions down before running anything. Full numbers are in [resu
 
 ## Why: the main explanation
 
-With angle encoding, the output of our circuit is exactly a weighted sum of 81 sine-and-cosine terms of the inputs. A plain linear model on those 81 terms reproduces the trained circuit on unseen patients. Trained on its own, it matches or exceeds the circuit because it is far easier to optimize. So on this data the circuit has no hidden extra power. The derivation and results are in [docs/fourier.md](docs/fourier.md).
+With four single-angle inputs, the circuit lies in an 81-term trigonometric span. A linear model copies a fixed two-layer VQC on unseen inputs to reported precision. In separate tuned classification comparisons, the freely weighted Fourier model matches or exceeds the VQC. Its family contains the circuit functions; differences in expressivity, loss, regularization and optimization are not isolated by this experiment. The derivation and results are in [docs/fourier.md](docs/fourier.md).
 
-Quantum models won only with the ZZ encoding on D2, where the encoding matches how the data was made. A classical model given the same density features also reaches 100% there, so the win comes from matched geometry. The same encoding dropped VQC accuracy on medical data to 65% at the default input scale. Letting the ZZ models tune an input scale brings it back to 91% (kernel 94%), still below angle encoding ([docs/design_choices.md](docs/design_choices.md), "Input scale").
+The clearest quantum lead over generic classical baselines occurred with ZZ encoding on D2, where the encoding matches how the data was made. A classical model given the same density features also reaches 100% there, so the win comes from matched geometry. The same encoding dropped VQC accuracy on medical data to 65% at the default input scale. Letting the ZZ models tune an input scale brings it back to 91% (kernel 94%), still below angle encoding ([docs/design_choices.md](docs/design_choices.md), "Input scale").
 
 ## Extensions: practical decisions and Fashion-MNIST
 
@@ -74,7 +79,7 @@ Building the PDFs also needs Chrome or Edge (any recent version). Set `BROWSER` 
 ## Run
 
 ```powershell
-python -m pytest -q                      # 90 tests: smoke, leakage, decisions, kernel equivalence, report numbers
+python -m pytest -q                      # smoke, leakage, decisions, kernel equivalence, submission checks
 python -m experiments.bronze_d1 --quick  # any core experiment takes --quick for a fast smoke test
 python make_figures.py                   # redraw every figure from results/*.csv
 python build_submission.py               # rebuild report/submission.pdf and slides/presentation.pdf
@@ -120,8 +125,8 @@ Quick runs stay in `results/tmp/`. Completed full experiments can be resumed wit
 - Classifier comparisons use `evaluate.py`; copying, gradient and solver diagnostics have their own named experiment scripts.
 - Same data for every model: identical stratified 5-fold splits × 3 seeds, and identical features.
 - Preprocessing is fitted inside each training fold only.
-- Same tuning budget: 10 random trials per fold for every model, chosen on a validation split of the training fold.
-- One baseline is a neural network sized to match the circuit's parameter count.
+- Tuned core/application comparisons use 10 validation-selected candidates; Fashion uses 3, and D3 uses fixed configurations. Later model changes are disclosed as exploratory.
+- One MLP targets the nominal two-layer VQC budget; tuned depth/loss can change the circuit size. Fashion also includes a 44-parameter CNN and 41-parameter MLP versus the 45-parameter QCNN.
 - On D3, both sides get the same number of copies of each test state.
 
 ## Repository layout
@@ -137,7 +142,7 @@ fashion_*.py            Fashion-MNIST data and models (QCNN adapted under Apache
 experiments/            one script per experiment
 results/                experiment outputs (CSV) and hypotheses.md
 make_figures.py         draws figures/ from results/
-build_submission.py     builds report/submission.pdf and slides/presentation.pdf, checking every quoted number
+build_submission.py     builds report/submission.pdf and slides/presentation.pdf, checking selected headline numbers
 notebook.ipynb          all core figures and tables in one place
 docs/                   design choices, Fourier derivation, applications, Fashion, QBoost, Q&A sheet, AI usage log
 report/                 submission.html (source of the 4-page report), report.md (extended write-up of the core study)
@@ -166,7 +171,7 @@ We built this project with two AI coding assistants. **Claude Code** (Anthropic)
 
 ## Team
 
-To be added from `submission_metadata.json` (copy `submission_metadata.example.json`); see [TASKS.md](TASKS.md).
+**sudo win --prize**: Mohamed Anan, Bavly Peter, Mohamed Khaled and Ziad Eliwa. Technical roles follow commit evidence; Ziad is assigned presentation delivery and Q&A. See [the contribution statement](submission/TEAM.md) and [finalization instructions](submission/README.md). The public-safe attribution snapshot supports rebuilding from a fresh clone; optional local overrides and IDs remain ignored by Git.
 
 ## License
 

@@ -1,3 +1,33 @@
+> **Final team update (28 November):** Attribution has been filled for
+> **sudo win --prize**: Mohamed Anan, Bavly Peter, Mohamed Khaled and Ziad Eliwa.
+> Technical roles follow commit evidence; Ziad is assigned presentation/Q&A.
+> See `submission/TEAM.md`. The named PDFs and final ZIP build successfully.
+> GitHub rejected the requested public-visibility change because the connected
+> account has push permission but no admin permission; the owner must finish it.
+
+# Final preparation handover - 28 November 2026
+
+The latest upstream contributions (`7849b87` and `fb3f4c1`) were pulled and
+reviewed. The November 22 handover below remains useful history; follow
+[submission/README.md](submission/README.md) for the current finalization path.
+
+Run `python prepare_submission.py --final` after filling the local, Git-ignored
+`submission_metadata.json`. It checks identities, retained results, tests and
+PDF limits, then creates the upload ZIP. No training is needed. Unknown names
+and human contributions are never inferred from commit authors.
+
+The report now distinguishes fixed Fourier copying from tuned classification,
+contains the VQC's actual parameter-count caveat, states the extra Scania
+training population for full-feature references, and discloses exploratory
+model development. The Fashion training-history review is in
+`docs/fashion_training_review.md`. The main study conclusion is unchanged.
+
+The PDF brief leaves the submission link unspecified; only the team can supply
+any updated organizer instructions. The final build cannot certify attendance,
+human understanding, rehearsal, repository access or actual external submission.
+
+---
+
 # Handover
 
 Updated 22 November 2026 for whoever picks this project up next: a teammate, or a new AI
@@ -6,7 +36,7 @@ assistant session with no memory of the earlier work. Replaces the 11 November v
 ## Where things stand
 
 This is our entry for the Q Horizon 2026 competition. **All experiments are finished and
-frozen.** The 4-page report and the slides are built and every number in them is checked
+frozen.** The 4-page report and the slides are built and selected headline numbers in them are checked
 against the results. What remains is team input, human review, rehearsal and submitting;
 the task list with owners and dates is [TASKS.md](TASKS.md).
 
@@ -14,7 +44,7 @@ the task list with owners and dates is [TASKS.md](TASKS.md).
   The 5-minute talk plus 3 minutes of questions is on Monday 30 November.
 - **Repository:** https://github.com/mmohamedkhaled/Q-Horizon-2026 (private for now; it is
   meant to become public, see task 12).
-- **Working folder:** `E:\Q-Horizon-2026`.
+- **Working folder:** use the repository root; the final review is in `D:\Projects\QHorizon`.
 
 ## The project in five sentences
 
@@ -39,7 +69,7 @@ classical model copies exactly (R² = 1.000) and slightly outperforms (96.0% vs 
 Rebuild both PDFs with `python build_submission.py`. It:
 - fills the team fields from `submission_metadata.json`, and shows highlighted `[TEAM: ...]`
   markers while that file is missing;
-- recomputes all 45 quoted numbers from `results/` and refuses to build if one differs;
+- recomputes selected headline numbers from `results/` and refuses to build if one differs;
 - prints the pages with headless Chrome or Edge;
 - fails if the report is over 4 pages or the slide count is wrong.
 
@@ -75,7 +105,7 @@ pip install -r requirements.txt
 python -m pytest -q
 ```
 
-All 90 tests should pass in under 10 seconds. Any core experiment accepts `--quick` for a
+Run the complete test suite; runtime depends on the machine. Any core experiment accepts `--quick` for a
 fast smoke test, for example `python -m experiments.silver_d2 --quick`.
 
 ## Fresh-clone check (22 November 2026)
@@ -112,8 +142,7 @@ environment, and installed `requirements.txt` from scratch (86 s). Results:
   threshold and (for ZZ) input scale. First-version results are kept in
   `results/before_fixes/`. `docs/ai_usage_log.md` records each step.
 - **Application results are frozen** with code fingerprints. `models_quantum.py` changed
-  after they were produced; `experiments/audit_application_code.py` proves that the change
-  does not affect them, and `make_application_report.py` checks that proof.
+  after they were produced; `experiments/audit_application_code.py` provides regression evidence that default model behavior is unchanged, and `make_application_report.py` checks that proof.
 - **Fashion-MNIST is exploratory.** It expanded a 3-run pilot after its results were
   seen. The QCNN beats a same-size CNN on average, but the intervals include zero.
 - **The figures put their conclusions in their titles**, set by hand in `TITLES` in

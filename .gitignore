@@ -31,3 +31,7 @@ idea.txt
 # Public source archives are downloaded and SHA-256 checked by application_data.py.
 .data/
 artifacts/
+
+# Registered personal details are supplied locally for the final build.
+submission_metadata.json
+submission/*.zip

@@ -60,7 +60,7 @@ arbitrary quantum circuits are efficient to simulate. See [applications.md](appl
 
 From `results/gold_fourier_copy.csv` and `results/gold_fourier_accuracy.csv` (5-fold × 3 seeds).
 
-**Copy test.** We trained a VQC, fitted a linear model on the Fourier terms to the VQC's outputs on the training fold, and compared the two on the test fold.
+**Copy test.** This uses fixed-configuration MSE VQCs, separately from the improved tuned accuracy comparisons below. We trained a VQC, fitted a linear model on the Fourier terms to the VQC's outputs on the training fold, and compared the two on the test fold.
 
 | Setting | Terms | R² on unseen data | Same predicted class |
 | --- | --- | --- | --- |
@@ -71,7 +71,7 @@ From `results/gold_fourier_copy.csv` and `results/gold_fourier_accuracy.csv` (5-
 | D2, re-upload × 2 | 25 | 1.0000 | 100% |
 | D2, re-upload × 3 | 49 | 1.0000 | 100% |
 
-The copy is exact wherever there are more training samples than terms. For D1 with three re-uploads there are 2,401 terms and only 455 training samples, so the fit is slightly underdetermined and R² drops to 0.996.
+Copy quality depends on sample count, design-matrix rank and regularization; rounded R-squared values do not establish exact arithmetic equality. Having more samples than terms alone is not a general guarantee. For D1 with three re-uploads there are 2,401 terms and only 455 training samples, so the fit is slightly underdetermined and R² drops to 0.996.
 
 **Accuracy.** Trained directly on the labels with the same tuning budget, the classical Fourier model matches or exceeds the VQC it mirrors on D1 and on D2 with re-uploading; on D2 with angle encoding both are near chance and the VQC is nominally ahead (paired difference −0.018 ± 0.070) (accuracy, mean ± std over 15 runs; both at input scale 1; VQC numbers include the Stage 1 loss and threshold options, first version in brackets):
 

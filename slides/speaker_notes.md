@@ -1,88 +1,107 @@
 # Speaker notes: five-minute talk
 
-For `slides/presentation.pdf` (source: `slides/slides.html`). Seven timed slides total
-about 4 min 35 s, leaving 25 s of slack; slide 8 is a backup for questions. Every number
-below is checked against the saved results when the slides are built. Say the numbers
-exactly as written. If a judge asks for more detail, `docs/qa_cheatsheet.md` has the
-answers, and `report/submission.pdf` has the full tables.
+Seven timed slides total 4 minutes 35 seconds, leaving 25 seconds for pauses.
+Slide 8 is a backup and is not part of the timed talk. Suggested split for up to
+four presenters: slides 1-2, 3-4, 5, 6-7. Adjust once the registered speakers are
+confirmed. Every member should understand the entire comparison.
 
-Suggested split for four speakers: slides 1–2, 3–4, 5, 6–7. Every member should still
-be able to explain every slide (the rubric scores this in the Q&A).
+The HTML build checks selected headline figures. These notes were reviewed
+against those sources; they are not themselves automatically number-checked.
+Use the exact qualifications below. Do not describe simulated states as
+hardware measurements, or an observed mean lead as a proven advantage.
 
-## 1. When does a quantum classifier earn its keep? (35 s)
+## 1. When does a quantum classifier earn its keep? - 35 seconds
 
-"The challenge asks whether a quantum model can classify real data, and when it is worth
-it. We answered it with an experiment. We kept the same small quantum models, at most 10
-qubits on a simulator, and moved the data step by step, from medical records and real
-industrial decisions, through images, to data made by a quantum circuit, and finally to
-real quantum states. And for every quantum win, we asked: is there a classical model that
-does the same job? We wrote six predictions down before running anything."
+"Our question is simple: when quantum classification looks better, does that
+benefit survive a stronger classical comparison? We used public medical,
+industrial and image data, with circuit-generated data and simulated quantum
+states as controls. All circuits fit the ten-qubit cap. Six initial hypotheses
+guided the core study. We kept our unsuccessful results and disclosed later
+model improvements. Our contribution is a reproducible investigation of what
+changes a quantum headline."
 
-## 2. Encode, process, read (45 s)
+## 2. Encode, process, read - 45 seconds
 
-"Here is our main quantum model, a variational classifier. It works in three steps.
-Encode: each feature turns one qubit by an angle, so we compress the 30 medical features
-to 4. Process: trainable rotations, then CNOT gates that link the qubits; training tunes
-these angles, 17 numbers in all. Read: we measure one qubit, and whether its average is
-above or below a threshold gives the class. We chose a shallow circuit with gates real
-hardware has, and a one-qubit readout, because that keeps training gradients usable. We
-also built a quantum kernel, which compares two samples by how much their quantum states
-overlap and lets a classical SVM decide, and a quantum convolutional network. We tested
-three ways of encoding data: angle, ZZ, which entangles the qubits, and re-uploading."
+"This is the example variational classifier. First, PCA compresses thirty
+medical features to four, and each number sets a qubit rotation. Second,
+trainable rotations and CNOT gates process those qubits. Third, one measured
+expectation gives a score and a threshold gives the class. The illustrated
+squared-loss model has seventeen parameters. Logistic output scaling adds one;
+our tuned models can also change depth. We also tested quantum kernels, which
+feed state similarities to an SVM, and convolutional quantum networks for
+states and images. Everything was simulated; circuit simplicity does not by
+itself establish a hardware benefit."
 
-## 3. Same data, same budget, and a classical twin (30 s)
+## 3. Matched inputs, validation and stronger rivals - 30 seconds
 
-"To keep the comparison fair, every model saw the same splits and features, and
-preprocessing only ever saw training data. Every model got the same tuning budget: 10
-trials, judged on validation data, never on test data. We included a neural network with
-as many parameters as the circuit, plus strong classical models. And we built classical
-twins, which are classical models that compute the same function as a quantum one. We
-also found and fixed two bugs in our own pipeline that favoured one side, and we kept
-every run."
+"Within each task, models share inputs and splits, with preprocessing fitted
+only on training data. Tuned core comparisons use ten validation candidates;
+images use three, and the state-classification configurations are fixed. Our
+classical controls include neural networks near the nominal circuit size,
+logistic regression and SVMs. We also test explicit equivalents of quantum
+representations. Later loss, threshold and scale changes followed initial
+results, so we report the development as exploratory."
 
-## 4. Classical wins on medical data, quantum on circuit-made data (50 s)
+## 4. The first comparison changes with the dataset - 50 seconds
 
-"Here are the core results, each the mean of 15 runs. On the medical data, classical
-models reach 96%. The quantum kernel ties them, and the trained circuit is slightly
-behind. On the circuit-made data, the picture flips: the quantum kernel gets 100%, the
-best classical kernel 83.3%, and with three features the classical models fall to chance.
-And on real quantum states, plain measurements fed to logistic regression did just as
-well as our quantum network. Three of our six predictions held, one half held, and two
-failed; they are on the backup slide."
+"On medical data, classical models reach around ninety-six percent. The quantum
+kernel ties them; the variational circuit is slightly behind. On circuit-made
+data, the quantum kernel reaches one hundred percent against eighty-three
+point three for the RBF SVM. That looks like a quantum win until we ask what
+each model knows about the representation. A classical model given explicit
+density features also reaches one hundred percent. And on simulated Ising
+states, ordinary measurements followed by classical learning are competitive
+with the quantum network. The label ?quantum data? alone does not determine
+which learner works best."
 
-## 5. Each quantum win had a classical explanation (50 s)
+## 5. What explains the apparent benefit? - 50 seconds
 
-"Why? First, our angle-encoded circuit is mathematically a weighted sum of 81 sine waves
-of its inputs. So we built a classical model on those 81 terms. It copies the trained
-circuit exactly, R-squared 1.000, and trained on its own it scores 96.0% against the
-circuit's 94.5%. Second, the encoding decides everything. ZZ encoding wins the
-circuit-made data because those labels were made by a ZZ circuit, but on medical data it
-drops the circuit to 65.2%. And when we gave a classical model the same features of those
-quantum states, it also reached 100%. So the win is matched geometry, not quantum power.
-Third, on quantum states the phase shows up in simple local measurements. Near the
-transition, classical measurements reach 90.9% and our quantum network 58.5%."
+"With four single-angle inputs, the circuit lies in a span of eighty-one
+trigonometric terms. A classical model copies a fixed two-layer circuit with
+R-squared one point zero zero zero. In a separate tuned classification
+comparison, the Fourier model scores ninety-six percent against ninety-four
+point five for the VQC. This does not isolate optimization as the cause: the
+classical family also permits more coefficients. On circuit-made data, ZZ
+encoding matches how labels were generated. On medical data its default scale
+performs badly, but tuning that scale recovers much of the loss. Representation
+and scale matter more here than calling a model quantum."
 
-## 6. Real decisions and few-label images: the baseline decides (40 s)
+## 6. Real decisions and limited labels - 40 seconds
 
-"Does any of this change in practice? We used three real decisions. For trucks, where
-missing a fault costs 50 times more than an unnecessary check, the quantum classifier
-costs 2,645 units per 1,000 trucks. A same-size neural network costs 1,590 and boosting
-on all features 704. In manufacturing, no model reliably beats random inspection. On
-images with few labels, our quantum convolutional network beats a same-size classical
-CNN on average, though the uncertainty intervals include zero. But it loses to every
-other classical model. Which baseline you pick decides the headline."
+"For truck diagnosis, the cost is two thousand six hundred forty-five units
+for the VQC, versus fifteen hundred ninety for the matched-input MLP. Boosting
+reaches seven hundred four, but uses all features and twenty-five times more
+fitting rows: it is a deployment reference. On clothing images, the QCNN has
+higher average accuracy and less variability than the similarly sized CNN.
+However, its advantage is uncertain across ten runs, and the MLP and SVM have
+higher averages. The choice of baseline changes the conclusion."
 
-## 7. Quantum helped only where the encoding matched the data (25 s)
+## 7. The baseline changes the quantum headline - 25 seconds
 
-"So, three lessons. The encoding is the key design choice. Every quantum win should be
-tested against a classical twin; at this size one always existed. And the baseline decides
-the headline. Our honest answer: no quantum advantage at 10 qubits on these data. What we
-built is a reproducible test of when a quantum model earns its keep. Everything is in our
+"Three lessons: check encoding and scale; test an explicit classical equivalent
+where possible; and report strong baselines with uncertainty. We demonstrated
+no general quantum advantage in these small simulated experiments. That does
+not rule one out elsewhere. It tells us what evidence an advantage claim must
+survive. Our code, retained results, sources and AI-use disclosure are in the
 repository. Thank you."
 
-## 8. Backup: six predictions
+## 8. Backup - questions only
 
-Use only if asked. H1, H2 and H5 held; H3 half held (ZZ also mattered on medical data);
-H4 (depth hurts) and H6 (quantum needs fewer copies) failed. Limits: simulators only,
-at most 10 qubits, small datasets, noise applied only at test time, D2 and D3 generated,
-Fashion-MNIST exploratory.
+The six original hypotheses are summarized here. Distinguish initial
+hypotheses from later exploratory changes. The fixed Fourier copy diagnostic
+and tuned classifier comparison are separate experiments. The report contains
+all seven Fashion-MNIST methods, and the repository contains every run.
+
+## Questions to rehearse before November 30
+
+- Why does a CNN on PCA components make a limited comparison?
+- Why does the poor CNN run stay in the average?
+- Why is the QCNN/CNN mean difference not conclusive after ten runs?
+- Why does a Fourier family containing circuit outputs not have identical expressivity?
+- Which changes followed inspection of earlier results?
+- What additional inputs and training rows do the full-data truck references receive?
+- What did each member actually implement, verify, or change?
+
+Human rehearsal and presentation attendance cannot be verified by a build script.
+Do two timed read-throughs. If over five minutes, shorten the wording; do not
+speak faster or remove uncertainty and baseline qualifications.

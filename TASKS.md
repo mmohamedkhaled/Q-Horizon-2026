@@ -1,3 +1,32 @@
+> **Final team update (28 November):** Attribution has been filled for
+> **sudo win --prize**: Mohamed Anan, Bavly Peter, Mohamed Khaled and Ziad Eliwa.
+> Technical roles follow commit evidence; Ziad is assigned presentation/Q&A.
+> See `submission/TEAM.md`. The named PDFs and final ZIP build successfully.
+> GitHub rejected the requested public-visibility change because the connected
+> account has push permission but no admin permission; the owner must finish it.
+
+# Finalization status - 28 November 2026
+
+The November 22 task list below is retained as planning history. Its dates and
+pending technical-review assignments are superseded by the final preparation.
+Read [submission/README.md](submission/README.md) for the current hand-in steps.
+
+Completed in the final review: latest GitHub commits read; model changes and
+frozen-result compatibility reviewed; report/slides and fairness caveats
+updated; all Fashion methods retained; primary reference records checked;
+training histories reviewed without retraining; final-build identity checks,
+PDF limits and result-integrity audits automated.
+
+Still team-only: registered names/team, actual contributions and human AI-review
+statement; actual organizer upload link/updates; judge access to the repository;
+final aloud rehearsal and the actual submission. The original brief does not
+explicitly require a public repository or a fixed number of slides. No email,
+visibility change or submission is authorized merely by this checklist.
+
+No new experiments, additional seeds or dataset searches are needed.
+
+---
+
 # Remaining tasks before submission
 
 Written 22 November 2026 (Sunday). **Deadline: Saturday 28 November, 23:59 Cairo time.**

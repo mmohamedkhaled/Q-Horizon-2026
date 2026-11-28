@@ -1,0 +1,27 @@
+{
+  "team_name": "sudo win --prize",
+  "repository_url": "https://github.com/mmohamedkhaled/Q-Horizon-2026",
+  "ai_review": "Development records document corrections to D2 scaling and MLP stability, VQC loss/threshold and ZZ input scale, plus retained original outputs and reproducibility checks. These were AI-assisted development and validation steps; commit authorship alone is not evidence of independent personal verification.",
+  "members": [
+    {
+      "name": "Mohamed Anan",
+      "role": "Applications and comparative evaluation",
+      "contribution": "Contributed application benchmarks, classical-equivalence audits, the repeated Fashion-MNIST QCNN study and progress documentation through AI-assisted development (85f3592)."
+    },
+    {
+      "name": "Bavly Peter",
+      "role": "Quantum models and controlled ablations",
+      "contribution": "Contributed VQC loss, threshold and class-weight improvements, ZZ input-scale tuning, controlled ablations, and regression/equivalence tests (7849b87)."
+    },
+    {
+      "name": "Mohamed Khaled",
+      "role": "Core study and submission integration",
+      "contribution": "Contributed the core models and evaluation pipeline, experiment outputs, figures/notebooks, documentation, and consolidation of the report and slides (initial commits; fb3f4c1)."
+    },
+    {
+      "name": "Ziad Eliwa",
+      "role": "Presentation and Q&A",
+      "contribution": "Assigned responsibility for presentation delivery and Q&A preparation."
+    }
+  ]
+}

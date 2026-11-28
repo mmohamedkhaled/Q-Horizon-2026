@@ -1,0 +1,33 @@
+{
+  "checked_at_utc": "2026-11-28T18:18:33.463056+00:00",
+  "build_mode": "final",
+  "checks_passed": true,
+  "remaining_metadata": [],
+  "submission_destination": "Not supplied in original brief; team must use the organizer's actual submission link",
+  "external_submission_performed": false,
+  "fashion_audit": {
+    "completed_models": 210,
+    "official_test_cases": 2000,
+    "all_seeds_paired": true,
+    "original_pilot_preserved": true,
+    "checksums_and_training_sources_valid": true
+  },
+  "application_manifests_and_corrections": "validated by report loader",
+  "headline_checks": 46,
+  "tests": "passed",
+  "pdfs": {
+    "report\\submission.pdf": {
+      "pages": 4,
+      "sha256": "ce69910bd60a43b6f6bad73b7d2c4cd238e83f5a2023b737d4554b64b0acbd2a"
+    },
+    "slides\\presentation.pdf": {
+      "pages": 8,
+      "sha256": "6f17405827ae0f5ee35a09612d795551674ce74fa5fadce7c88cfcdac9d926c3"
+    }
+  },
+  "ready_for_external_submission": true,
+  "archive": {
+    "path": "submission\\final_submission.zip",
+    "sha256": "6587c54c353dce55fc26d9a48f9b0dfbfb38eb3436ded911d4da839f0b650d58"
+  }
+}
