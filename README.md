@@ -171,7 +171,7 @@ We built this project with two AI coding assistants. **Claude Code** (Anthropic)
 
 ## Team
 
-**sudo win --prize**: Mohamed Anan, Bavly Peter, Mohamed Khaled and Ziad Eliwa. Technical roles follow commit evidence; Ziad is assigned presentation delivery and Q&A. See [the contribution statement](submission/TEAM.md) and [finalization instructions](submission/README.md). The public-safe attribution snapshot supports rebuilding from a fresh clone; optional local overrides and IDs remain ignored by Git.
+**sudo win --prize**: Mohamed Anan, Bavly Peter, Mohamed Khaled and Ziad Eliwa. Technical roles follow commit evidence; Ziad is assigned presentation delivery. See [the contribution statement](submission/TEAM.md) and [finalization instructions](submission/README.md). The public-safe attribution snapshot supports rebuilding from a fresh clone; optional local overrides and IDs remain ignored by Git.
 
 ## License
 

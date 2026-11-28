@@ -119,7 +119,7 @@ finalization README rather than hidden behind an automated “ready” label.
 The user supplied the registered team name `sudo win --prize` and four member
 names. Technical roles for Mohamed Anan, Bavly Peter and Mohamed Khaled follow
 commit evidence. At the user's request, Ziad Eliwa is assigned presentation
-delivery and Q&A preparation; no authored code or completed checks are asserted
+delivery; no authored code or completed checks are asserted
 for him. The review statement describes recorded AI-assisted development and
 automated checks, not inferred individual manual verification. No IDs are used.
 

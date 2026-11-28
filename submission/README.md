@@ -2,7 +2,7 @@
 
 The report and slides are prepared for **sudo win --prize**, with the final
 claims review applied. Names and technical roles follow the supplied roster
-and commit evidence. Ziad Eliwa is assigned presentation delivery and Q&A;
+and commit evidence. Ziad Eliwa is assigned presentation delivery;
 this does not claim that he authored code or completed unrecorded checks. No
 submission, email or repository-visibility change is performed automatically.
 

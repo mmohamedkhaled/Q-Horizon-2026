@@ -1,6 +1,6 @@
 > **Final team update (28 November):** Attribution has been filled for
 > **sudo win --prize**: Mohamed Anan, Bavly Peter, Mohamed Khaled and Ziad Eliwa.
-> Technical roles follow commit evidence; Ziad is assigned presentation/Q&A.
+> Technical roles follow commit evidence; Ziad is assigned presentation.
 > See `submission/TEAM.md`. The named PDFs and final ZIP build successfully.
 > GitHub rejected the requested public-visibility change because the connected
 > account has push permission but no admin permission; the owner must finish it.
