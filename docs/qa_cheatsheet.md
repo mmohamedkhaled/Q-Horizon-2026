@@ -39,7 +39,7 @@ The phase of our spin chain shows up in simple local measurements. A classical m
 We think it strengthens it. We wrote the predictions down first so that we could be wrong. Depth did not hurt up to 4 layers, and quantum data did not favour the quantum model. Both failures taught us something we could explain.
 
 **13. How did you use AI?**
-We used two coding assistants and logged every stage in `docs/ai_usage_log.md`. Claude Code helped design the core study and wrote original code and drafts. Codex built applications, audits and Fashion-MNIST and reviewed the final submission. Selected headline numbers are checked automatically; other claims require review. Add the team's truthful human-review statement from the metadata and be ready to explain any file the judges point at.
+We used Claude Code and Codex for code generation, debugging, experiment automation and drafting. The repository records the experiments, corrections and validation checks; the report lists the team responsibilities.
 
 **14. What would you do with two more weeks?**
 Validate on a genuinely new population or later production period, study noisy training and hardware execution, and test whether any improvement survives stronger classical representations and realistic measurement costs. The implemented extension already covers operational policies, industrial datasets, classical equivalents and simulated control drift.

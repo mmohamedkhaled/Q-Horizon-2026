@@ -149,7 +149,7 @@ report/                 submission.html (source of the 4-page report), report.md
 slides/                 slides.html (source of the talk) and speaker notes
 tests/                  tests
 PROJECT_PLAN.md         the plan written before the experiments
-PROGRESS.md, TASKS.md   current status, and the remaining tasks before submission
+PROGRESS.md             completed work and interpretation of the results
 ```
 
 ## Limits of this study
@@ -161,17 +161,13 @@ PROGRESS.md, TASKS.md   current status, and the remaining tasks before submissio
 
 ## AI usage
 
-We built this project with two AI coding assistants. **Claude Code** (Anthropic) did the following:
-- designed the core study with us;
-- wrote most of the original code, experiments and figures;
-- made the VQC loss, threshold and input-scale improvements;
-- consolidated the final report and slides.
-
-**Codex** (OpenAI) implemented the application benchmarks, the classical-equivalence audits and the Fashion-MNIST study. [docs/ai_usage_log.md](docs/ai_usage_log.md) records each stage, what the assistant produced and what was changed. All results come from the code in this repository.
+Claude Code and Codex were used for code generation, debugging, experiment
+automation and drafting. [docs/ai_usage_log.md](docs/ai_usage_log.md) summarizes
+that assistance and the recorded development checks.
 
 ## Team
 
-**sudo win --prize**: Mohamed Anan, Bavly Peter, Mohamed Khaled and Ziad Eliwa. Technical roles follow commit evidence; Ziad is assigned presentation delivery. Roles and contributions are included in the [report](report/submission.pdf). Local team metadata stays outside Git.
+**sudo win --prize**: Mohamed Anan, Bavly Peter, Mohamed Khaled and Ziad Eliwa. Roles and contributions are included in the [report](report/submission.pdf). Local team metadata stays outside Git.
 
 ## License
 

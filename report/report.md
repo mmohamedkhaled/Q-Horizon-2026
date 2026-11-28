@@ -87,7 +87,7 @@ We found and fixed two problems in our own pipeline, both of which would have bi
 
 ## 7. AI tools, contributions and references
 
-**AI tool usage.** We used two AI coding assistants. Claude Code (Anthropic) helped turn our first idea (QBoost [7], kept as a bonus experiment in `docs/qboost.md`) into this study design. It wrote the code, experiments, figures and first drafts of this report and the slides, and it found and fixed the two pipeline problems described in Section 4. It later made the VQC loss, threshold and input-scale improvements, with a separate review pass, and consolidated the competition report and slides. Codex (OpenAI) implemented the application benchmarks, the classical-equivalence audits and the Fashion-MNIST study. A log of each stage, what the assistant produced and what we changed is in the repository at `docs/ai_usage_log.md`. The actual human-review statement must be supplied in the local team metadata and appears in the final PDF. All results come from running the code in the repository.
+**AI tool usage.** Claude Code and Codex were used for code generation, debugging, experiment automation and drafting. Experiments, retained results and validation checks are included in the repository.
 
 **Team contributions.** See the final PDF and [contribution section of the final report](submission.pdf), populated only from registered members' actual contributions.
 

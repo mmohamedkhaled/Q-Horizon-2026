@@ -3,7 +3,7 @@
 **Scope note (2026-11-22):** The experiment scope is frozen. The final report and slides
 cover the original three-dataset study, the application extension and the Fashion-MNIST
 QCNN study (`docs/fashion.md`). They are built by `build_submission.py`. Remaining work is
-in [TASKS.md](TASKS.md). The organizer questions below are drafted as an email there.
+in the [README](README.md#final-submission). The organizer questions below are retained for reference.
 
 **Extension note (2026-11-14):** The original plan and hypotheses below are preserved.
 Practical decision benchmarks, implicit classical kernels, a deduplicated D2 audit,

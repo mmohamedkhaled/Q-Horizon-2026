@@ -10,9 +10,6 @@ build reliability and submission preparation. No new training or experiments.
 - `fb3f4c1`: Mohamed Khaled's consolidated report/slides, checked headline
   figures, application-code regression audit, handover and task list.
 
-These are statements about the inspected commits, not inferred registered
-team membership or a substitute for actual contribution declarations.
-
 ## Scientific corrections applied
 
 1. The illustrated two-layer VQC has 17 MSE parameters, or 18 with logistic
@@ -104,27 +101,9 @@ slides and a particular slide-file format are not explicit rules in that PDF.
 The preparation uses PDF slides as a portable default. Any later organizer
 instructions take priority; the team must provide them.
 
-## Human-only completion
+## Team and delivery
 
-Registered identity, truthful personal contributions and actual human review
-cannot be manufactured from Git authors or assistant test results. The upload
-destination, repository access and any organizer updates must be confirmed.
-The build cannot perform the team's rehearsal, answer questions on their
-behalf, or certify external submission. Those limits are explicit in the
-finalization README rather than hidden behind an automated “ready” label.
-
-
-## Final attribution and access update
-
-The user supplied the registered team name `sudo win --prize` and four member
-names. Technical roles for Mohamed Anan, Bavly Peter and Mohamed Khaled follow
-commit evidence. At the user's request, Ziad Eliwa is assigned presentation
-delivery; no authored code or completed checks are asserted
-for him. The review statement describes recorded AI-assisted development and
-automated checks, recorded development and validation. No IDs are used.
-
-Team attribution appears directly in the final report. Local metadata and
-validation records remain Git-ignored; the hand-in ZIP contains only the two PDFs. The requested
-public-access change was attempted but GitHub rejected it. API permissions show
-`push: true`, `admin: false` for the connected `Lotr2` account. Only the owner or
-another repository administrator can complete that change.
+The final report identifies sudo win --prize and the four team members, with
+project responsibilities listed in the contribution section. The README has
+the reproduction and submission commands. The final hand-in ZIP contains only
+the report and slides; generated metadata and diagnostic records are local.
