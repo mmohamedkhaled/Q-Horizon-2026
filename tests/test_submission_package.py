@@ -57,8 +57,7 @@ def test_final_archive_contains_required_files_but_not_student_ids(tmp_path, mon
     import zipfile
     monkeypatch.setattr(package, "ROOT", tmp_path)
     monkeypatch.setattr(package, "OUTPUT", tmp_path / "submission")
-    for name in ("report/submission.pdf", "slides/presentation.pdf", "slides/speaker_notes.md",
-                 "submission/README.md"):
+    for name in ("report/submission.pdf", "slides/presentation.pdf"):
         path = tmp_path / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(b"unit-test validated file")
@@ -70,6 +69,7 @@ def test_final_archive_contains_required_files_but_not_student_ids(tmp_path, mon
               "ready_for_external_submission": False}
     target = package.archive_final(status, meta)
     with zipfile.ZipFile(target) as archive:
-        assert {"submission.pdf", "presentation.pdf", "README.md", "TEAM.md", "validation.json"} <= set(archive.namelist())
+        assert set(archive.namelist()) == {"submission.pdf", "presentation.pdf"}
         assert b"PRIVATE-ID-123" not in b"".join(archive.read(name) for name in archive.namelist())
-        assert json.loads(archive.read("validation.json"))["ready_for_external_submission"] is True
+    assert not (package.OUTPUT / "TEAM.md").exists()
+    assert not (package.OUTPUT / "team_public.json").exists()

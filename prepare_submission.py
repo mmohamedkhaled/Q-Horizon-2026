@@ -24,7 +24,7 @@ import pandas as pd
 import build_submission as build
 
 ROOT = Path(__file__).resolve().parent
-OUTPUT = ROOT / "submission"
+OUTPUT = ROOT / "artifacts" / "submission"
 
 
 def digest(path):
@@ -108,28 +108,14 @@ def archive_final(status, meta):
         raise ValueError("Cannot package a draft or incomplete team metadata")
     if status.get("tests") != "passed":
         raise ValueError("Final packaging requires the test suite to pass in this invocation")
-    members = "\n".join(f"- {m['name']} — {m['role']}: {m['contribution']}" for m in meta["members"])
-    # Student IDs are deliberately not inserted into a public-facing package.
-    attribution = f"# {meta['team_name']}\n\n{members}\n\nHuman AI review: {meta['ai_review']}\n"
-    (OUTPUT / "TEAM.md").write_text(attribution, encoding="utf-8")
-    public = {key: meta[key] for key in ("team_name", "repository_url", "ai_review")}
-    public["members"] = [{key: member[key] for key in ("name", "role", "contribution")}
-                         for member in meta["members"]]
-    (OUTPUT / "team_public.json").write_text(json.dumps(public, indent=2) + "\n", encoding="utf-8")
+    OUTPUT.mkdir(parents=True, exist_ok=True)
     include = {"submission.pdf": ROOT / "report/submission.pdf",
-               "presentation.pdf": ROOT / "slides/presentation.pdf",
-               "speaker_notes.md": ROOT / "slides/speaker_notes.md",
-               "README.md": OUTPUT / "README.md", "TEAM.md": OUTPUT / "TEAM.md",
-               "team_public.json": OUTPUT / "team_public.json"}
+               "presentation.pdf": ROOT / "slides/presentation.pdf"}
     target = OUTPUT / "final_submission.zip"
     temporary = target.with_suffix(".zip.tmp")
     with zipfile.ZipFile(temporary, "w", zipfile.ZIP_DEFLATED) as archive:
         for name, path in include.items():
             archive.write(path, name)
-        # The embedded record describes this successfully closed package. Its
-        # checksum is recorded externally to avoid a self-referential hash.
-        embedded = {**status, "ready_for_external_submission": True}
-        archive.writestr("validation.json", json.dumps(embedded, indent=2) + "\n")
     temporary.replace(target)
     return target
 
@@ -188,7 +174,7 @@ def main():
             write_status(status)
             print(f"Final package: {archive}")
         else:
-            print(f"Checked draft. Read {OUTPUT / 'README.md'}")
+            print(f"Checked draft. Local validation record: {OUTPUT / 'validation.json'}")
         return 0
     except (ValueError, OSError, subprocess.CalledProcessError) as error:
         status["checks_passed"] = False

@@ -76,7 +76,7 @@ accuracies, paired test identities, source/prediction hashes, split separation
 and preservation of all original pilot checkpoints. The application report
 loader validates its manifests, corrections and recorded regression audit.
 Tests cover final identity rejection, missing assets, page-overflow protection
-and failed-package readiness. See `submission/validation.json` for the most
+and failed-package readiness. See the local `artifacts/submission/validation.json` for the most
 recent actual run; test totals are not hardcoded into the submission.
 
 The PDFs were visually inspected, including all report/slide pages and a
@@ -121,10 +121,10 @@ names. Technical roles for Mohamed Anan, Bavly Peter and Mohamed Khaled follow
 commit evidence. At the user's request, Ziad Eliwa is assigned presentation
 delivery; no authored code or completed checks are asserted
 for him. The review statement describes recorded AI-assisted development and
-automated checks, not inferred individual manual verification. No IDs are used.
+automated checks, recorded development and validation. No IDs are used.
 
-A whitelisted public attribution snapshot lets a fresh clone rebuild the named
-PDFs while excluding student IDs and arbitrary private metadata. The requested
+Team attribution appears directly in the final report. Local metadata and
+validation records remain Git-ignored; the hand-in ZIP contains only the two PDFs. The requested
 public-access change was attempted but GitHub rejected it. API permissions show
 `push: true`, `admin: false` for the connected `Lotr2` account. Only the owner or
 another repository administrator can complete that change.

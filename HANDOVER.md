@@ -1,7 +1,7 @@
 > **Final team update (28 November):** Attribution has been filled for
 > **sudo win --prize**: Mohamed Anan, Bavly Peter, Mohamed Khaled and Ziad Eliwa.
 > Technical roles follow commit evidence; Ziad is assigned presentation.
-> See `submission/TEAM.md`. The named PDFs and final ZIP build successfully.
+> See `report/submission.pdf`. The named PDFs and final ZIP build successfully.
 > GitHub rejected the requested public-visibility change because the connected
 > account has push permission but no admin permission; the owner must finish it.
 
@@ -9,7 +9,7 @@
 
 The latest upstream contributions (`7849b87` and `fb3f4c1`) were pulled and
 reviewed. The November 22 handover below remains useful history; follow
-[submission/README.md](submission/README.md) for the current finalization path.
+[README.md](README.md#final-submission) for the current finalization path.
 
 Run `python prepare_submission.py --final` after filling the local, Git-ignored
 `submission_metadata.json`. It checks identities, retained results, tests and

@@ -1,7 +1,7 @@
 > **Final team update (28 November):** Attribution has been filled for
 > **sudo win --prize**: Mohamed Anan, Bavly Peter, Mohamed Khaled and Ziad Eliwa.
 > Technical roles follow commit evidence; Ziad is assigned presentation.
-> See `submission/TEAM.md`. The named PDFs and final ZIP build successfully.
+> See `report/submission.pdf`. The named PDFs and final ZIP build successfully.
 > GitHub rejected the requested public-visibility change because the connected
 > account has push permission but no admin permission; the owner must finish it.
 
@@ -9,7 +9,7 @@
 
 The November 22 task list below is retained as planning history. Its dates and
 pending technical-review assignments are superseded by the final preparation.
-Read [submission/README.md](submission/README.md) for the current hand-in steps.
+Read [README.md](README.md#final-submission) for the current hand-in steps.
 
 Completed in the final review: latest GitHub commits read; model changes and
 frozen-result compatibility reviewed; report/slides and fairness caveats

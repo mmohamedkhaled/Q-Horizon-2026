@@ -1,4 +1,4 @@
-> **Final preparation (28 November):** Read [submission/README.md](submission/README.md).
+> **Final preparation (28 November):** Read [final submission instructions](#final-submission).
 > Team attribution is filled for **sudo win --prize**. Run `python prepare_submission.py --final` to rebuild the validated package.
 > This validates the saved results, tests and PDF limits and creates the hand-in ZIP;
 > it does not train models or submit externally.
@@ -171,9 +171,34 @@ We built this project with two AI coding assistants. **Claude Code** (Anthropic)
 
 ## Team
 
-**sudo win --prize**: Mohamed Anan, Bavly Peter, Mohamed Khaled and Ziad Eliwa. Technical roles follow commit evidence; Ziad is assigned presentation delivery. See [the contribution statement](submission/TEAM.md) and [finalization instructions](submission/README.md). The public-safe attribution snapshot supports rebuilding from a fresh clone; optional local overrides and IDs remain ignored by Git.
+**sudo win --prize**: Mohamed Anan, Bavly Peter, Mohamed Khaled and Ziad Eliwa. Technical roles follow commit evidence; Ziad is assigned presentation delivery. Roles and contributions are included in the [report](report/submission.pdf). Local team metadata stays outside Git.
 
 ## License
 
 [MIT](LICENSE), except the attributed QCNN adaptation in `fashion_models.py`,
 which uses [Apache-2.0](docs/third_party/QCNN_LICENSE.txt).
+
+
+## Final submission
+
+Submit the repository link, [four-page report](report/submission.pdf) and
+[presentation slides](slides/presentation.pdf). This README belongs in the
+repository. Speaker notes are for rehearsal and are not a required upload.
+Team roles and contributions are already included in the report.
+
+The local ZIP contains only `submission.pdf` and `presentation.pdf`:
+
+```powershell
+.\.venv\Scripts\python.exe -u prepare_submission.py --final
+```
+
+Output: `artifacts/submission/final_submission.zip`. The archive and diagnostic
+validation record stay under the Git-ignored `artifacts/` directory; they are
+not repository files. Submit the individual PDFs if the organizer's form asks
+for them instead of a ZIP, and provide the repository link separately.
+
+To rebuild the named PDFs on another machine, copy
+`submission_metadata.example.json` to the local, ignored
+`submission_metadata.json` and fill in the team details. Existing committed
+PDFs already include sudo win --prize and the four supplied names. No separate
+team statement or public metadata JSON is required.

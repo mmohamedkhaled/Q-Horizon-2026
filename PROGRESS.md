@@ -1,7 +1,7 @@
 > **Final team update (28 November):** Attribution has been filled for
 > **sudo win --prize**: Mohamed Anan, Bavly Peter, Mohamed Khaled and Ziad Eliwa.
 > Technical roles follow commit evidence; Ziad is assigned presentation.
-> See `submission/TEAM.md`. The named PDFs and final ZIP build successfully.
+> See `report/submission.pdf`. The named PDFs and final ZIP build successfully.
 > GitHub rejected the requested public-visibility change because the connected
 > account has push permission but no admin permission; the owner must finish it.
 
@@ -204,6 +204,6 @@ See [the review](docs/fashion_training_review.md).
 
 The current finish command is `python prepare_submission.py --final` after
 supplying registered team details and truthful human-review text in the local
-metadata file. Read [submission/README.md](submission/README.md). The deadline
+metadata file. Read [README.md](README.md#final-submission). The deadline
 is 28 November, 23:59 Cairo, according to the original brief; the upload link
 and any later instructions must come from organizer communications.

@@ -44,9 +44,7 @@ REPOSITORY_URL = "https://github.com/mmohamedkhaled/Q-Horizon-2026"
 
 def load_metadata(path: Path | None = None) -> dict:
     if path is None:
-        private = ROOT / "submission_metadata.json"
-        public = ROOT / "submission/team_public.json"
-        path = private if private.exists() else public
+        path = ROOT / "submission_metadata.json"
     data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     if not isinstance(data, dict):
         raise ValueError("Team metadata must be a JSON object")

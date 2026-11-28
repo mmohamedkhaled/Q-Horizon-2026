@@ -71,16 +71,13 @@ def test_known_repository_does_not_need_to_be_asked_again(tmp_path):
     assert b.load_metadata(tmp_path / "missing.json")["repository_url"] == b.REPOSITORY_URL
 
 
-def test_fresh_clone_uses_the_public_attribution_snapshot(tmp_path, monkeypatch):
+def test_team_details_are_loaded_only_from_local_metadata(tmp_path, monkeypatch):
     import json
     monkeypatch.setattr(b, "ROOT", tmp_path)
-    (tmp_path / "submission").mkdir()
+    assert b.load_metadata() == {"repository_url": b.REPOSITORY_URL}
     meta = valid_metadata()
-    (tmp_path / "submission/team_public.json").write_text(json.dumps(meta))
-    assert b.load_metadata()["team_name"] == "Unit test team"
-    meta["team_name"] = "Local override"
     (tmp_path / "submission_metadata.json").write_text(json.dumps(meta))
-    assert b.load_metadata()["team_name"] == "Local override"
+    assert b.load_metadata()["team_name"] == "Unit test team"
 
 
 def test_missing_source_and_image_are_rejected(tmp_path, monkeypatch):

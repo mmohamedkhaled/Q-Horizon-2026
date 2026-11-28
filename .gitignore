@@ -34,4 +34,5 @@ artifacts/
 
 # Registered personal details are supplied locally for the final build.
 submission_metadata.json
-submission/*.zip
+# Legacy hand-in folder is local only; new packages live under artifacts/.
+/submission/
