@@ -14,7 +14,7 @@ Every quantum design choice, what we picked, and why. Section 3 of the report dr
 
 ## Encoding
 
-**Angle encoding (D1 default):** one RY(xᵢ) per qubit. It is the simplest encoding and uses no entanglement. Each feature enters the circuit once, which limits the model to a sum of first-order sine and cosine terms (see `docs/fourier.md`, prompt 04).
+**Angle encoding (D1 default):** one RY(xᵢ) per qubit. It is the simplest encoding and uses no entanglement. Each feature enters the circuit once, which limits the model to a sum of first-order sine and cosine terms (see `docs/fourier.md`).
 **ZZ / IQP encoding (D2 default):** Hadamards, then phases 2xᵢ, then pair phases 2(π − xᵢ)(π − xⱼ), with the whole block repeated twice (Havlíček et al., 2019). It matches the circuit that generated D2's labels, so it tests whether an encoding that suits the data matters. It entangles qubits through products of features. We checked that it matches qiskit's `ad_hoc_data` generator up to a sign convention, which leaves every kernel value unchanged.
 
 ## VQC circuit (ansatz)
@@ -63,7 +63,7 @@ Every quantum design choice, what we picked, and why. Section 3 of the report dr
 ## Shots and noise
 
 **Choice:** models are always trained on the exact simulator, then the same trained model is scored three ways: exact, with 1,024 shots, and with a noise model plus 1,024 shots.
-**Noise model:** 1% depolarizing error on every qubit after each circuit block (the encoding and each trainable layer) and a 2% readout bit-flip. These are round numbers of the same order as published error rates for current superconducting devices. They are illustrative and do not model any specific machine.
+**Noise model:** 1% depolarizing error on every qubit after each circuit block (the encoding and each trainable layer) and a 2% readout bit-flip. These are round numbers of the same order as published error rates for current superconducting devices. They are illustrative and do not model any specific machine. Compilation, measurement budgets and latency on real hardware were not studied. Hardware would not automatically make these classifiers more accurate than their ideal simulation.
 **Why train exactly:** it isolates what noise does to a finished model. Training under noise would add a second effect (noisy gradients) that we did not have time to study.
 
 ## Gradient study
