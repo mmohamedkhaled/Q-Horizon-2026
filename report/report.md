@@ -14,7 +14,7 @@ application-only appendix is `report/application_appendix.pdf`, with tables in
 
 Asking whether quantum machine learning beats classical machine learning has no single answer. We asked a narrower question that we could test: **on what kind of data does a small quantum classifier beat a classical one, and can we explain why?**
 
-We ran the same quantum models on three datasets that move step by step from ordinary data to quantum data, and compared them with classical models under one shared protocol. Quantum models lost on real medical data, won clearly on data whose pattern was written by a quantum circuit, and gained nothing on quantum states of a spin chain. In each case we can say why. We wrote six predictions down before running anything; three held, one was half right and two were wrong.
+We ran the same quantum models on three datasets that move step by step from ordinary data to quantum data, and compared them with classical models under one shared protocol. Quantum models lost on real medical data, won clearly on data whose pattern was written by a quantum circuit, and gained nothing on quantum states of a spin chain. In each case we can say why. The study started from six initial hypotheses, written 2026-11-11 and committed together with the first results; three held, one was half right and two were wrong.
 
 ## 2. Datasets
 

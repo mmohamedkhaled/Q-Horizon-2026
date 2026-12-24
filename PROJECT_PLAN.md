@@ -9,10 +9,10 @@ in the [README](README.md#final-submission). The organizer questions below are r
 Practical decision benchmarks, implicit classical kernels, a deduplicated D2 audit,
 and simulated laboratory verification are documented separately in
 [docs/applications.md](docs/applications.md). They are additions after the original
-study, not new claims of preregistration. The original discussion of exponential
+study. Nothing in this project was preregistered. The original discussion of exponential
 Fourier feature counts is superseded by the exact implicit-kernel construction.
 
-Written 2026-11-11, before any experiment was run. This is the plan as we made it; where the build departed from it, see "What changed during the build" at the end. For results, see the [README](README.md) and [results/hypotheses.md](results/hypotheses.md).
+This plan contains the initial hypotheses, written 2026-11-11 and committed together with the first results, so the git history cannot show that the predictions came first. Where the build departed from the plan, see "What changed during the build" at the end. For results, see the [README](README.md) and [results/hypotheses.md](results/hypotheses.md).
 
 ## Decision: keep the classifier, change the story
 
@@ -49,7 +49,7 @@ D2 is built to favor quantum, and we say so openly. It is a control experiment t
 
 ## Hypotheses
 
-We write every prediction down before running the experiment, then report whether it held. A failed prediction is still a result we can explain.
+These are the initial hypotheses, written 2026-11-11 and committed together with the first results. We report whether each one held. A failed prediction is still a result we can explain.
 
 | ID | Prediction | How we test it | Tier |
 | --- | --- | --- | --- |

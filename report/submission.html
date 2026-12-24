@@ -108,7 +108,7 @@
 </div>
 
 <table>
-<tr><th></th><th>Prediction, written before the experiments</th><th>What happened (mean over 15 runs)</th><th>Verdict</th></tr>
+<tr><th></th><th>Initial hypothesis (written 2026-11-11, committed together with the first results)</th><th>What happened (mean over 15 runs)</th><th>Verdict</th></tr>
 <tr><td>H1</td><td>On D1, classical models match or beat every quantum model</td><td>Classical 95.5% to 96.1%; quantum kernel 95.9%; VQC 94.5% (4 features). 8 features: classical up to 97.3%, VQC 94.6%</td><td class="ok">Supported</td></tr>
 <tr><td>H2</td><td>On D2, the quantum kernel beats the RBF kernel</td><td>100.0% vs 83.3% (2 features) and 100.0% vs 51.8% (3 features; chance is 50%)</td><td class="ok">Supported</td></tr>
 <tr><td>H3</td><td>Entangling ZZ encoding matters a lot on D2, barely on D1</td><td>D2: ZZ 100% vs angle 55% to 57%. D1: it mattered too: VQC 65.2% with ZZ vs 94.5% with angle; tuning an input scale recovers 91.1%</td><td class="half">Half right</td></tr>
