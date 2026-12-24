@@ -1,0 +1,5 @@
+circuit,qubits,logical_cnots,compiled_cx,compiled_depth,compiled_ops
+D1 angle kernel,4,0,0,5,20
+"D1 angle VQC (2 layers, ring)",4,8,22,28,58
+D2 ZZ kernel,2,8,6,22,35
+"D2 ZZ VQC (2 layers, ring)",2,6,6,23,38
