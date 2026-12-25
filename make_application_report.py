@@ -379,7 +379,7 @@ def build_pdf(datasets, metadata, paired):
 
         fig = plt.figure(figsize=(8.27, 11.69))
         page_header(fig, 2, "A classifier must support a decision", "Capacity constraints and costly mistakes change what it means to perform well")
-        paragraph(fig, .07, .81, "Policies are declared before the full experiments. The pathology policy chooses the highest calibration threshold reaching 95% empirical recall. Manufacturing ranks each incoming test batch and inspects at most 10%, with a stable label-independent tie rule. Scania minimizes 10 x false positives + 500 x false negatives on calibration data. Frozen thresholds are then applied to test cases.")
+        paragraph(fig, .07, .81, "Where a policy needs a threshold, it is set only on separate calibration data. The pathology policy chooses the highest calibration threshold reaching 95% empirical recall. Manufacturing ranks each incoming test batch and inspects at most 10%, with a stable label-independent tie rule. Scania minimizes 10 x false positives + 500 x false negatives on calibration data. Frozen thresholds are then applied to test cases.")
         image_on_page(fig, "applications_capacity", [.045, .48, .91, .24])
         image_on_page(fig, "applications_robustness", [.045, .20, .91, .25])
         paragraph(fig, .07, .18, "Measurement stress. Additive noise has standard deviation 5% of each training feature's standard deviation; missingness independently hides 5% of test entries. Imputation and preprocessing remain frozen. These are illustrative distribution shifts, not measurements of a specific deployment.", width=108, size=9)
