@@ -6,12 +6,12 @@ We compare small simulated quantum classifiers with classical models on medical 
 
 ## Key findings
 
-Accuracies are means over 15 test runs (5 folds, 3 seeds); the grid search uses 5 folds and 1 seed.
+Accuracies are means over 15 test runs (5 for the grid search).
 
-- **On medical data, classical models match or beat the quantum ones.** With 4 features, classical models score 95.5% to 96.1%, the quantum kernel 95.9% and the trained circuit (VQC) 94.5% ([silver_d1.csv](results/silver_d1.csv)). Caveat: one dataset of 569 patients, and gaps under 2 points.
-- **A linear model on 81 Fourier terms reproduces the trained 4-qubit, angle-encoded circuit**, with R² = 1.000 on held-out data ([gold_fourier_copy.csv](results/gold_fourier_copy.csv)). This confirms known theory ([Schuld, Sweke and Meyer, 2021](https://arxiv.org/abs/2008.08605)). Caveat: it does not cover ZZ encoding.
-- **On circuit-generated data with 2 features, the quantum kernel gets 100% and the RBF SVM 83.3%** ([silver_d2.csv](results/silver_d2.csv)). Caveat: the RBF SVM reaches about 92% with a full grid search ([check_d2_standardization.csv](results/check_d2_standardization.csv)), and a classical model with density matrix features also gets 100% ([d2_metrics.csv](results/kernel_audit/d2_metrics.csv)). The labels come from the same kind of circuit as the kernel.
-- **No general quantum advantage was found.** Caveat: small experiments like these do not rule one out elsewhere.
+- **On medical data, the models tie or the trained circuit (VQC) trails slightly.** With 4 features, classical models score 95.5% to 96.1%, the quantum kernel 95.9% and the VQC 94.5% ([silver_d1.csv](results/silver_d1.csv)). No quantum vs classical difference is significant ([corrected_tests.csv](results/significance/corrected_tests.csv)). Caveat: one dataset, 569 patients.
+- **A linear model on 81 Fourier terms reproduces the trained 4-qubit, angle-encoded circuit**, with R² = 1.000 on held-out data ([gold_fourier_copy.csv](results/gold_fourier_copy.csv)). This confirms known theory ([Schuld, Sweke and Meyer, 2021](https://arxiv.org/abs/2008.08605)). Caveat: not for ZZ encoding.
+- **On circuit-generated data with 2 features, the ZZ quantum kernel gets 100% and the RBF SVM 83.3%** ([silver_d2.csv](results/silver_d2.csv)). It wins all 15 paired runs, but this is not significant after correction (Holm p = 0.051). Caveat: the RBF SVM reaches about 92% with a full grid search ([check_d2_standardization.csv](results/check_d2_standardization.csv)), and a classical model with density matrix features also gets 100% ([d2_metrics.csv](results/kernel_audit/d2_metrics.csv)).
+- **No general quantum advantage was found.** Caveat: this does not rule one out elsewhere.
 
 ![Figure 1: accuracy of every core model on the medical data and the circuit-generated data](figures/fig1_headline_grid.png)
 
@@ -21,16 +21,20 @@ Initial hypotheses, written 2026-11-11 and committed together with the first res
 
 | | Hypothesis | Verdict | Main evidence |
 | --- | --- | --- | --- |
-| H1 | Classical models match or beat quantum ones on D1 | Supported | 95.5% to 96.1% classical, 95.9% quantum kernel, 94.5% VQC |
-| H2 | The quantum kernel beats the RBF kernel on D2 | Supported | 100% vs 83.3% (2 features), 100% vs 51.8% (3 features) |
+| H1 | Classical models match or beat quantum ones on D1 | Supported | 95.5% to 96.1% classical, 95.9% quantum kernel, 94.5% VQC; no difference is significant |
+| H2 | The quantum kernel beats the RBF kernel on D2 | Supported | 100% vs 83.3% (2 features, Holm p = 0.051), 100% vs 51.8% (3 features, Holm p < 0.001) |
 | H3 | Entangling (ZZ) encoding matters a lot on D2 and barely on D1 | Half right | It also mattered on D1: VQC 65.2% with ZZ, 94.5% with angle encoding |
 | H4 | Accuracy rises with depth, then falls | Not supported | It rose from 67.8% to 91.1% over depths 1 to 4 and never fell |
 | H5 | A classical model on the circuit's Fourier terms matches the VQC on D1 | Supported | 96.0% vs 94.5% when both are trained on the labels |
 | H6 | On D3, the quantum network needs fewer copies of each state | Not supported | At 64 copies: 100% classical, 97.5% quantum |
 
+## Follow up analyses
+
+Four later analyses cover kernel geometry, kernel concentration, corrected significance tests and gate-level noise. Their [predictions](docs/preregistration_extra.md) were committed before their results, but after the main results were known. One amendment was made after a smoke test. Some predictions failed ([all verdicts](docs/extra_analyses.md)). This work is not in the submitted competition report.
+
 ## Scope
 
-Classifiers use at most 8 qubits. 10 qubits appear only in side checks: the gradient study, kernel audit and QBoost bonus. Everything is simulated. Two extensions cover [practical decisions](docs/applications.md) and [Fashion-MNIST images](docs/fashion.md).
+Everything is simulated. Classifiers use at most 8 qubits; 10 qubits appear only in side checks (gradients, kernel audit, kernel concentration, QBoost bonus). Extensions cover [practical decisions](docs/applications.md) and [Fashion-MNIST images](docs/fashion.md).
 
 ## Team and contributions
 
@@ -47,31 +51,20 @@ Claude Code and Codex were used for code generation, debugging, experiment plann
 
 ## Install, test and reproduce
 
-Use Python 3.12. On Windows PowerShell:
-
-```powershell
-py -3.12 -m venv .venv
-.venv\Scripts\Activate.ps1
-```
-
-On macOS or Linux:
+Use Python 3.12. Run the first line for your system, then the rest.
 
 ```bash
-python3.12 -m venv .venv
-source .venv/bin/activate
-```
+py -3.12 -m venv .venv; .venv\Scripts\Activate.ps1      # Windows PowerShell
+python3.12 -m venv .venv && source .venv/bin/activate   # macOS or Linux
 
-Then, on any system:
-
-```bash
 pip install -r requirements.txt
-python -m pytest -q                      # 103 passed
+python -m pytest -q                      # 109 passed
 python build_submission.py --check       # quoted headline numbers match results/
 python -m experiments.bronze_d1 --quick  # fast smoke run, writes only to results/tmp/
 python make_figures.py                   # redraw the core figures from results/
 ```
 
-Full runs overwrite `results/*.csv`, so use a copy of the repository. Times are for one laptop CPU core.
+Full runs overwrite files in `results/`, so use a copy. Times are for one laptop CPU core.
 
 | Script (`python -m experiments.<name>`) | What it tests | Full run |
 | --- | --- | --- |
@@ -89,6 +82,9 @@ Full runs overwrite `results/*.csv`, so use a copy of the repository. Times are 
 | `bonus_qboost` | QBoost with QAOA against brute force and AdaBoost | 3 min |
 | `check_d2_standardization` | Fairness check for classical models on D2 | under 1 min |
 | `check_vqc_threshold` | Effect of the VQC decision threshold | under 1 min |
+| `kernel_geometry` | Follow up: kernel geometry, and concentration from 2 to 10 qubits | 3 min |
+| `significance` | Follow up: corrected tests and compute cost, no training | under 1 min |
+| `gate_noise` | Follow up: noise after every gate, and compiled circuit sizes | 9 min |
 | `audit_application_code` | Saved application results still match the current model code | 6 min |
 
 ## Repository layout
@@ -99,15 +95,14 @@ models_quantum.py, models_classical.py   VQC, quantum kernel, QCNN and the class
 experiments/, results/, figures/         one script per experiment, its saved output, the plots
 application_*.py, fashion_*.py           the two extensions
 notebook.ipynb, application_demo.ipynb   core results; replay of one inspection decision
-docs/, PROJECT_PLAN.md                   design choices, derivations, AI log; original plan
+docs/, PROJECT_PLAN.md                   design choices, derivations, follow up analyses, AI log; plan
 report/, slides/, tests/                 report and slides with their HTML sources; tests
 ```
 
 ## Limits
 
-- Small datasets. D2 is built to favour quantum models.
-- Quantum model changes followed the first results, so the study is exploratory.
-- Noise is illustrative and applied only at test time.
+- Small datasets; D2 is built to favour quantum models.
+- Model changes followed the first results, so the main study is exploratory.
 - The application data has no external validation.
 
 ## License

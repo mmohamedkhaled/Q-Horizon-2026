@@ -13,7 +13,8 @@ study, the application extension and the Fashion-MNIST QCNN study
 Practical decision benchmarks, implicit classical kernels, a deduplicated D2 audit,
 and simulated laboratory verification are documented separately in
 [docs/applications.md](docs/applications.md). They are additions after the original
-study. Nothing in this project was preregistered. The original discussion of exponential
+study, which was not preregistered. Only the later
+[extra analyses](docs/extra_analyses.md) have predictions committed before their results. The original discussion of exponential
 Fourier feature counts is superseded by the exact implicit-kernel construction.
 
 This plan contains the initial hypotheses, written 2026-11-11 and committed together with the first results, so the git history cannot show that the predictions came first. Where the build departed from the plan, see "What changed during the build" at the end. For results, see the [README](README.md) and [results/hypotheses.md](results/hypotheses.md).
