@@ -47,7 +47,7 @@ Classifier comparisons use the shared `evaluate.py` protocol below. Copying, gra
 - **Size control.** Besides logistic regression and an RBF SVM, the 19-parameter MLP targets the nominal 17-parameter two-layer MSE circuit, not every selected VQC depth/loss.
 - **Same data access on D3.** Both sides receive the same number of copies of each test state. The QCNN reads one bit from each copy; the classical model measures each copy and reads 8 bits.
 
-We found and fixed two problems in our own pipeline, both of which would have biased the comparison. Rescaling D2 by a few percent had wrecked the quantum kernel on 3 features (64% instead of 100%). The first version of the small MLP collapsed on some seeds (74% instead of 96%).
+Two problems in the pipeline were found by the AI assistant and fixed during development. Both would have biased the comparison. Rescaling D2 by a few percent had wrecked the quantum kernel on 3 features (64% instead of 100%). The first version of the small MLP collapsed on some seeds (74% instead of 96%).
 
 ## 5. Results
 
