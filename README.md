@@ -51,7 +51,7 @@ Code contributions are summarised from the git history, which does not record pr
 
 ## AI use
 
-Claude Code and Codex were used for code generation, debugging, experiment planning and automation, figures, documentation and draft text. The [full log](docs/ai_usage_log.md) lists what they produced and what was changed or rejected.
+The research question and the main ideas came from the team. Claude Code and Codex were used to write most of the code, and to help with debugging, experiment planning and automation, figures, documentation and draft text. The [full log](docs/ai_usage_log.md) lists what they produced and what was changed or rejected.
 
 ## Install, test and reproduce
 
