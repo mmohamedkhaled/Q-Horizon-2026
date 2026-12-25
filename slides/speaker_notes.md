@@ -91,17 +91,3 @@ The six original hypotheses are summarized here. Distinguish initial
 hypotheses from later exploratory changes. The fixed Fourier copy diagnostic
 and tuned classifier comparison are separate experiments. The report contains
 all seven Fashion-MNIST methods, and the repository contains every run.
-
-## Questions to rehearse before November 30
-
-- Why does a CNN on PCA components make a limited comparison?
-- Why does the poor CNN run stay in the average?
-- Why is the QCNN/CNN mean difference not conclusive after ten runs?
-- Why does a Fourier family containing circuit outputs not have identical expressivity?
-- Which changes followed inspection of earlier results?
-- What additional inputs and training rows do the full-data truck references receive?
-- What did each member actually implement, verify, or change?
-
-Human rehearsal and presentation attendance cannot be verified by a build script.
-Do two timed read-throughs. If over five minutes, shorten the wording; do not
-speak faster or remove uncertainty and baseline qualifications.
