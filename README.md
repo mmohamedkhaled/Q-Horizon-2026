@@ -4,6 +4,8 @@ We compare small simulated quantum classifiers with classical models on medical 
 
 [4-page report](report/submission.pdf) | [Slides](slides/presentation.pdf) | [Evidence for each hypothesis](results/hypotheses.md)
 
+The report and slides were corrected for wording in December 2026. The version prepared for the competition is at commit [5af475c](https://github.com/mmohamedkhaled/Q-Horizon-2026/commit/5af475ce2e1b74357a05b78c2746b074183bbc70).
+
 ## Key findings
 
 Accuracies are means over 15 test runs (5 for the grid search).
