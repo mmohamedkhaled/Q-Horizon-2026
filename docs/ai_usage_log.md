@@ -2,7 +2,7 @@
 
 ## What the team did
 
-The team chose the research question and the direction of the study, and decided what to keep. Our first idea was QBoost. In a planning chat with Claude Code, it was replaced by the comparison across three kinds of data, and Claude Code wrote up the plan. Claude Code and Codex then wrote most of the code and helped with debugging, figures, documentation and draft text. Some design choices were suggested by the tools and accepted by the team. The log below records what the tools produced and what was changed or rejected. For the work in November, it mostly does not record which team member ran the tool.
+The team chose the research question and the direction of the study, and decided what to keep. The first idea was QBoost. In a planning chat with Claude Code, it was replaced by the comparison across three kinds of data, and Claude Code wrote up the plan. Claude Code and Codex then wrote most of the code and helped with debugging, figures, documentation and draft text. Some design choices were suggested by the tools and accepted by the team. The log below records what the tools produced and what was changed or rejected. For the work in November, it mostly does not record which team member ran the tool.
 
 ## Summary
 
