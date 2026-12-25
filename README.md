@@ -51,7 +51,7 @@ Code contributions are summarised from the git history, which does not record pr
 
 ## AI use
 
-Claude Code and Codex were used for code generation, debugging, experiment planning and automation, figures, documentation and draft text. The [full log](docs/ai_usage_log.md) lists what they produced and what was changed or rejected.
+The team chose the research question and the direction of the study, starting from a first idea (QBoost) and a planning chat with Claude Code. Claude Code and Codex wrote most of the code and helped with debugging, experiment planning and automation, figures, documentation and draft text. The [full log](docs/ai_usage_log.md) lists what they produced and what was changed or rejected.
 
 ## Install, test and reproduce
 
