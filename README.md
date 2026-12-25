@@ -42,10 +42,12 @@ Everything is simulated. Classifiers use at most 8 qubits; 10 qubits appear only
 
 Team sudo win --prize, Q Horizon 2026 Quantum Computing Competition.
 
-- **Mohamed Anan** (Applications and comparative evaluation): Application benchmarks, classical-equivalence audits and the repeated Fashion-MNIST QCNN comparison.
-- **Bavly Peter** (Quantum models and controlled ablations): VQC training improvements, ZZ input-scale tuning, controlled ablations and regression tests.
-- **Mohamed Khaled** (Core study and submission integration): Core experimental pipeline, results integration, figures, documentation and report/slide preparation.
+- **Mohamed Khaled** (Core study and follow up analyses): Datasets, core quantum and classical models, evaluation protocol, the D1, D2 and D3 experiments, Fourier analysis, QBoost bonus, figures, and the first full version of the report and slides. Follow up analyses: kernel geometry and concentration, corrected significance tests and gate-level noise.
+- **Mohamed Anan** (Applications and comparative evaluation): Application benchmarks and decision policies, the Fashion-MNIST QCNN study, classical density and kernel equivalence audits, simulated quantum verification, and final submission packaging and validation.
+- **Bavly Peter** (Quantum model improvements and ablations): VQC loss and decision threshold, ZZ input scale tuning, the scale ablation, the Fourier comparison with a tuned scale, the application code audit, and regression tests.
 - **Ziad Eliwa** (Presentation): Presentation delivery.
+
+Code contributions are summarised from the git history, which does not record presentation work. AI tools were used throughout; see below.
 
 ## AI use
 
