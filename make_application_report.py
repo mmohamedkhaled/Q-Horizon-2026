@@ -417,7 +417,7 @@ def build_pdf(datasets, metadata, paired):
             y = paragraph(fig, .07, y, block, width=110, size=9, lineheight=.015)
         team = metadata.get("team_name")
         if team:
-            members = "; ".join(f"{m['name']}: {m['contribution']}" for m in metadata.get("members", []))
+            members = " ".join(f"{m['name']}: {m['contribution']}" for m in metadata.get("members", []))
             y = paragraph(fig, .07, y, f"Team. {team}. {members} Repository: {metadata.get('repository_url', '')}", width=110, size=9)
         else:
             y = paragraph(fig, .07, y, "Team attribution is pending. Complete submission_metadata.json before submitting.", width=110, size=9, color=MUTED)
