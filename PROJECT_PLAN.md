@@ -1,26 +1,30 @@
 # Q Horizon 2026: The Data Spectrum Project Plan
 
-**Scope note (2026-11-22):** The experiment scope is frozen. The final report and slides
-cover the original three-dataset study, the application extension and the Fashion-MNIST
-QCNN study (`docs/fashion.md`). They are built by `build_submission.py`. Remaining work is
-in the [README](README.md#final-submission). The organizer questions below are retained for reference.
+**Edit note (2026-12-25):** This plan was edited later for clarity. Competition scoring and
+presentation strategy were removed. The hypotheses, models, protocol and scope are unchanged.
+The first version is in the git history. Statements about a quantum advantage below are
+initial expectations, not results; the [README](README.md) says what we found.
 
-**Extension note (2026-11-14):** The original plan and hypotheses below are preserved.
+**Scope note (2026-11-22):** The final report and slides cover the original three-dataset
+study, the application extension and the Fashion-MNIST QCNN study
+([docs/fashion.md](docs/fashion.md)). They are built by `build_submission.py`.
+
+**Extension note (2026-11-14):** The original hypotheses below are preserved.
 Practical decision benchmarks, implicit classical kernels, a deduplicated D2 audit,
 and simulated laboratory verification are documented separately in
 [docs/applications.md](docs/applications.md). They are additions after the original
-study, not new claims of preregistration. The original discussion of exponential
+study, which was not preregistered. Only the later
+[extra analyses](docs/extra_analyses.md) have predictions committed before their results. The original discussion of exponential
 Fourier feature counts is superseded by the exact implicit-kernel construction.
 
-Written 2026-11-11, before any experiment was run. This is the plan as we made it; where the build departed from it, see "What changed during the build" at the end. For results, see the [README](README.md) and [results/hypotheses.md](results/hypotheses.md).
+This plan contains the initial hypotheses, written 2026-11-11 and committed together with the first results, so the git history cannot show that the predictions came first. Where the build departed from the plan, see "What changed during the build" at the end. For results, see the [README](README.md) and [results/hypotheses.md](results/hypotheses.md).
 
 ## Decision: keep the classifier, change the story
 
 We keep building a classifier and do not pivot. The brief requires a quantum ML classifier compared against a classical one, so a different kind of project would be off-brief. What we change is the question it answers.
 
-- **The rubric rewards insight, not flash.** 35 of 100 points (fair comparison 20, depth of insight 15) go to explaining results honestly. No points go to how exciting the application sounds.
 - **A pivot costs time we do not have.** We have 17 days to Nov 28. Starting over would cost about 3 to 4 of them.
-- **The flashy part comes from the data.** We test one model family on three datasets, from ordinary medical records to data that comes from a quantum system. The audience watches the quantum model go from losing to winning, and we explain exactly why.
+- **The variety comes from the data.** We test one model family on three datasets, from ordinary medical records to data that comes from a quantum system.
 - **QBoost is parked.** It stays an optional bonus (see Scope). It has no data encoding, and at 10 variables a laptop solves the problem exactly by checking all 1,024 teams.
 
 ## Pitch and research question
@@ -33,7 +37,7 @@ We keep building a classifier and do not pivot. The brief requires a quantum ML 
 
 ## The data spectrum: three datasets
 
-Each dataset moves one step further from ordinary data toward quantum data, while the models stay the same. D1 and D2 are core work; D3 is the stretch goal that makes the talk memorable.
+Each dataset moves one step further from ordinary data toward quantum data, while the models stay the same. D1 and D2 are core work; D3 is the stretch goal.
 
 | | D1: Real data | D2: Quantum-structured | D3: Quantum-native (stretch) |
 | --- | --- | --- | --- |
@@ -49,7 +53,7 @@ D2 is built to favor quantum, and we say so openly. It is a control experiment t
 
 ## Hypotheses
 
-We write every prediction down before running the experiment, then report whether it held. A failed prediction is still a result we can explain.
+These are the initial hypotheses, written 2026-11-11 and committed together with the first results. We report whether each one held. A failed prediction is still a result we can explain.
 
 | ID | Prediction | How we test it | Tier |
 | --- | --- | --- | --- |
@@ -105,7 +109,7 @@ The Gold tier asks us to change encodings and circuits and explain what changes.
 
 ## Scope
 
-The core alone is a complete Gold submission. Stretch items are added only once the core is frozen.
+Stretch items are added only once the core is frozen.
 
 - **Core (must ship):** D1 and D2; VQC and quantum kernel; the four classical baselines; the shared evaluation script; hypotheses H1 to H5; encoding, depth and noise experiments.
 - **Stretch (start only if the core is frozen by Nov 21):** D3, the Ising phases; QCNN; H6.
@@ -195,14 +199,6 @@ notebook.ipynb       reads results, draws every figure
 6. Why: the Fourier check (H5) and noise
 7. Takeaway and limitations
 
-**Q&A preparation:** have short answers ready for these questions.
-
-- Why not more qubits?
-- Can a laptop simulate your model?
-- Isn't the ad hoc dataset rigged?
-- What changes on real hardware?
-- Why not QBoost or annealing?
-
 ## Questions for organizers and references
 
 **Ask the organizers this week**
@@ -224,7 +220,7 @@ notebook.ipynb       reads results, draws every figure
 
 ## What changed during the build
 
-Added 2026-11-11, after the experiments ran. The plan above is unchanged; these are the departures from it.
+Added 2026-11-11, after the experiments ran. These are the departures from the plan.
 
 - **Python 3.12** instead of 3.11, because that is what was installed.
 - **10 tuning trials per model** instead of 20, to keep the full run near one hour. The budget is still equal for every model.

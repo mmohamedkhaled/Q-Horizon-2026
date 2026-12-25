@@ -379,7 +379,7 @@ def build_pdf(datasets, metadata, paired):
 
         fig = plt.figure(figsize=(8.27, 11.69))
         page_header(fig, 2, "A classifier must support a decision", "Capacity constraints and costly mistakes change what it means to perform well")
-        paragraph(fig, .07, .81, "Policies are declared before the full experiments. The pathology policy chooses the highest calibration threshold reaching 95% empirical recall. Manufacturing ranks each incoming test batch and inspects at most 10%, with a stable label-independent tie rule. Scania minimizes 10 x false positives + 500 x false negatives on calibration data. Frozen thresholds are then applied to test cases.")
+        paragraph(fig, .07, .81, "Where a policy needs a threshold, it is set only on separate calibration data. The pathology policy chooses the highest calibration threshold reaching 95% empirical recall. Manufacturing ranks each incoming test batch and inspects at most 10%, with a stable label-independent tie rule. Scania minimizes 10 x false positives + 500 x false negatives on calibration data. Frozen thresholds are then applied to test cases.")
         image_on_page(fig, "applications_capacity", [.045, .48, .91, .24])
         image_on_page(fig, "applications_robustness", [.045, .20, .91, .25])
         paragraph(fig, .07, .18, "Measurement stress. Additive noise has standard deviation 5% of each training feature's standard deviation; missingness independently hides 5% of test entries. Imputation and preprocessing remain frozen. These are illustrative distribution shifts, not measurements of a specific deployment.", width=108, size=9)
@@ -411,13 +411,13 @@ def build_pdf(datasets, metadata, paired):
             "Baselines. Logistic regression, RBF SVM, boosting, a parameter-matched MLP, VQC, quantum kernel, and Fourier kernels share four PCA inputs and matched sample cohorts. All-feature logistic and boosting models are separate deployment references. Scania caps matched outer training at 2,400 rows; deployment references use the complete 60,000-row training population. Each method then reserves 20% for calibration.",
             "Limits. The public datasets are historical; external population validation is absent. Temporal and official holdouts are reused across seeds, so seed repetitions are not independent datasets. SECOM sensors are anonymized and no causal or advance-warning claim is made. Scania predicts fault source rather than future time-to-failure. Quantum data are simulated, with finite-chain phase labels. Simulator wall times depend on machine load; hardware counts are estimates. Classical simulation references are feasible at these small circuit sizes.",
             "Reproduction. Python 3.12 and pinned requirements.txt. Run python -m pytest -q; python -m experiments.applications --dataset all; python -m experiments.kernel_audit; python -m experiments.quantum_verification; python -m experiments.correct_angle_kernels --dataset all; python make_application_report.py. Archives are SHA-256 checked. Manifests record sources, configuration, versions, seeds and code hashes. Checkpoints allow --resume only for unchanged configurations.",
-            "AI assistance. Claude Code supported the original experimental study. Codex implemented the application extensions, leakage tests, classical-equivalence audit, analysis and generated report/slides. Human review, contribution attribution and presentation rehearsal remain the team's responsibility.",
+            "AI assistance. Claude Code supported the original experimental study. Codex implemented the application extensions, leakage tests, classical-equivalence audit, analysis and generated report/slides. The full log is in docs/ai_usage_log.md.",
         ]
         for block in blocks:
             y = paragraph(fig, .07, y, block, width=110, size=9, lineheight=.015)
         team = metadata.get("team_name")
         if team:
-            members = "; ".join(f"{m['name']}: {m['contribution']}" for m in metadata.get("members", []))
+            members = " ".join(f"{m['name']}: {m['contribution']}" for m in metadata.get("members", []))
             y = paragraph(fig, .07, y, f"Team. {team}. {members} Repository: {metadata.get('repository_url', '')}", width=110, size=9)
         else:
             y = paragraph(fig, .07, y, "Team attribution is pending. Complete submission_metadata.json before submitting.", width=110, size=9, color=MUTED)

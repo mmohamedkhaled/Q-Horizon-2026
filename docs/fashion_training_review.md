@@ -54,15 +54,6 @@ validation-selected learning rate change with each seed/budget. Those facts
 make the nonmonotonic mean plausible, but this experiment does not isolate
 whether optimization, preprocessing, selection or sampling causes it.
 
-## How to explain it to judges
-
-“We measured performance under one fixed update budget, not every model's best
-possible accuracy. The QCNN is more stable than this CNN across our ten runs,
-but its mean advantage remains uncertain and the MLP/SVM have higher means.
-Some weak CNN runs fit poorly; another looked good on a very small validation
-set and generalized poorly. All were retained. More training or a different
-representation would require a separate, explicitly declared experiment.”
-
 PCA coordinates have no natural image-neighborhood order. Both convolutional
 models consume those same coordinates, but that is not a general comparison
 against well-tuned image CNNs. The protocol and adaptation differences from

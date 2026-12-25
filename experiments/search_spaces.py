@@ -22,7 +22,7 @@ SPACES = {
 QUICK_SPACES = {**SPACES, "vqc": {"lr": loguniform(5e-3, 2e-1), "n_layers": [1, 2], "epochs": [3],
                                   **VQC_OUTPUT}}
 
-# Fourier-feature models (prompt 04). "fourier_reupload" may use up to 3
+# Fourier-feature models (docs/fourier.md). "fourier_reupload" may use up to 3
 # frequencies, matching the VQC's maximum of 3 re-uploading layers.
 SPACES["fourier_angle"] = {"C": loguniform(1e-3, 1e3)}
 SPACES["fourier_reupload"] = {"C": loguniform(1e-3, 1e3), "max_freq": [1, 2, 3]}

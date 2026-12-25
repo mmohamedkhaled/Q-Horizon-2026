@@ -58,7 +58,7 @@ def main() -> None:
     print(summarize(df).to_string(index=False))
     print(f"\nWall-clock time: {wall:.1f} s  ->  results written to {out.relative_to(ROOT)}")
 
-    # D2 load check only; D2 experiments come in prompt 02.
+    # D2 load check only; the D2 experiments are in silver_d2.py.
     X2, y2 = load_d2(n_features=2)
     print(f"D2 load check: X={X2.shape}, labels={sorted(set(y2.tolist()))}")
 

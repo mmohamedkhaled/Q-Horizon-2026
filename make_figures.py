@@ -109,8 +109,8 @@ def fig_headline(title: str, subtitle: str) -> None:
     cols = ["logistic_regression", "svm_rbf", "mlp_matched", "vqc", "qkernel"]
     cmap = LinearSegmentedColormap.from_list("blue", BLUE_RAMP)
 
-    fig, ax = plt.subplots(figsize=(8.2, 4.3))
-    fig.subplots_adjust(top=0.74, left=0.2)
+    fig, ax = plt.subplots(figsize=(8.2, 4.7))
+    fig.subplots_adjust(top=0.71, left=0.2)
     grid = np.full((len(rows), len(cols)), np.nan)
     for r, (ds, nf, _) in enumerate(rows):
         for c, fam in enumerate(cols):
@@ -140,7 +140,8 @@ def fig_headline(title: str, subtitle: str) -> None:
     fig.text(0.2, -0.04, "Mean test accuracy ± std over 5-fold cross-validation × 3 seeds; every model tuned "
              "with the same budget.\nQuantum models use angle encoding on D1 and ZZ encoding on D2. "
              "Chance level is 50% on D2.\nColumns 1 to 3 are classical models; columns 4 and 5 are quantum models.", fontsize=8.5, color=INK2, va="bottom")
-    titled(fig, title, subtitle)
+    titled(fig, title)  # two-line title, so the subtitle sits lower than in the other figures
+    fig.text(0.012, 0.882, subtitle, ha="left", va="top", fontsize=10, color=INK2)
     save(fig, "fig1_headline_grid")
 
 
@@ -454,8 +455,9 @@ def fig_qboost(title: str, subtitle: str) -> None:
 # Titles state the finding. They were written from the results in results/*.csv;
 # re-check them against results/hypotheses.md if the experiments are re-run.
 TITLES = {
-    "headline": ("Classical models win on medical data; quantum models win on quantum-structured data",
-                 "Test accuracy of every core model on two datasets"),
+    "headline": ("Classical models match or exceed quantum ones on medical data;\nZZ models lead on circuit generated data",
+                 "Test accuracy of every core model on two datasets.\n"
+                 "A classical model with density features also reaches 100% on D2 (not shown)"),
     "learning": ("More data does not close the gap in either direction",
                  "Test accuracy against training-set size, default settings for every model"),
     "encodings": ("The encoding decides the result, and the best one depends on the data",

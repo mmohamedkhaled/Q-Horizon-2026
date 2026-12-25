@@ -107,7 +107,8 @@ size is a declared analysis choice rather than an estimated dependence horizon.
 This prevents repeated predictions being counted as independent patients or
 trucks. Intervals condition on fitted models and the observed test population.
 They do not capture all model-selection, retraining, long-range dependence or
-population-shift uncertainty. A held-out population and a prospective study
+population-shift uncertainty. An interval that includes zero means that no
+reliable difference was established, not that the true difference is zero. A held-out population and a prospective study
 remain different things.
 
 `resources.py` estimates naive hardware workload for the **final fit and one
